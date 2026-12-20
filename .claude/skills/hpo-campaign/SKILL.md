@@ -12,7 +12,11 @@ whenever a step finishes, because it is how the work moves between computers.
 ## Setting up a computer
 
 Python 3.12 (see `.python-version`). The studies use the **vendored gadapt 0.6.4** (`vendor/gadapt-0.6.4`), not the PyPI release:
-`campaign.py` puts it first on the path, so always run tuning through `campaign.py` rather than `python -m gadapt_hpo` directly.
+`campaign.py` puts it first on the path, so always run tuning through `campaign.py` rather than `python -m gadapt_hpo` directly. The
+strategy `gadapt_067` (the full7 space) runs with `vendor/gadapt-0.6.7` instead (`VENDORS` in campaign.py); `campaign.py python` and
+`campaign.py hpo` always use 0.6.4, so run a check that needs 0.6.7 with `PYTHONPATH=vendor/gadapt-0.6.7:.`. To vendor a new release:
+the PyPI sdist (check its sha256 against PyPI), its `gadapt/` folder with LF line endings plus `PKG-INFO` as
+`gadapt-X.Y.Z.dist-info/METADATA`.
 
 macOS / Linux:
 ```bash
@@ -45,6 +49,7 @@ names, logs, `.done` files), so either can resume the other's work; on Windows o
 
 ```bash
 <python> campaign.py tune gadapt                       # one algorithm, three groups: study + validation of the top 3
+<python> campaign.py tune gadapt_067                   # GAdapt 0.6.7, full7 space, 100 trials (20), warm start "gadapt_067"
 <python> campaign.py tune pygad_random pygad_adaptive --blend   # several in a row; --blend = PyGAD with the blend crossover
 <python> campaign.py diversity                         # all diversity spaces; or name them: diversity div-none div-all
 <python> campaign.py tune cmaes --after results_20d_2000_pygad_adaptive_blend_area.done   # queue behind another runner

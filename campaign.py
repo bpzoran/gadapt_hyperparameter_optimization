@@ -36,7 +36,7 @@ from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-VENDOR = ROOT / "vendor" / "gadapt-0.6.4"
+VENDOR = ROOT / "vendor" / "gadapt-0.6.4"  # the release of the campaign; a strategy of VENDORS runs with another one
 CAMPAIGN = ROOT / "campaign_20d_2000.json"
 SEPARABLE = ["sphere", "rastrigin", "styblinski_tang", "high_conditioned_elliptic", "levy"]
 NONSEPARABLE = ["rosenbrock", "ackley", "griewank", "schwefel_1_2", "expanded_schaffer_f6"]
@@ -46,7 +46,12 @@ GROUPS = [("separable", "separable", SEPARABLE, "shifted", 8),
           ("rotated", "all", SEPARABLE + NONSEPARABLE, "shifted_rotated", 4)]
 # strategy -> trials, random start trials, search space
 STRATEGIES = {"gadapt": (250, 40, "full6"), "pygad_random": (200, 30, "native"), "pygad_adaptive": (200, 30, "native"),
-              "cmaes": (100, 20, "standard"), "scipy_de": (150, 30, "standard")}
+              "cmaes": (100, 20, "standard"), "scipy_de": (150, 30, "standard"),
+              # GAdapt 0.6.7: the full7 space (full6 + the two new adaptive_step options), a shorter study warm-started from the
+              # 2000/variable full6 winners (campaign JSON "gadapt_067")
+              "gadapt_067": (100, 20, "full7")}
+# strategy -> (the strategy of gadapt_hpo, the vendored gadapt it runs with)
+VENDORS = {"gadapt_067": ("gadapt", "gadapt-0.6.7")}
 DIVERSITY_TRIALS, DIVERSITY_STARTUP = 120, 25
 DEFAULT_SPACES = ["div-none+as", "div-only-pmr_cost+as", "div-only-pmr_columnar+as", "div-only-parent_selection+as",
                   "div-only-csr_columnar+as", "div-only-columnar_selection+as", "div-only-dv_columnar", "div-only-dv_cost", "div-all",
@@ -55,8 +60,14 @@ STALL_SECONDS, POLL_SECONDS, ATTEMPTS = 60 * 60, 20, 3
 IS_WINDOWS = os.name == "nt"
 
 os.chdir(ROOT)
-ENV = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1", "PYTHONWARNINGS": "ignore",
-       "PYTHONPATH": os.pathsep.join([str(VENDOR), str(ROOT)] + ([os.environ["PYTHONPATH"]] if os.environ.get("PYTHONPATH") else []))}
+
+
+def environment(vendor: Path) -> dict[str, str]:
+    return {**os.environ, "PYTHONDONTWRITEBYTECODE": "1", "PYTHONWARNINGS": "ignore",
+            "PYTHONPATH": os.pathsep.join([str(vendor), str(ROOT)] + ([os.environ["PYTHONPATH"]] if os.environ.get("PYTHONPATH") else []))}
+
+
+ENV = environment(VENDOR)
 sys.path[:0] = [str(VENDOR), str(ROOT)]
 DRY_RUN = False
 _child: subprocess.Popen | None = None
@@ -157,7 +168,10 @@ def step(study: str, optimize_args: list[str], trials: int, validate_args: list[
 
 
 def tune(strategy: str, scoring: str, blend: bool) -> None:
+    global ENV
     trials, startup, space = STRATEGIES[strategy]
+    hpo_strategy, vendor = VENDORS.get(strategy, (strategy, VENDOR.name))
+    ENV = environment(ROOT / "vendor" / vendor)
     variant, warm_key = "", "warm_starts"
     if blend:
         if not strategy.startswith("pygad_"):
@@ -168,7 +182,7 @@ def tune(strategy: str, scoring: str, blend: bool) -> None:
         entry = _study_entry(strategy, group)
         enqueue = [a for c in entry[warm_key] for a in ("--enqueue", json.dumps(c))]
         extras = [a for k, v in entry["extras"].items() for a in ("--extra", f"{k}={json.dumps(v)}")]
-        step(study, ["--strategy", strategy, "--search-space", space, *budget(scoring), "--functions", *functions,
+        step(study, ["--strategy", hpo_strategy, "--search-space", space, *budget(scoring), "--functions", *functions,
                      "--function-transform", transform, "--runs-per-problem", str(runs), "--startup-trials", str(startup), *enqueue],
              trials, extras)
     suffix = "_area" if scoring == "area" else ""

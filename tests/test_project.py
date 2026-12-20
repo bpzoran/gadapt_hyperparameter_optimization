@@ -155,7 +155,7 @@ def test_comparison_variants_are_parsed_and_checked():
 def test_columnar_search_space_extends_the_standard_one_and_contains_the_baseline():
     from gadapt_hpo.search_space import PARAMETERS_COLUMNAR, SEARCH_SPACES
     from gadapt_hpo.search_space import DIVERSITY_SPACES
-    assert set(SEARCH_SPACES) == {"standard", "columnar", "full", "full2", "full3", "full4", "full5", "full6", *DIVERSITY_SPACES}
+    assert set(SEARCH_SPACES) == {"standard", "columnar", "full", "full2", "full3", "full4", "full5", "full6", "full7", *DIVERSITY_SPACES}
     standard = {p.name: p for p in PARAMETERS}
     for p in PARAMETERS_COLUMNAR:
         if p.kind == "categorical":
@@ -633,3 +633,35 @@ def test_diversity_spaces_use_exactly_their_diversity_rules():
             # what a study enqueues for the configuration is the configuration itself
             assert strategy.start_configuration(config, space) == config, space
         assert adaptive_seen == (space.endswith("+as") and not space.startswith("div-only-dv_")), space
+
+
+def test_full7_space_adds_the_adaptive_step_options_of_gadapt_067_only_with_adaptive_step():
+    import optuna
+    import gadapt_hpo.search_space as sp
+    # a full6 configuration is the same one in full7: the new options are not passed
+    alone = {**sp.BASELINE_V5, "dv_columnar": False, "dv_random": False, "dv_adaptive_step": True}
+    assert sp.gadapt_options(alone) == sp.gadapt_options({**alone, "as_diversity_target": False, "csm_adaptive_step": False})
+    assert "adaptive_step_min_success_rate" not in sp.gadapt_options(alone)
+    on = sp.gadapt_options({**alone, "candidate_solution_mutation_selection": "random", "as_diversity_target": True,
+                            "adaptive_step_min_success_rate": 0.05, "csm_adaptive_step": True})
+    assert on["adaptive_step_min_success_rate"] == 0.05
+    assert on["candidate_solution_mutation_selection"] == "random, adaptive_step"
+    study = optuna.create_study(sampler=optuna.samplers.RandomSampler(seed=3))
+    seen = set()
+    for _ in range(200):
+        trial = study.ask()
+        config = sp.suggest(trial, "full7")
+        study.tell(trial, 0.0)
+        new = {"as_diversity_target", "adaptive_step_min_success_rate", "csm_adaptive_step"} & set(config)
+        assert config["dv_adaptive_step"] or not new  # only with adaptive_step
+        assert set(config) == {p.name for p in sp.active_parameters(sp.complete_v5(config), "full7")}
+        seen |= new
+    assert seen == {"as_diversity_target", "adaptive_step_min_success_rate", "csm_adaptive_step"}
+
+
+def test_full7_baseline_has_every_parameter_of_the_space():
+    import gadapt_hpo.search_space as sp
+    from gadapt_hpo.strategies import STRATEGIES
+    baseline = STRATEGIES["gadapt"].baseline_for("full7")
+    assert {p.name for p in sp.PARAMETERS_FULL7} <= set(baseline)
+    assert sp.gadapt_options(baseline) == sp.gadapt_options(sp.BASELINE_V5)

@@ -309,6 +309,8 @@ BASELINE_V4: dict[str, Any] = {
 # flag off; the two options are passed to GAdapt only when the flag is on, so that the others also run with earlier releases.
 # ---------------------------------------------------------------------------------------------------------------------------------------
 V5_BASELINE_ONLY: dict[str, Any] = dict(dv_adaptive_step=False, adaptive_step_random_probability=0.25)
+# the parameters of the full7 space (gadapt 0.6.7), off in every other space; see the full7 section below
+V7_BASELINE_ONLY: dict[str, Any] = dict(as_diversity_target=False, adaptive_step_min_success_rate=0.05, csm_adaptive_step=False)
 DV_FLAGS_WITHOUT_ADAPTIVE_STEP = ("dv_columnar", "dv_cost_diversity", "dv_random", "dv_normal_distribution")
 
 
@@ -331,16 +333,16 @@ BASELINE_V5: dict[str, Any] = {**BASELINE_V4, **V5_BASELINE_ONLY}
 
 
 def complete_v5(config: dict[str, Any]) -> dict[str, Any]:
-    return {**V5_BASELINE_ONLY, **complete_v4(config)}
+    return {**V5_BASELINE_ONLY, **V7_BASELINE_ONLY, **complete_v4(config)}
 
 
 def is_v4(config: dict[str, Any]) -> bool:
     """Whether the configuration uses the separate rate and selection parameters of the full4 and full5 spaces."""
-    return any(name in _V4_ONLY_NAMES or name in V5_BASELINE_ONLY for name in config)
+    return any(name in _V4_ONLY_NAMES or name in V5_BASELINE_ONLY or name in V7_BASELINE_ONLY for name in config)
 
 
 def complete_v4(config: dict[str, Any]) -> dict[str, Any]:
-    unknown = set(config) - set(V4_PARAMETER_NAMES) - set(V5_BASELINE_ONLY)
+    unknown = set(config) - set(V4_PARAMETER_NAMES) - set(V5_BASELINE_ONLY) - set(V7_BASELINE_ONLY)
     if unknown:
         raise ValueError(f"unknown parameters: {', '.join(sorted(unknown))}")
     c = {**BASELINE_V4, **config}
@@ -371,6 +373,11 @@ def _v4_options(c: dict[str, Any]) -> dict[str, Any]:
         options["decision_variable_mutation"] = ", ".join(filter(None, (options["decision_variable_mutation"], "adaptive_step")))
         options["adaptive_step_random_probability"] = float(c.get("adaptive_step_random_probability",
                                                                   V5_BASELINE_ONLY["adaptive_step_random_probability"]))
+        # the options of gadapt 0.6.7 (full7), passed only when they are on, so that the other configurations run with earlier releases
+        if c.get("as_diversity_target"):
+            options["adaptive_step_min_success_rate"] = float(c["adaptive_step_min_success_rate"])
+        if c.get("csm_adaptive_step"):
+            options["candidate_solution_mutation_selection"] = f"{options['candidate_solution_mutation_selection']}, adaptive_step"
     return options
 
 
@@ -538,13 +545,36 @@ def diversity_baseline(space: str) -> dict[str, Any]:
     return c
 
 
+# ---------------------------------------------------------------------------------------------------------------------------------------
+# The "full7" space, for gadapt >= 0.6.7: full6 and the two new options of the "adaptive_step" mutation, both suggested only when
+# dv_adaptive_step is on (they need it):
+# - as_diversity_target + adaptive_step_min_success_rate (0.01-0.2, log): the target success rate of adaptive_step follows the relative
+#   cost diversity of the population, 0.2 at full diversity down to the given value when converged (off: the fixed 1/5 target);
+# - csm_adaptive_step: "adaptive_step" added to candidate_solution_mutation_selection (the decision variables with the widest learned
+#   step width are preferred; README: combine it with "random", which the selection categorical offers).
+# The rule of at least one diversity mutation is the one of full6. A configuration of full6 is the same one in full7, with both off.
+# ---------------------------------------------------------------------------------------------------------------------------------------
+def _v7_parameters():
+    adaptive = lambda c: bool(c.get("dv_adaptive_step"))
+    new = (Parameter("as_diversity_target", "categorical", choices=BOOLEAN, active_if=adaptive),
+           Parameter("adaptive_step_min_success_rate", "float", 0.01, 0.2, log=True,
+                     active_if=lambda c: adaptive(c) and bool(c.get("as_diversity_target"))),
+           Parameter("csm_adaptive_step", "categorical", choices=BOOLEAN, active_if=adaptive))
+    names = [p.name for p in PARAMETERS_FULL6]
+    at = names.index("adaptive_step_random_probability") + 1
+    return (*PARAMETERS_FULL6[:at], *new, *PARAMETERS_FULL6[at:])
+
+
+PARAMETERS_FULL7: tuple[Parameter, ...] = _v7_parameters()
+
+
 def is_v6_space(space: str) -> bool:
-    """Whether the space is full6 or one of the diversity spaces derived from it."""
-    return space == "full6" or space in DIVERSITY_SPACES
+    """Whether the space is full6, full7 or one of the diversity spaces derived from full6."""
+    return space in ("full6", "full7") or space in DIVERSITY_SPACES
 
 
 # rules of a search space that a trial must keep, beyond what GAdapt accepts (infeasibility); a trial that breaks one gets the penalty score
-SPACE_CONSTRAINTS: dict[str, Callable[[dict[str, Any]], Optional[str]]] = {"full6": diversity_violation}
+SPACE_CONSTRAINTS: dict[str, Callable[[dict[str, Any]], Optional[str]]] = {"full6": diversity_violation, "full7": diversity_violation}
 
 
 def space_violation(config: dict[str, Any], space: str) -> Optional[str]:
@@ -558,6 +588,7 @@ SEARCH_SPACES: dict[str, tuple[Parameter, ...]] = {"standard": PARAMETERS, "colu
                                                    "full4": PARAMETERS_FULL4,
                                                    "full5": PARAMETERS_FULL5,
                                                    "full6": PARAMETERS_FULL6,
+                                                   "full7": PARAMETERS_FULL7,
                                                    **DIVERSITY_SPACES}
 
 

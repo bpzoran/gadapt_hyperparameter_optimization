@@ -55,7 +55,8 @@ are the model. Every docstring has, in this order:
 1. What it is for: algorithm, group, functions and use cases, transform, "with a budget of 2,000 evaluations per variable (40,000
    evaluations)", and how `auto` chooses it.
 2. Needs (GAdapt): the minimal gadapt version for the options used (>= 0.6.4 for the columnar diversity selection, >= 0.6.2 for
-   adaptive_step) and "Validated with gadapt 0.6.4".
+   adaptive_step) and "Validated with gadapt 0.6.4" (0.6.7 for the gadapt_067 studies; then say whether it uses an option newer than
+   the 0.6.6 of requirements.txt).
 3. HOW IT WAS FOUND: study name, trials and random start trials, search space, runs per function and trial, the warm start, the area
    score in one sentence, "This is trial N, the best of the three configurations validated (range)".
 4. GAdapt: its diversity rules in words (which rule sets what), and that adaptive_step is not a diversity rule.
@@ -80,7 +81,7 @@ checked in its code.
 ## 5. Smoke run
 
 A short run checks that the files load and `auto` picks them (not the results). From the gadapt_experiments root, with its own
-virtual environment (its `requirements.txt` pins gadapt 0.6.6; the configurations were validated with 0.6.4):
+virtual environment (its `requirements.txt` pins gadapt 0.6.6; the configurations were validated with 0.6.4, the gadapt_067 ones with 0.6.7):
 
 macOS:
 ```bash

@@ -48,6 +48,7 @@ a failed configuration gets the penalty log10 = 6. Code: `gadapt_hpo/evaluation.
 | CMA-ES | 100 (20) | standard (population_size, sigma_fraction) |
 | SciPy DE | 150 (30) | standard |
 | GAdapt diversity spaces | 120 (25), no warm starts | div-* |
+| GAdapt 0.6.7 retune (`gadapt_067`) | 100 (20), warm start from the full6 2000/variable studies | full7 |
 
 Runs per function and trial: separable and non-separable 8, rotated (all ten functions, shifted and rotated) 4; 4 instances.
 Validation: the top 3 trials with 10 fresh-seed runs per function, plus the baseline and the extras of `campaign_20d_2000.json` (the
@@ -72,13 +73,15 @@ Study names: `<strategy>-<separable|nonseparable|all>-20d-2000-<shifted|shifted-
 | SciPy DE | done | commit abcd317 (trials 3, 116, 118; non-separable `_20d` is new) |
 | PyGAD random, blend | done 2026-12-20 | commit 835a579 (trials 35, 167, 141) |
 | PyGAD adaptive, blend | done 2026-12-20 | commit 2c87c0d (trials 172, 132, 148); README and run comments updated |
+| GAdapt 0.6.7 retune (full7, `gadapt_067`) | done 2026-12-20 | commit f3938d2 (non-separable trial 78, rotated 91; separable unchanged), **not pushed** |
 | Cross-comparison | not started | - |
 
 The five gadapt_experiments commits above (3897eb3, b77b002, abcd317, 835a579, 2c87c0d) are pushed to GitHub (2026-12-20). Every `_20d`
-configuration of every algorithm is tuned for 2,000 evaluations per variable: the retune is complete.
+configuration of every algorithm is tuned for 2,000 evaluations per variable: the retune is complete. The later commit f3938d2 (GAdapt
+non-separable and rotated from the 0.6.7 retune) is not pushed yet.
 
 Rough durations on a 14-core Mac: GAdapt group 1.5-2 h; diversity space ~1.5 h (all three groups); PyGAD ~9 h per variant (rotated is
-6 h of it); CMA-ES ~40 min; SciPy DE ~40 min.
+6 h of it); CMA-ES ~40 min; SciPy DE ~40 min; gadapt_067 (100 trials) ~1 h separable, ~1.3 h non-separable, ~45 min rotated.
 
 ## Results (validated, mean log10 area gap, 10 runs per function; lower is better)
 
@@ -94,6 +97,26 @@ Rough durations on a 14-core Mac: GAdapt group 1.5-2 h; diversity space ~1.5 h (
 | PyGAD random (native only, not applied) | -8.03 -> -1.39 | -3.39 -> -0.58 | -2.37 -> +0.35 |
 
 In every PyGAD blend study all 20 best trials used the blend crossover and the roulette wheel selection.
+
+### GAdapt 0.6.7 retune (full7 = full6 + the two adaptive_step options of gadapt 0.6.7; studies `gadapt-067-*`)
+
+The new options: `adaptive_step_min_success_rate` (flag `as_diversity_target` + the rate, 0.01-0.2 log: the target success rate of
+adaptive_step follows the cost diversity) and `csm_adaptive_step` ("adaptive_step" added to candidate_solution_mutation_selection), both
+only with adaptive_step. Warm start: the top 3 validated full6 configurations of each group, plus the best adaptive_step trial with the
+new options added (0.05 / selection / both). Validation on gadapt 0.6.7. Re-run on 0.6.7, the current non-separable and rotated `_20d`
+score exactly as on 0.6.4; the separable one (trial 196) scores -8.991 against -9.001, because it uses the decay of the lower bound of the
+standard deviation, which gadapt 0.6.6 changed (floor 1e-15 instead of 1e-9, and a restart cycle).
+
+| Group | Current `_20d` | New winner | New options in it |
+|---|---|---|---|
+| Separable | -8.991 (trial 196) | -8.986 (trial 53): not applied, no gain | none |
+| Non-separable | -4.673 (trial 245) | **-4.869** (trial 78), better on all 5 functions: applied | none |
+| Rotated | -2.505 (trial 119) | **-2.806** (trial 91), weak (Styblinski-Tang): applied | none |
+
+Adding the diversity target (0.05) to a good adaptive_step configuration made it worse in every group (search scores -8.71 -> -5.09,
+-5.02 -> -4.23, -2.23 -> -1.39); no top trial uses it. The selection was neutral on separable and non-separable; on rotated it looked
+better in the search (-2.23 -> -2.48, 5 of the 6 best trials) but its two validated configurations (-2.06, -2.33) lost to the current one.
+For the research: a negative result for the diversity-driven target of adaptive_step.
 
 ### Diversity studies (best validated configuration of each space)
 
