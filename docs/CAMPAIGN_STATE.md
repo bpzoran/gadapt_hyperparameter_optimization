@@ -70,12 +70,13 @@ Study names: `<strategy>-<separable|nonseparable|all>-20d-2000-<shifted|shifted-
 | PyGAD random, native crossovers | done, **not applied** (straw man) | - |
 | CMA-ES | done | commit b77b002 (trials 49, 31, 52) |
 | SciPy DE | done | commit abcd317 (trials 3, 116, 118; non-separable `_20d` is new) |
-| PyGAD random, blend | **running** since 2026-12-20 ~08:30 (`run_20d_2000_campaign.sh pygad_random area blend`) | pending |
-| PyGAD adaptive, blend | queued after PyGAD random in the same command | pending |
+| PyGAD random, blend | done 2026-12-20 | commit 835a579 (trials 35, 167, 141) |
+| PyGAD adaptive, blend | done 2026-12-20 | commit 2c87c0d (trials 172, 132, 148); README and run comments updated |
 | Cross-comparison | not started | - |
 
-The three gadapt_experiments commits above were **not pushed** (the push failed from the tuning computer: proxy 403 / timeout). Push
-them from a computer that can reach GitHub: `git push origin main` in gadapt_experiments.
+The five gadapt_experiments commits above (3897eb3, b77b002, abcd317, 835a579, 2c87c0d) were **not pushed** (the push failed from the
+tuning computer: proxy 403 / timeout). Push them from a computer that can reach GitHub: `git push origin main` in gadapt_experiments.
+With them, every `_20d` configuration of every algorithm is tuned for 2,000 evaluations per variable: the retune is complete.
 
 Rough durations on a 14-core Mac: GAdapt group 1.5-2 h; diversity space ~1.5 h (all three groups); PyGAD ~9 h per variant (rotated is
 6 h of it); CMA-ES ~40 min; SciPy DE ~40 min.
@@ -89,7 +90,11 @@ Rough durations on a 14-core Mac: GAdapt group 1.5-2 h; diversity space ~1.5 h (
 | GAdapt | -8.97 -> -9.00 | -4.71 -> -4.67 (weak: better on Schwefel 1.2, worse on Griewank) | -2.03 -> -2.51 |
 | CMA-ES | -6.91 -> -6.75 (no evidence: Styblinski-Tang runs) | -7.18 -> -7.19 | -6.95 -> -6.96 |
 | SciPy DE | -8.82 -> -8.81 | none (50-D config -4.86) -> -5.87 | +0.43 -> -2.71 |
+| PyGAD random (blend) | -8.03 -> -8.67 | -3.39 -> -3.57 (weak: Schwefel 1.2) | -2.37 -> -2.36 (no evidence) |
+| PyGAD adaptive (blend) | -6.82 -> -7.67 | -2.72 -> -3.06 (50-D config -3.10: weak) | -0.22 -> -1.80 (50-D config -1.81) |
 | PyGAD random (native only, not applied) | -8.03 -> -1.39 | -3.39 -> -0.58 | -2.37 -> +0.35 |
+
+In every PyGAD blend study all 20 best trials used the blend crossover and the roulette wheel selection.
 
 ### Diversity studies (best validated configuration of each space)
 
@@ -125,7 +130,7 @@ parent_diversity; columnar_selection = candidate_solution_mutation_selection wit
 
 ## Left to do
 
-1. Wait for the PyGAD blend studies; apply PyGAD random, commit (and push if possible); then PyGAD adaptive, commit.
+1. Push the five gadapt_experiments commits (see Status).
 2. Cross-comparison: each diversity space's winner against tuned PyGAD random (blend) and both GAdapt controls, on fresh seeds, 25-30
    runs per function, paired Wilcoxon with Holm correction, plus ECDF / convergence plots.
 3. Offered, not yet asked for: leave-one-out ablations of the non-separable and rotated winners; studies of the crossover diversity

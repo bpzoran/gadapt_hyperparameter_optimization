@@ -92,7 +92,10 @@ Windows (PowerShell):
 .\run.ps1 --usecase 4 5 --variable_numbers 20 --function_transform shifted --budget_mode evaluations_per_variable `
   --evaluations_per_variable 50 --num_runs 2 --base_output_dir <scratch dir>
 ```
-Repeat with `--usecase 4 --function_transform shifted_rotated`. The log must show "configuration '<group>_20d'" with the new values
+PyGAD (and any strategy off in the run file) must be switched on: add `--pygad_random_mutation_enabled true
+--pygad_adaptive_mutation_enabled true` (and, to save time, `--gadapt_diversity_mutation_enabled false --cmaes_enabled false
+--scipy_de_enabled false`). Write the flags out in the command: a zsh variable holding them is passed as one argument and silently
+ignored. Repeat with `--usecase 4 --function_transform shifted_rotated`. The log (`<scratch dir>/<timestamp>/log/*.log`) must show "configuration '<group>_20d'" with the new values
 for the algorithm, and no error or traceback. Use a scratch output directory so the results folder of the project stays clean.
 
 ## 6. Commit
