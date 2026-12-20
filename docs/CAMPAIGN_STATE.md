@@ -74,9 +74,8 @@ Study names: `<strategy>-<separable|nonseparable|all>-20d-2000-<shifted|shifted-
 | PyGAD adaptive, blend | done 2026-12-20 | commit 2c87c0d (trials 172, 132, 148); README and run comments updated |
 | Cross-comparison | not started | - |
 
-The five gadapt_experiments commits above (3897eb3, b77b002, abcd317, 835a579, 2c87c0d) were **not pushed** (the push failed from the
-tuning computer: proxy 403 / timeout). Push them from a computer that can reach GitHub: `git push origin main` in gadapt_experiments.
-With them, every `_20d` configuration of every algorithm is tuned for 2,000 evaluations per variable: the retune is complete.
+The five gadapt_experiments commits above (3897eb3, b77b002, abcd317, 835a579, 2c87c0d) are pushed to GitHub (2026-12-20). Every `_20d`
+configuration of every algorithm is tuned for 2,000 evaluations per variable: the retune is complete.
 
 Rough durations on a 14-core Mac: GAdapt group 1.5-2 h; diversity space ~1.5 h (all three groups); PyGAD ~9 h per variant (rotated is
 6 h of it); CMA-ES ~40 min; SciPy DE ~40 min.
@@ -130,9 +129,8 @@ parent_diversity; columnar_selection = candidate_solution_mutation_selection wit
 
 ## Left to do
 
-1. Push the five gadapt_experiments commits (see Status).
-2. Cross-comparison: each diversity space's winner against tuned PyGAD random (blend) and both GAdapt controls, on fresh seeds, 25-30
+1. Cross-comparison: each diversity space's winner against tuned PyGAD random (blend) and both GAdapt controls, on fresh seeds, 25-30
    runs per function, paired Wilcoxon with Holm correction, plus ECDF / convergence plots.
-3. Offered, not yet asked for: leave-one-out ablations of the non-separable and rotated winners; studies of the crossover diversity
+2. Offered, not yet asked for: leave-one-out ablations of the non-separable and rotated winners; studies of the crossover diversity
    rules (co_columnar, co_cost_diversity; about +7 h); the five single-rule spaces without adaptive_step.
-4. At the end, suggest making 2,000 the default `--evaluations_per_variable` in gadapt_experiments' run files (ask the user).
+3. At the end, suggest making 2,000 the default `--evaluations_per_variable` in gadapt_experiments' run files (ask the user).
