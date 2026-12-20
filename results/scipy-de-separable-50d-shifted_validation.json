@@ -1,0 +1,180 @@
+{
+ "settings": {
+  "budget_mode": "evaluations_per_variable",
+  "evaluations_per_variable": 800,
+  "max_evaluations": 20000,
+  "dimensions": [
+   50
+  ],
+  "functions": [
+   "sphere",
+   "rastrigin",
+   "styblinski_tang"
+  ],
+  "function_transform": "shifted",
+  "runs_per_problem": 8,
+  "instances": 4,
+  "seeds": "per_trial",
+  "seed": 0,
+  "strategy": "scipy_de"
+ },
+ "runs_per_problem": 20,
+ "library": {
+  "package": "scipy",
+  "version": "1.17.1"
+ },
+ "candidates": {
+  "baseline": {
+   "score": -1.4964719799632018,
+   "difference_to_baseline": 0.0,
+   "problems_better": 0,
+   "problems_worse": 0,
+   "wilcoxon_p": NaN,
+   "failures": 0,
+   "config": {
+    "popsize": 1,
+    "strategy": "best1exp",
+    "mutation_low": 0.5,
+    "mutation_high": 1.0,
+    "recombination": 0.7
+   },
+   "problems": {
+    "sphere-50": {
+     "mean_log_gap": -3.845898286086546,
+     "mean_gap": 0.00014934083770102013,
+     "median_gap": 0.00015114484516245847,
+     "runs": 20,
+     "failures": 0
+    },
+    "rastrigin-50": {
+     "mean_log_gap": 1.6756818428828808,
+     "mean_gap": 47.54613099379952,
+     "median_gap": 47.17109055392325,
+     "runs": 20,
+     "failures": 0
+    },
+    "styblinski_tang-50": {
+     "mean_log_gap": -2.31919949668594,
+     "mean_gap": 0.005128007834889559,
+     "median_gap": 0.004544620032561397,
+     "runs": 20,
+     "failures": 0
+    }
+   }
+  },
+  "top1 (trial 140)": {
+   "score": -4.94034000443282,
+   "difference_to_baseline": -3.4438680244696185,
+   "problems_better": 3,
+   "problems_worse": 0,
+   "wilcoxon_p": 0.25,
+   "failures": 0,
+   "config": {
+    "popsize": 1,
+    "strategy": "randtobest1bin",
+    "mutation_low": 0.16626907362923674,
+    "mutation_high": 0.4129527713473863,
+    "recombination": 0.05062340395705392
+   },
+   "problems": {
+    "sphere-50": {
+     "mean_log_gap": -8.0,
+     "mean_gap": 1.0000000000000002e-08,
+     "median_gap": 1e-08,
+     "runs": 20,
+     "failures": 0
+    },
+    "rastrigin-50": {
+     "mean_log_gap": 1.1789799867015405,
+     "mean_gap": 16.66053463415237,
+     "median_gap": 15.432658888479551,
+     "runs": 20,
+     "failures": 0
+    },
+    "styblinski_tang-50": {
+     "mean_log_gap": -8.0,
+     "mean_gap": 1.0000000000000002e-08,
+     "median_gap": 1e-08,
+     "runs": 20,
+     "failures": 0
+    }
+   }
+  },
+  "top2 (trial 131)": {
+   "score": -4.962424485166886,
+   "difference_to_baseline": -3.465952505203684,
+   "problems_better": 3,
+   "problems_worse": 0,
+   "wilcoxon_p": 0.25,
+   "failures": 0,
+   "config": {
+    "popsize": 1,
+    "strategy": "randtobest1bin",
+    "mutation_low": 0.10150874044277566,
+    "mutation_high": 0.5807024283706212,
+    "recombination": 0.05617396203885261
+   },
+   "problems": {
+    "sphere-50": {
+     "mean_log_gap": -8.0,
+     "mean_gap": 1.0000000000000002e-08,
+     "median_gap": 1e-08,
+     "runs": 20,
+     "failures": 0
+    },
+    "rastrigin-50": {
+     "mean_log_gap": 1.1127265444993433,
+     "mean_gap": 14.901524776564617,
+     "median_gap": 14.050821931918335,
+     "runs": 20,
+     "failures": 0
+    },
+    "styblinski_tang-50": {
+     "mean_log_gap": -8.0,
+     "mean_gap": 1.0000000000000002e-08,
+     "median_gap": 1e-08,
+     "runs": 20,
+     "failures": 0
+    }
+   }
+  },
+  "top3 (trial 136)": {
+   "score": -4.9290712633272316,
+   "difference_to_baseline": -3.4325992833640298,
+   "problems_better": 3,
+   "problems_worse": 0,
+   "wilcoxon_p": 0.25,
+   "failures": 0,
+   "config": {
+    "popsize": 1,
+    "strategy": "randtobest1bin",
+    "mutation_low": 0.10749922208759617,
+    "mutation_high": 0.5377344541510504,
+    "recombination": 0.06370980642710407
+   },
+   "problems": {
+    "sphere-50": {
+     "mean_log_gap": -8.0,
+     "mean_gap": 1.0000000000000002e-08,
+     "median_gap": 1e-08,
+     "runs": 20,
+     "failures": 0
+    },
+    "rastrigin-50": {
+     "mean_log_gap": 1.2127862100183058,
+     "mean_gap": 18.434249817642645,
+     "median_gap": 19.522162602294827,
+     "runs": 20,
+     "failures": 0
+    },
+    "styblinski_tang-50": {
+     "mean_log_gap": -8.0,
+     "mean_gap": 1.0000000000000002e-08,
+     "median_gap": 1e-08,
+     "runs": 20,
+     "failures": 0
+    }
+   }
+  }
+ }
+}

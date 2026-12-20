@@ -1,0 +1,283 @@
+{
+ "settings": {
+  "budget_mode": "evaluations_per_variable",
+  "evaluations_per_variable": 800,
+  "max_evaluations": 20000,
+  "dimensions": [
+   50
+  ],
+  "functions": [
+   "sphere",
+   "rosenbrock",
+   "rastrigin",
+   "ackley",
+   "griewank",
+   "styblinski_tang"
+  ],
+  "function_transform": "shifted_rotated",
+  "runs_per_problem": 4,
+  "instances": 4,
+  "seeds": "per_trial",
+  "seed": 0
+ },
+ "runs_per_problem": 20,
+ "gadapt_version": "0.5.6",
+ "candidates": {
+  "baseline": {
+   "score": -0.26716120473052296,
+   "difference_to_baseline": 0.0,
+   "problems_better": 0,
+   "problems_worse": 0,
+   "wilcoxon_p": NaN,
+   "failures": 0,
+   "config": {
+    "population_size": 64,
+    "keep_elitism_percentage": 50.0,
+    "percentage_of_mutation_candidate_solutions": 60.0,
+    "percentage_of_mutation_decision_variables": 60.0,
+    "population_mutation": "cost_diversity, variable_columnar_diversity, parent_diversity, random",
+    "candidate_solution_mutation": "variable_columnar_diversity, random",
+    "decision_variable_mutation": "variable_columnar_diversity,cost_diversity, random",
+    "crossover_probability": 0.5,
+    "immigration_number": 0,
+    "crossover": "blending"
+   },
+   "problems": {
+    "sphere-50": {
+     "mean_log_gap": -4.155921994008775,
+     "mean_gap": 7.270323726737515e-05,
+     "median_gap": 7.151201175483514e-05,
+     "runs": 20,
+     "failures": 0
+    },
+    "rosenbrock-50": {
+     "mean_log_gap": -0.1449748700410759,
+     "mean_gap": 0.8224829847026938,
+     "median_gap": 0.6532748061607545,
+     "runs": 20,
+     "failures": 0
+    },
+    "rastrigin-50": {
+     "mean_log_gap": 1.9533031991182388,
+     "mean_gap": 91.65876621483503,
+     "median_gap": 87.57264939011898,
+     "runs": 20,
+     "failures": 0
+    },
+    "ackley-50": {
+     "mean_log_gap": 0.40888768682114945,
+     "mean_gap": 2.580515233773588,
+     "median_gap": 2.554702093114074,
+     "runs": 20,
+     "failures": 0
+    },
+    "griewank-50": {
+     "mean_log_gap": -1.6034590784206249,
+     "mean_gap": 0.026313341250886097,
+     "median_gap": 0.02396041419646755,
+     "runs": 20,
+     "failures": 0
+    },
+    "styblinski_tang-50": {
+     "mean_log_gap": 1.9391978281479498,
+     "mean_gap": 96.68088329842837,
+     "median_gap": 90.5427498013396,
+     "runs": 20,
+     "failures": 0
+    }
+   }
+  },
+  "top1 (trial 63)": {
+   "score": -1.1407020593406403,
+   "difference_to_baseline": -0.8735408546101173,
+   "problems_better": 4,
+   "problems_worse": 2,
+   "wilcoxon_p": 0.3125,
+   "failures": 0,
+   "config": {
+    "population_size": 16,
+    "keep_elitism_percentage": 49.58125325647773,
+    "percentage_of_mutation_candidate_solutions": 90.44302902904795,
+    "percentage_of_mutation_decision_variables": 6.4060493348751795,
+    "population_mutation": "cost_diversity, parent_diversity, random",
+    "candidate_solution_mutation": "random",
+    "decision_variable_mutation": "cost_diversity, random",
+    "crossover_probability": 0.7343546487893438,
+    "immigration_number": 0,
+    "crossover": "blending, variable_columnar_diversity, cost_diversity"
+   },
+   "problems": {
+    "sphere-50": {
+     "mean_log_gap": -6.615513444231283,
+     "mean_gap": 2.578936803798269e-07,
+     "median_gap": 2.342854154734982e-07,
+     "runs": 20,
+     "failures": 0
+    },
+    "rosenbrock-50": {
+     "mean_log_gap": -1.9071427762295006,
+     "mean_gap": 0.03104680385969924,
+     "median_gap": 0.012543370838594779,
+     "runs": 20,
+     "failures": 0
+    },
+    "rastrigin-50": {
+     "mean_log_gap": 2.2309634322538114,
+     "mean_gap": 173.37393221307912,
+     "median_gap": 177.59948769271332,
+     "runs": 20,
+     "failures": 0
+    },
+    "ackley-50": {
+     "mean_log_gap": 0.6302194554254815,
+     "mean_gap": 4.2948067491793,
+     "median_gap": 4.285256285059621,
+     "runs": 20,
+     "failures": 0
+    },
+    "griewank-50": {
+     "mean_log_gap": -3.039311472685342,
+     "mean_gap": 0.005669030137926495,
+     "median_gap": 0.00017376856902800997,
+     "runs": 20,
+     "failures": 0
+    },
+    "styblinski_tang-50": {
+     "mean_log_gap": 1.8565724494229898,
+     "mean_gap": 76.94493968714102,
+     "median_gap": 70.6836074669219,
+     "runs": 20,
+     "failures": 0
+    }
+   }
+  },
+  "top2 (trial 69)": {
+   "score": -1.1626100355211708,
+   "difference_to_baseline": -0.8954488307906479,
+   "problems_better": 4,
+   "problems_worse": 2,
+   "wilcoxon_p": 0.3125,
+   "failures": 0,
+   "config": {
+    "population_size": 19,
+    "keep_elitism_percentage": 52.49854173311032,
+    "percentage_of_mutation_candidate_solutions": 78.5939899091698,
+    "percentage_of_mutation_decision_variables": 5.013438726177871,
+    "population_mutation": "cost_diversity, parent_diversity, random",
+    "candidate_solution_mutation": "random",
+    "decision_variable_mutation": "cost_diversity, random",
+    "crossover_probability": 0.6247364430896983,
+    "immigration_number": 0,
+    "crossover": "blending, variable_columnar_diversity, cost_diversity"
+   },
+   "problems": {
+    "sphere-50": {
+     "mean_log_gap": -6.538957426757278,
+     "mean_gap": 3.1670859511461925e-07,
+     "median_gap": 2.861548061912056e-07,
+     "runs": 20,
+     "failures": 0
+    },
+    "rosenbrock-50": {
+     "mean_log_gap": -2.0852227091733515,
+     "mean_gap": 0.01737108107989926,
+     "median_gap": 0.007162978164242111,
+     "runs": 20,
+     "failures": 0
+    },
+    "rastrigin-50": {
+     "mean_log_gap": 2.2042860687999672,
+     "mean_gap": 162.62559034790712,
+     "median_gap": 160.1879286365706,
+     "runs": 20,
+     "failures": 0
+    },
+    "ackley-50": {
+     "mean_log_gap": 0.6071708483999773,
+     "mean_gap": 4.076218396528574,
+     "median_gap": 4.153431022608807,
+     "runs": 20,
+     "failures": 0
+    },
+    "griewank-50": {
+     "mean_log_gap": -3.0497781052177513,
+     "mean_gap": 0.005715531308839339,
+     "median_gap": 0.0002441776858108091,
+     "runs": 20,
+     "failures": 0
+    },
+    "styblinski_tang-50": {
+     "mean_log_gap": 1.8868411108214111,
+     "mean_gap": 82.79528045202488,
+     "median_gap": 84.82032123077249,
+     "runs": 20,
+     "failures": 0
+    }
+   }
+  },
+  "top3 (trial 200)": {
+   "score": -1.1954214652161292,
+   "difference_to_baseline": -0.9282602604856063,
+   "problems_better": 3,
+   "problems_worse": 3,
+   "wilcoxon_p": 0.4375,
+   "failures": 0,
+   "config": {
+    "population_size": 16,
+    "keep_elitism_percentage": 58.037658365446305,
+    "percentage_of_mutation_candidate_solutions": 99.48605332557833,
+    "percentage_of_mutation_decision_variables": 5.248464110049805,
+    "population_mutation": "cost_diversity, parent_diversity, random",
+    "candidate_solution_mutation": "random",
+    "decision_variable_mutation": "cost_diversity, random",
+    "crossover_probability": 0.6811170819257459,
+    "immigration_number": 0,
+    "crossover": "blending, variable_columnar_diversity, cost_diversity"
+   },
+   "problems": {
+    "sphere-50": {
+     "mean_log_gap": -6.550128163034394,
+     "mean_gap": 3.0681762997535623e-07,
+     "median_gap": 3.230937352223158e-07,
+     "runs": 20,
+     "failures": 0
+    },
+    "rosenbrock-50": {
+     "mean_log_gap": -2.261114203858523,
+     "mean_gap": 0.014014831161251282,
+     "median_gap": 0.006760625497577192,
+     "runs": 20,
+     "failures": 0
+    },
+    "rastrigin-50": {
+     "mean_log_gap": 2.2473920809534187,
+     "mean_gap": 179.48986592263245,
+     "median_gap": 177.10197926953057,
+     "runs": 20,
+     "failures": 0
+    },
+    "ackley-50": {
+     "mean_log_gap": 0.6211431171888633,
+     "mean_gap": 4.203167820365079,
+     "median_gap": 4.246462182014678,
+     "runs": 20,
+     "failures": 0
+    },
+    "griewank-50": {
+     "mean_log_gap": -3.190912120715692,
+     "mean_gap": 0.005532361197347563,
+     "median_gap": 0.00015295742091947506,
+     "runs": 20,
+     "failures": 0
+    },
+    "styblinski_tang-50": {
+     "mean_log_gap": 1.961090498169551,
+     "mean_gap": 95.41856931175711,
+     "median_gap": 98.95705399349549,
+     "runs": 20,
+     "failures": 0
+    }
+   }
+  }
+ }
+}

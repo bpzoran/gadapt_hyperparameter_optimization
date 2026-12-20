@@ -1,0 +1,196 @@
+{
+ "settings": {
+  "budget_mode": "evaluations_per_variable",
+  "evaluations_per_variable": 800,
+  "max_evaluations": 20000,
+  "dimensions": [
+   50
+  ],
+  "functions": [
+   "sphere",
+   "rastrigin",
+   "styblinski_tang"
+  ],
+  "function_transform": "shifted",
+  "runs_per_problem": 8,
+  "instances": 4,
+  "seeds": "per_trial",
+  "seed": 0
+ },
+ "runs_per_problem": 20,
+ "gadapt_version": "0.5.6",
+ "candidates": {
+  "baseline": {
+   "score": -1.6577764886889972,
+   "difference_to_baseline": 0.0,
+   "problems_better": 0,
+   "problems_worse": 0,
+   "wilcoxon_p": NaN,
+   "failures": 0,
+   "config": {
+    "population_size": 64,
+    "keep_elitism_percentage": 50.0,
+    "percentage_of_mutation_candidate_solutions": 60.0,
+    "percentage_of_mutation_decision_variables": 60.0,
+    "population_mutation": "cost_diversity, variable_columnar_diversity, parent_diversity, random",
+    "candidate_solution_mutation": "variable_columnar_diversity, random",
+    "decision_variable_mutation": "variable_columnar_diversity,cost_diversity, random",
+    "crossover_probability": 0.5,
+    "immigration_number": 0,
+    "crossover": "blending"
+   },
+   "problems": {
+    "sphere-50": {
+     "mean_log_gap": -4.178963141062854,
+     "mean_gap": 7.083114934245267e-05,
+     "median_gap": 6.851891991832841e-05,
+     "runs": 20,
+     "failures": 0
+    },
+    "rastrigin-50": {
+     "mean_log_gap": 1.1629235965236324,
+     "mean_gap": 14.968646470540923,
+     "median_gap": 16.020614327305452,
+     "runs": 20,
+     "failures": 0
+    },
+    "styblinski_tang-50": {
+     "mean_log_gap": -1.9572899215277701,
+     "mean_gap": 0.015423307011906218,
+     "median_gap": 0.009349743248208142,
+     "runs": 20,
+     "failures": 0
+    }
+   }
+  },
+  "top1 (trial 79)": {
+   "score": -3.37108980220562,
+   "difference_to_baseline": -1.713313313516623,
+   "problems_better": 3,
+   "problems_worse": 0,
+   "wilcoxon_p": 0.25,
+   "failures": 0,
+   "config": {
+    "population_size": 18,
+    "keep_elitism_percentage": 71.07142043899785,
+    "percentage_of_mutation_candidate_solutions": 98.5450323879306,
+    "percentage_of_mutation_decision_variables": 27.95857887608401,
+    "population_mutation": "cost_diversity, variable_columnar_diversity, parent_diversity, random",
+    "candidate_solution_mutation": "variable_columnar_diversity",
+    "decision_variable_mutation": "variable_columnar_diversity, cost_diversity, random",
+    "crossover_probability": 0.43687838534302387,
+    "immigration_number": 0,
+    "crossover": "blending, variable_columnar_diversity, cost_diversity"
+   },
+   "problems": {
+    "sphere-50": {
+     "mean_log_gap": -5.912708356213098,
+     "mean_gap": 1.2842937572128952e-06,
+     "median_gap": 1.1390078637174355e-06,
+     "runs": 20,
+     "failures": 0
+    },
+    "rastrigin-50": {
+     "mean_log_gap": 0.17294842379130865,
+     "mean_gap": 2.6217233911668303,
+     "median_gap": 2.525233384866027,
+     "runs": 20,
+     "failures": 0
+    },
+    "styblinski_tang-50": {
+     "mean_log_gap": -4.37350947419507,
+     "mean_gap": 4.520951330277967e-05,
+     "median_gap": 4.449914558790624e-05,
+     "runs": 20,
+     "failures": 0
+    }
+   }
+  },
+  "top2 (trial 223)": {
+   "score": -3.317289564133942,
+   "difference_to_baseline": -1.6595130754449448,
+   "problems_better": 3,
+   "problems_worse": 0,
+   "wilcoxon_p": 0.25,
+   "failures": 0,
+   "config": {
+    "population_size": 18,
+    "keep_elitism_percentage": 67.70748041508632,
+    "percentage_of_mutation_candidate_solutions": 76.23632108592517,
+    "percentage_of_mutation_decision_variables": 24.6097787538571,
+    "population_mutation": "cost_diversity, variable_columnar_diversity, parent_diversity, random",
+    "candidate_solution_mutation": "variable_columnar_diversity",
+    "decision_variable_mutation": "variable_columnar_diversity, cost_diversity, random",
+    "crossover_probability": 0.38293853505274295,
+    "immigration_number": 0,
+    "crossover": "blending, variable_columnar_diversity, cost_diversity"
+   },
+   "problems": {
+    "sphere-50": {
+     "mean_log_gap": -5.837125690528271,
+     "mean_gap": 1.6076694485416606e-06,
+     "median_gap": 1.3007182093140413e-06,
+     "runs": 20,
+     "failures": 0
+    },
+    "rastrigin-50": {
+     "mean_log_gap": 0.3884506886187753,
+     "mean_gap": 2.911158385524723,
+     "median_gap": 2.0316939928028717,
+     "runs": 20,
+     "failures": 0
+    },
+    "styblinski_tang-50": {
+     "mean_log_gap": -4.5031936904923295,
+     "mean_gap": 3.599116571422201e-05,
+     "median_gap": 2.6568109547042695e-05,
+     "runs": 20,
+     "failures": 0
+    }
+   }
+  },
+  "top3 (trial 100)": {
+   "score": -3.3314239029816846,
+   "difference_to_baseline": -1.6736474142926874,
+   "problems_better": 3,
+   "problems_worse": 0,
+   "wilcoxon_p": 0.25,
+   "failures": 0,
+   "config": {
+    "population_size": 18,
+    "keep_elitism_percentage": 65.90445172253837,
+    "percentage_of_mutation_candidate_solutions": 91.39141829835533,
+    "percentage_of_mutation_decision_variables": 17.272305372088226,
+    "population_mutation": "cost_diversity, variable_columnar_diversity, parent_diversity, random",
+    "candidate_solution_mutation": "variable_columnar_diversity",
+    "decision_variable_mutation": "variable_columnar_diversity, cost_diversity, random",
+    "crossover_probability": 0.5206481989312634,
+    "immigration_number": 0,
+    "crossover": "blending, variable_columnar_diversity, cost_diversity"
+   },
+   "problems": {
+    "sphere-50": {
+     "mean_log_gap": -5.890878832670617,
+     "mean_gap": 1.4089767072265357e-06,
+     "median_gap": 1.1442715117061196e-06,
+     "runs": 20,
+     "failures": 0
+    },
+    "rastrigin-50": {
+     "mean_log_gap": 0.37607016117053804,
+     "mean_gap": 3.2517823186051116,
+     "median_gap": 3.001329229841275,
+     "runs": 20,
+     "failures": 0
+    },
+    "styblinski_tang-50": {
+     "mean_log_gap": -4.479463037444973,
+     "mean_gap": 3.5810754002341125e-05,
+     "median_gap": 3.486233106286818e-05,
+     "runs": 20,
+     "failures": 0
+    }
+   }
+  }
+ }
+}

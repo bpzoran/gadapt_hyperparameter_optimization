@@ -1,0 +1,133 @@
+# State of the 20-variable, 2,000-evaluations-per-variable tuning campaign
+
+Last updated 2026-12-20. This file is the hand-off between computers: what was decided, what has run, what the results are and what is
+left. The skills in `.claude/skills/` describe how to do the work; this file says where it stands. Update it whenever a step finishes.
+
+## The two goals
+
+1. **Retune all five algorithms** of `gadapt_experiments` (GAdapt, PyGAD random, PyGAD adaptive, CMA-ES, SciPy DE) for 20 variables
+   and 2,000 evaluations per variable (40,000 evaluations per run), and write the winners into the `_20d` configuration files of
+   `gadapt_experiments`. After each algorithm: apply, commit, push (if the push fails, commit only), then the next algorithm.
+2. **The research claim:** GAdapt's diversity mutation rules contribute to convergence. Each rule working on its own is enough; they
+   need not work together. The claim is tested with one study per rule, two GAdapt controls without diversity, and a cross-library
+   baseline (tuned PyGAD with random mutation).
+
+## Rules agreed with the user
+
+- 20 variables, 2,000 evaluations per variable, **area scoring** (see below), same groups and design as the earlier 10,000-per-variable
+  campaign (`run_20d_campaign.sh`).
+- Warm starts from the validated winners of the 10,000-per-variable studies (`campaign_20d_2000.json`).
+- New results **replace** the previous `_20d` files, even when the previous file validates a little better; the docstring then says
+  so ("weak evidence" / "no evidence of a gain").
+- GAdapt (full6 space): every configuration has **at least one diversity mutation rule**, and no parameter is tuned that does not change
+  the run (inactive parameters are not suggested).
+- PyGAD: parent selection may use the experiments' custom roulette wheel. The first rule was "PyGAD only with its own (native)
+  crossovers"; on 2026-12-20 the user changed it to **retune PyGAD with the experiments' blend crossover allowed** (native-only PyGAD was
+  a straw man: separable -1.39 against -8.03 with blend).
+- `adaptive_step` (a one-fifth-success step size) is **not** a diversity rule. The user allowed it as a non-diversity alternative in the
+  first control and in the single-rule spaces whose rule does not touch the variable mutation (the `+as` spaces). The full6 space
+  counts it as diversity (a known quirk, kept for comparability; no full6 winner relies on it alone).
+- Two controls: `div-none+as` (no diversity, adaptive_step allowed) and `div-none` (no diversity, no adaptive_step; added 2026-12-19).
+- The user declined (for now) the five single-rule studies without adaptive_step (`div-only-<rule>` without `+as`, about 7.5 h).
+- If something is unclear, ask the user before proceeding.
+
+## Area scoring
+
+A run that reaches a gap of 1e-8 counts as a gap of 1e-8 x A, where A (0 to 1) is the normalized area under its convergence curve: the
+log10 of the best gap so far, clipped to [1e-8, 1e2], over the budget. So of two solved runs the faster one scores lower. A run that
+does not reach 1e-8 keeps its final gap: speed does not count for unsolved runs. Scores are means of log10 gaps (lower is better);
+a failed configuration gets the penalty log10 = 6. Code: `gadapt_hpo/evaluation.py` (`TargetRecorder.curve`, `convergence_area`,
+`area_gap`). Area scores are not comparable with the fixed-target scores of the 10,000-per-variable campaign.
+
+## Design of each study
+
+| Strategy | Trials (random start) | Search space |
+|---|---|---|
+| GAdapt | 250 (40) | full6 |
+| PyGAD random / adaptive | 200 (30) | native, or standard with `blend` |
+| CMA-ES | 100 (20) | standard (population_size, sigma_fraction) |
+| SciPy DE | 150 (30) | standard |
+| GAdapt diversity spaces | 120 (25), no warm starts | div-* |
+
+Runs per function and trial: separable and non-separable 8, rotated (all ten functions, shifted and rotated) 4; 4 instances.
+Validation: the top 3 trials with 10 fresh-seed runs per function, plus the baseline and the extras of `campaign_20d_2000.json` (the
+current `_20d` file and the 50-variable configuration).
+
+Groups: separable = sphere rastrigin styblinski_tang high_conditioned_elliptic levy (use cases 4 6 11 15 16), shifted;
+non-separable = rosenbrock ackley griewank schwefel_1_2 expanded_schaffer_f6 (use cases 5 7 8 13 14), shifted;
+rotated = all ten, shifted_rotated.
+
+Study names: `<strategy>-<separable|nonseparable|all>-20d-2000-<shifted|shifted-rotated>[-blend]-area`; diversity studies
+`gadapt-<space with _ and + as ->-<label>-20d-2000-<transform>-area`. Each study is `results/<name>.db` with
+`results/<name>_validation.json`.
+
+## Status
+
+| Step | Status | Applied to gadapt_experiments |
+|---|---|---|
+| GAdapt (full6, area) | done | commit 3897eb3 (separable trial 196, non-separable 245, rotated 119) |
+| Diversity studies (9 spaces) + `div-none` | done | - (research only) |
+| PyGAD random, native crossovers | done, **not applied** (straw man) | - |
+| CMA-ES | done | commit b77b002 (trials 49, 31, 52) |
+| SciPy DE | done | commit abcd317 (trials 3, 116, 118; non-separable `_20d` is new) |
+| PyGAD random, blend | **running** since 2026-12-20 ~08:30 (`run_20d_2000_campaign.sh pygad_random area blend`) | pending |
+| PyGAD adaptive, blend | queued after PyGAD random in the same command | pending |
+| Cross-comparison | not started | - |
+
+The three gadapt_experiments commits above were **not pushed** (the push failed from the tuning computer: proxy 403 / timeout). Push
+them from a computer that can reach GitHub: `git push origin main` in gadapt_experiments.
+
+Rough durations on a 14-core Mac: GAdapt group 1.5-2 h; diversity space ~1.5 h (all three groups); PyGAD ~9 h per variant (rotated is
+6 h of it); CMA-ES ~40 min; SciPy DE ~40 min.
+
+## Results (validated, mean log10 area gap, 10 runs per function; lower is better)
+
+### Winners applied to gadapt_experiments (previous `_20d`, tuned at 10,000 per variable -> new)
+
+| Algorithm | Separable | Non-separable | Rotated |
+|---|---|---|---|
+| GAdapt | -8.97 -> -9.00 | -4.71 -> -4.67 (weak: better on Schwefel 1.2, worse on Griewank) | -2.03 -> -2.51 |
+| CMA-ES | -6.91 -> -6.75 (no evidence: Styblinski-Tang runs) | -7.18 -> -7.19 | -6.95 -> -6.96 |
+| SciPy DE | -8.82 -> -8.81 | none (50-D config -4.86) -> -5.87 | +0.43 -> -2.71 |
+| PyGAD random (native only, not applied) | -8.03 -> -1.39 | -3.39 -> -0.58 | -2.37 -> +0.35 |
+
+### Diversity studies (best validated configuration of each space)
+
+| Space | adaptive_step | Separable | Non-separable | Rotated |
+|---|---|---|---|---|
+| div-none (control 2) | no | -7.19 | -3.26 | -2.02 |
+| div-none+as (control 1) | allowed | -8.75 | -3.18 | -2.03 |
+| div-only-pmr_cost+as | allowed | -9.02 | -3.28 | -1.50 |
+| div-only-pmr_columnar+as | allowed | -8.99 | -3.04 | -1.84 |
+| div-only-parent_selection+as | allowed | -8.93 | -2.90 | -2.25 |
+| div-only-csr_columnar+as | allowed | -8.25 | -3.52 | -2.38 |
+| div-only-columnar_selection+as | allowed | -8.69 | -3.04 | -1.58 |
+| div-only-dv_columnar | no | -8.74 | -2.61 | -0.60 |
+| div-only-dv_cost | no | -8.69 | -2.35 | -2.01 |
+| div-all | no | -8.50 | -3.16 | -2.28 |
+
+Every winner of the six `+as` spaces uses adaptive_step. Reading: on separable every rule beats control 2 by 1.1-1.8; on rotated
+csr_columnar, parent_selection and div-all beat both controls by 0.2-0.35; on non-separable only csr_columnar (and barely pmr_cost) beat
+both. These are single 120-trial searches with 10 validation runs: the cross-comparison is what can support a claim.
+
+Rule names: pmr = population_mutation_rate (how many candidate solutions are mutated), csr = candidate_solution_mutation_rate (how many
+decision variables of a mutated candidate solution are mutated), dv = decision_variable_mutation (how a variable is mutated);
+`_cost` = by cost diversity, `_columnar` = by variable columnar diversity; parent_selection = population_mutation_selection with
+parent_diversity; columnar_selection = candidate_solution_mutation_selection with variable_columnar_diversity.
+
+### Ablations of GAdapt separable trial 196 (50 paired runs; `analysis/ablation/`)
+
+- As tuned -9.00 (50/50 solved); without pmr cost diversity -8.79 (49/50: one Rastrigin run stuck at 0.99); without the columnar
+  selection -9.01 (redundant); without dv cost diversity (random only) -1.74 (0/50); without all three -1.65 (0/50).
+- Parent diversity added to trial 196: neutral (ratios ~1, p >= 0.23).
+- "Opposite" (columnar and parent diversity instead of cost diversity): -8.77, 50/50 solved, but reaches 1e-8 at 22 % of the budget
+  against 14 % (p = 1e-10).
+
+## Left to do
+
+1. Wait for the PyGAD blend studies; apply PyGAD random, commit (and push if possible); then PyGAD adaptive, commit.
+2. Cross-comparison: each diversity space's winner against tuned PyGAD random (blend) and both GAdapt controls, on fresh seeds, 25-30
+   runs per function, paired Wilcoxon with Holm correction, plus ECDF / convergence plots.
+3. Offered, not yet asked for: leave-one-out ablations of the non-separable and rotated winners; studies of the crossover diversity
+   rules (co_columnar, co_cost_diversity; about +7 h); the five single-rule spaces without adaptive_step.
+4. At the end, suggest making 2,000 the default `--evaluations_per_variable` in gadapt_experiments' run files (ask the user).

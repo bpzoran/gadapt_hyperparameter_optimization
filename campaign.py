@@ -1,0 +1,255 @@
+"""
+Cross-platform runner (macOS, Windows, Linux) of the tuning campaign at 20 variables with 2,000 evaluations per variable. It does what
+run_20d_2000_campaign.sh and run_20d_2000_diversity.sh do, with the same study names, logs and .done files, so either can resume the
+other's work. Run it with the Python of the project's virtual environment (macOS/Linux: .venv/bin/python, Windows: .venv\\Scripts\\python):
+
+    python campaign.py tune STRATEGY [STRATEGY ...] [--scoring area|target] [--blend]
+        One algorithm after the other (gadapt, pygad_random, pygad_adaptive, cmaes, scipy_de), each on the three groups of functions
+        (separable, non-separable, rotated): a study, then the validation of its top 3. --blend (PyGAD only): the search space with the
+        experiments' blend crossover too (studies ...-blend-SCORING, warm starts "warm_starts_blend" of campaign_20d_2000.json).
+    python campaign.py diversity [SPACE ...]
+        The GAdapt diversity studies (default: all the spaces of DEFAULT_SPACES, in that order).
+    python campaign.py hpo ARGS...
+        python -m gadapt_hpo ARGS with the environment of the campaign (the vendored gadapt 0.6.4 first on the path), e.g.
+        "python campaign.py hpo report --study-name gadapt-separable-20d-2000-shifted-area".
+    python campaign.py python SCRIPT ARGS...
+        Run a Python script (e.g. analysis/ablation/run_div.py) with that environment.
+
+Common options: --after FILE (wait until FILE exists before starting: a queue behind another runner), --no-keep-awake (by default the
+computer is kept from sleeping while it runs: caffeinate on macOS, SetThreadExecutionState on Windows), --dry-run (print the commands).
+
+Run the same command again to resume: a step whose validation file exists is skipped, and a study continues with its remaining trials
+(trials left RUNNING by an interruption are marked FAIL first). A step whose log stays unchanged for 60 minutes is killed and restarted
+(at most 3 attempts). Stop it with Ctrl-C: the running gadapt_hpo process and its workers are stopped too.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import signal
+import shutil
+import subprocess
+import sys
+import time
+from datetime import datetime
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+VENDOR = ROOT / "vendor" / "gadapt-0.6.4"
+CAMPAIGN = ROOT / "campaign_20d_2000.json"
+SEPARABLE = ["sphere", "rastrigin", "styblinski_tang", "high_conditioned_elliptic", "levy"]
+NONSEPARABLE = ["rosenbrock", "ackley", "griewank", "schwefel_1_2", "expanded_schaffer_f6"]
+# group, label in the study name, functions, transform, runs per function and trial
+GROUPS = [("separable", "separable", SEPARABLE, "shifted", 8),
+          ("nonseparable", "nonseparable", NONSEPARABLE, "shifted", 8),
+          ("rotated", "all", SEPARABLE + NONSEPARABLE, "shifted_rotated", 4)]
+# strategy -> trials, random start trials, search space
+STRATEGIES = {"gadapt": (250, 40, "full6"), "pygad_random": (200, 30, "native"), "pygad_adaptive": (200, 30, "native"),
+              "cmaes": (100, 20, "standard"), "scipy_de": (150, 30, "standard")}
+DIVERSITY_TRIALS, DIVERSITY_STARTUP = 120, 25
+DEFAULT_SPACES = ["div-none+as", "div-only-pmr_cost+as", "div-only-pmr_columnar+as", "div-only-parent_selection+as",
+                  "div-only-csr_columnar+as", "div-only-columnar_selection+as", "div-only-dv_columnar", "div-only-dv_cost", "div-all",
+                  "div-none"]
+STALL_SECONDS, POLL_SECONDS, ATTEMPTS = 60 * 60, 20, 3
+IS_WINDOWS = os.name == "nt"
+
+os.chdir(ROOT)
+ENV = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1", "PYTHONWARNINGS": "ignore",
+       "PYTHONPATH": os.pathsep.join([str(VENDOR), str(ROOT)] + ([os.environ["PYTHONPATH"]] if os.environ.get("PYTHONPATH") else []))}
+sys.path[:0] = [str(VENDOR), str(ROOT)]
+DRY_RUN = False
+_child: subprocess.Popen | None = None
+
+
+def say(text: str) -> None:
+    print(f"{datetime.now():%d.%m %H:%M} {text}", flush=True)
+
+
+def budget(scoring: str) -> list[str]:
+    return ["--evaluations-per-variable", "2000", "--dimensions", "20", "--instances", "4", "--scoring", scoring]
+
+
+def remaining(study: str, target: int) -> int:
+    """The trials still to run; trials left RUNNING by an interruption are marked FAIL (they would never finish)."""
+    import optuna
+    optuna.logging.set_verbosity(optuna.logging.ERROR)
+    try:
+        s = optuna.load_study(study_name=study, storage=f"sqlite:///results/{study}.db")
+    except Exception:
+        return target
+    for t in s.get_trials(deepcopy=False, states=(optuna.trial.TrialState.RUNNING,)):
+        s._storage.set_trial_state_values(t._trial_id, state=optuna.trial.TrialState.FAIL)
+    return max(0, target - len(s.get_trials(deepcopy=False, states=(optuna.trial.TrialState.COMPLETE,))))
+
+
+def _kill_tree(proc: subprocess.Popen) -> None:
+    if proc.poll() is not None:
+        return
+    if IS_WINDOWS:
+        subprocess.run(["taskkill", "/F", "/T", "/PID", str(proc.pid)], capture_output=True)
+    else:
+        try:
+            os.killpg(proc.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+    proc.wait()
+
+
+def _start(command: list[str], log: Path) -> subprocess.Popen:
+    global _child
+    out = open(log, "ab")
+    kwargs = {} if IS_WINDOWS else {"start_new_session": True}  # its own process group, so that the workers can be killed with it
+    _child = subprocess.Popen(command, stdout=out, stderr=subprocess.STDOUT, env=ENV, **kwargs)
+    out.close()
+    return _child
+
+
+def guarded(log: str, study: str, target: int, args: list[str], stall_seconds: int = STALL_SECONDS,
+            poll_seconds: int = POLL_SECONDS, command: list[str] | None = None) -> bool:
+    """Run gadapt_hpo ARGS (an optimize step if TARGET > 0, else a validation), restarting it if its log stays quiet too long."""
+    log_path = ROOT / log
+    for attempt in range(1, ATTEMPTS + 1):
+        cmd = command or [sys.executable, "-u", "-m", "gadapt_hpo", *args]
+        if target > 0 and command is None:
+            left = remaining(study, target)
+            if left == 0:
+                return True
+            cmd = cmd + ["--trials", str(left)]
+        if DRY_RUN:
+            print("  " + subprocess.list2cmdline(cmd), f">> {log}")
+            return True
+        proc = _start(cmd, log_path)
+        size, quiet_since = -1, time.monotonic()
+        while proc.poll() is None:
+            time.sleep(poll_seconds)
+            now = log_path.stat().st_size if log_path.exists() else 0
+            if now != size:
+                size, quiet_since = now, time.monotonic()
+            elif time.monotonic() - quiet_since >= stall_seconds and proc.poll() is None:
+                with open(log_path, "a") as f:
+                    f.write(f"STALLED (attempt {attempt}), restarting\n")
+                _kill_tree(proc)
+        if proc.returncode == 0:
+            return True
+        with open(log_path, "a") as f:
+            f.write(f"FAILED (attempt {attempt})\n")
+    return False
+
+
+def _study_entry(strategy: str, group: str) -> dict:
+    return json.loads(CAMPAIGN.read_text())[strategy][group]
+
+
+def step(study: str, optimize_args: list[str], trials: int, validate_args: list[str]) -> None:
+    if (ROOT / "results" / f"{study}_validation.json").exists():
+        say(f"already done: {study}")
+        return
+    if not guarded(f"results_20d_2000_{study}.log", study, trials, ["optimize", "--study-name", study, *optimize_args]):
+        sys.exit(f"study failed: {study}")
+    if not guarded(f"results_20d_2000_{study}_validate.log", study, 0,
+                   ["validate", "--study-name", study, "--top", "3", "--validation-runs", "10", *validate_args]):
+        sys.exit(f"validation failed: {study}")
+    if not DRY_RUN:
+        say(f"finished {study}")
+
+
+def tune(strategy: str, scoring: str, blend: bool) -> None:
+    trials, startup, space = STRATEGIES[strategy]
+    variant, warm_key = "", "warm_starts"
+    if blend:
+        if not strategy.startswith("pygad_"):
+            sys.exit("--blend is for pygad_random and pygad_adaptive only")
+        space, variant, warm_key = "standard", "-blend", "warm_starts_blend"
+    for group, label, functions, transform, runs in GROUPS:
+        study = f"{strategy.replace('_', '-')}-{label}-20d-2000-{transform.replace('_', '-')}{variant}-{scoring}"
+        entry = _study_entry(strategy, group)
+        enqueue = [a for c in entry[warm_key] for a in ("--enqueue", json.dumps(c))]
+        extras = [a for k, v in entry["extras"].items() for a in ("--extra", f"{k}={json.dumps(v)}")]
+        step(study, ["--strategy", strategy, "--search-space", space, *budget(scoring), "--functions", *functions,
+                     "--function-transform", transform, "--runs-per-problem", str(runs), "--startup-trials", str(startup), *enqueue],
+             trials, extras)
+    suffix = "_area" if scoring == "area" else ""
+    if not DRY_RUN:
+        (ROOT / f"results_20d_2000_{strategy}{variant.replace('-', '_')}{suffix}.done").write_text("done\n")
+
+
+def diversity(spaces: list[str]) -> None:
+    from gadapt_hpo.search_space import DIVERSITY_SPACES
+    unknown = [s for s in spaces if s not in DIVERSITY_SPACES]
+    if unknown:
+        sys.exit(f"unknown diversity space: {', '.join(unknown)} (known: {', '.join(sorted(DIVERSITY_SPACES))})")
+    for space in spaces:
+        for group, label, functions, transform, runs in GROUPS:
+            study = f"gadapt-{space.replace('_', '-')}-{label}-20d-2000-{transform.replace('_', '-')}-area".replace("+", "-")
+            step(study, ["--strategy", "gadapt", "--search-space", space, *budget("area"), "--functions", *functions,
+                         "--function-transform", transform, "--runs-per-problem", str(runs), "--startup-trials", str(DIVERSITY_STARTUP)],
+                 DIVERSITY_TRIALS, [])
+        if not DRY_RUN:
+            (ROOT / f"results_20d_2000_diversity_{space}.done").write_text("done\n")
+    if not DRY_RUN:
+        (ROOT / "results_20d_2000_diversity.done").write_text("done\n")
+
+
+def keep_awake() -> None:
+    """Keep the computer from sleeping while this process runs (the display may still turn off)."""
+    if sys.platform == "darwin" and shutil.which("caffeinate"):
+        subprocess.Popen(["caffeinate", "-is", "-w", str(os.getpid())])
+    elif IS_WINDOWS:
+        import ctypes
+        ctypes.windll.kernel32.SetThreadExecutionState(0x80000000 | 0x00000001)  # ES_CONTINUOUS | ES_SYSTEM_REQUIRED
+    elif shutil.which("systemd-inhibit"):
+        say("tip: on Linux run it under 'systemd-inhibit --what=sleep' to keep the computer awake")
+
+
+def _stop(signum, frame):  # Ctrl-C, or the runner itself being stopped: stop the running step and its workers with it
+    if _child is not None:
+        _kill_tree(_child)
+    say("stopped; run the same command again to resume")
+    sys.exit(130)
+
+
+def main(argv: list[str] | None = None) -> int:
+    global DRY_RUN
+    argv = sys.argv[1:] if argv is None else argv
+    if argv and argv[0] in ("hpo", "python"):  # passed on as they are (argparse would take their options for its own)
+        rest = argv[1:]
+        cmd = [sys.executable, "-m", "gadapt_hpo", *rest] if argv[0] == "hpo" else [sys.executable, *rest]
+        return subprocess.call(cmd, env=ENV)
+    parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0], formatter_class=argparse.RawDescriptionHelpFormatter)
+    common = argparse.ArgumentParser(add_help=False)
+    common.add_argument("--after", help="wait until this file exists (e.g. another runner's .done file) before starting")
+    common.add_argument("--no-keep-awake", action="store_true", help="let the computer sleep")
+    common.add_argument("--dry-run", action="store_true", help="print the commands instead of running them")
+    sub = parser.add_subparsers(dest="command", required=True)
+    p = sub.add_parser("tune", parents=[common], help="tune one or more algorithms on the three groups")
+    p.add_argument("strategies", nargs="+", choices=sorted(STRATEGIES))
+    p.add_argument("--scoring", choices=["area", "target"], default="area")
+    p.add_argument("--blend", action="store_true", help="PyGAD: allow the experiments' blend crossover")
+    p = sub.add_parser("diversity", parents=[common], help="the GAdapt diversity studies")
+    p.add_argument("spaces", nargs="*", default=DEFAULT_SPACES)
+    p = sub.add_parser("hpo", help="python -m gadapt_hpo ARGS with the campaign's environment")
+    p.add_argument("args", nargs=argparse.REMAINDER)
+    p = sub.add_parser("python", help="run a Python script with the campaign's environment")
+    p.add_argument("args", nargs=argparse.REMAINDER)
+    args = parser.parse_args(argv)
+
+    DRY_RUN = args.dry_run
+    signal.signal(signal.SIGINT, _stop)
+    signal.signal(signal.SIGTERM, _stop)
+    if not DRY_RUN and not args.no_keep_awake:
+        keep_awake()
+    if args.after:
+        say(f"waiting for {args.after}")
+        while not (ROOT / args.after).exists():
+            time.sleep(60)
+    if args.command == "tune":
+        for strategy in args.strategies:
+            tune(strategy, args.scoring, args.blend)
+    else:
+        diversity(args.spaces)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

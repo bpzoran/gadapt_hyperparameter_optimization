@@ -1,0 +1,558 @@
+{
+ "settings": {
+  "budget_mode": "evaluations_per_variable",
+  "evaluations_per_variable": 10000,
+  "max_evaluations": 20000,
+  "dimensions": [
+   20
+  ],
+  "functions": [
+   "sphere",
+   "rastrigin",
+   "styblinski_tang",
+   "high_conditioned_elliptic",
+   "levy",
+   "rosenbrock",
+   "ackley",
+   "griewank",
+   "schwefel_1_2",
+   "expanded_schaffer_f6"
+  ],
+  "function_transform": "shifted_rotated",
+  "runs_per_problem": 4,
+  "instances": 4,
+  "seeds": "per_trial",
+  "seed": 0,
+  "strategy": "scipy_de",
+  "scoring": "target"
+ },
+ "runs_per_problem": 10,
+ "library": {
+  "package": "scipy",
+  "version": "1.17.1"
+ },
+ "candidates": {
+  "baseline": {
+   "score": -3.565990452362468,
+   "difference_to_baseline": 0.0,
+   "problems_better": 0,
+   "problems_worse": 0,
+   "wilcoxon_p": NaN,
+   "failures": 0,
+   "config": {
+    "popsize": 1,
+    "strategy": "best1exp",
+    "mutation_low": 0.5,
+    "mutation_high": 1.0,
+    "recombination": 0.7
+   },
+   "problems": {
+    "sphere-20": {
+     "mean_log_gap": -9.35551884823207,
+     "mean_gap": 4.4118e-10,
+     "median_gap": 4.39475e-10,
+     "runs": 10,
+     "failures": 0
+    },
+    "rastrigin-20": {
+     "mean_log_gap": 1.5594332686522088,
+     "mean_gap": 36.872443120819625,
+     "median_gap": 40.54375149610601,
+     "runs": 10,
+     "failures": 0
+    },
+    "styblinski_tang-20": {
+     "mean_log_gap": -2.6653075062184053,
+     "mean_gap": 9.907654143030781,
+     "median_gap": 14.136719048487521,
+     "runs": 10,
+     "failures": 0
+    },
+    "high_conditioned_elliptic-20": {
+     "mean_log_gap": 5.77364912415171,
+     "mean_gap": 800162.6013803814,
+     "median_gap": 632567.9365614324,
+     "runs": 10,
+     "failures": 0
+    },
+    "levy-20": {
+     "mean_log_gap": -8.450868361264277,
+     "mean_gap": 3.66931e-09,
+     "median_gap": 3.587975e-09,
+     "runs": 10,
+     "failures": 0
+    },
+    "rosenbrock-20": {
+     "mean_log_gap": -5.781201486405021,
+     "mean_gap": 3.6059109115809646e-06,
+     "median_gap": 3.10821543404365e-06,
+     "runs": 10,
+     "failures": 0
+    },
+    "ackley-20": {
+     "mean_log_gap": -9.028061068994154,
+     "mean_gap": 9.37795e-10,
+     "median_gap": 9.42825e-10,
+     "runs": 10,
+     "failures": 0
+    },
+    "griewank-20": {
+     "mean_log_gap": -7.1925156772761385,
+     "mean_gap": 0.002955221210634862,
+     "median_gap": 3.5353499999999998e-09,
+     "runs": 10,
+     "failures": 0
+    },
+    "schwefel_1_2-20": {
+     "mean_log_gap": -1.355841949550934,
+     "mean_gap": 0.08208207112229293,
+     "median_gap": 0.049442333765729006,
+     "runs": 10,
+     "failures": 0
+    },
+    "expanded_schaffer_f6-20": {
+     "mean_log_gap": 0.8363279815123962,
+     "mean_gap": 6.866137353735804,
+     "median_gap": 6.803912594730639,
+     "runs": 10,
+     "failures": 0
+    }
+   }
+  },
+  "top1 (trial 142)": {
+   "score": -6.187153171677662,
+   "difference_to_baseline": -2.6211627193151936,
+   "problems_better": 5,
+   "problems_worse": 5,
+   "wilcoxon_p": 0.322265625,
+   "failures": 0,
+   "config": {
+    "popsize": 6,
+    "strategy": "rand1bin",
+    "mutation_low": 0.7511894443358688,
+    "mutation_high": 0.4865355747044801,
+    "recombination": 0.9951162300282868
+   },
+   "problems": {
+    "sphere-20": {
+     "mean_log_gap": -8.289301674171767,
+     "mean_gap": 5.140935e-09,
+     "median_gap": 5.13155e-09,
+     "runs": 10,
+     "failures": 0
+    },
+    "rastrigin-20": {
+     "mean_log_gap": 1.8771520540125661,
+     "mean_gap": 88.8567837422496,
+     "median_gap": 103.74907466538957,
+     "runs": 10,
+     "failures": 0
+    },
+    "styblinski_tang-20": {
+     "mean_log_gap": -8.166633437973694,
+     "mean_gap": 6.8471799999999995e-09,
+     "median_gap": 6.599175e-09,
+     "runs": 10,
+     "failures": 0
+    },
+    "high_conditioned_elliptic-20": {
+     "mean_log_gap": -7.925224177157327,
+     "mean_gap": 1.4492581084328415e-08,
+     "median_gap": 9.379250000000001e-09,
+     "runs": 10,
+     "failures": 0
+    },
+    "levy-20": {
+     "mean_log_gap": -8.215589428765375,
+     "mean_gap": 6.09179e-09,
+     "median_gap": 6.051775e-09,
+     "runs": 10,
+     "failures": 0
+    },
+    "rosenbrock-20": {
+     "mean_log_gap": -8.251229319092733,
+     "mean_gap": 5.6098e-09,
+     "median_gap": 5.579750000000001e-09,
+     "runs": 10,
+     "failures": 0
+    },
+    "ackley-20": {
+     "mean_log_gap": -8.0374620691559,
+     "mean_gap": 9.176280000000002e-09,
+     "median_gap": 9.144124999999999e-09,
+     "runs": 10,
+     "failures": 0
+    },
+    "griewank-20": {
+     "mean_log_gap": -7.593005678819476,
+     "mean_gap": 0.0012321042718709016,
+     "median_gap": 5.871425e-09,
+     "runs": 10,
+     "failures": 0
+    },
+    "schwefel_1_2-20": {
+     "mean_log_gap": -8.16091908083584,
+     "mean_gap": 6.90649e-09,
+     "median_gap": 6.995275e-09,
+     "runs": 10,
+     "failures": 0
+    },
+    "expanded_schaffer_f6-20": {
+     "mean_log_gap": 0.8906810951829243,
+     "mean_gap": 7.779270062880338,
+     "median_gap": 7.855380015015761,
+     "runs": 10,
+     "failures": 0
+    }
+   }
+  },
+  "top2 (trial 116)": {
+   "score": -5.744166294509601,
+   "difference_to_baseline": -2.1781758421471324,
+   "problems_better": 4,
+   "problems_worse": 6,
+   "wilcoxon_p": 0.556640625,
+   "failures": 0,
+   "config": {
+    "popsize": 5,
+    "strategy": "rand1bin",
+    "mutation_low": 0.7968111133976222,
+    "mutation_high": 0.5480212235929516,
+    "recombination": 0.9987821518862265
+   },
+   "problems": {
+    "sphere-20": {
+     "mean_log_gap": -8.245580780534482,
+     "mean_gap": 5.684705e-09,
+     "median_gap": 5.7344749999999995e-09,
+     "runs": 10,
+     "failures": 0
+    },
+    "rastrigin-20": {
+     "mean_log_gap": 1.8196299399587446,
+     "mean_gap": 81.9101755692054,
+     "median_gap": 111.81436984233454,
+     "runs": 10,
+     "failures": 0
+    },
+    "styblinski_tang-20": {
+     "mean_log_gap": -6.264858590517545,
+     "mean_gap": 2.8273438157900697,
+     "median_gap": 7.615275e-09,
+     "runs": 10,
+     "failures": 0
+    },
+    "high_conditioned_elliptic-20": {
+     "mean_log_gap": -6.778423949267923,
+     "mean_gap": 2.298563193051262e-06,
+     "median_gap": 1.579502781596382e-07,
+     "runs": 10,
+     "failures": 0
+    },
+    "levy-20": {
+     "mean_log_gap": -8.161788486886262,
+     "mean_gap": 6.8975400000000006e-09,
+     "median_gap": 6.9668e-09,
+     "runs": 10,
+     "failures": 0
+    },
+    "rosenbrock-20": {
+     "mean_log_gap": -8.188529822416612,
+     "mean_gap": 6.484250000000001e-09,
+     "median_gap": 6.490650000000001e-09,
+     "runs": 10,
+     "failures": 0
+    },
+    "ackley-20": {
+     "mean_log_gap": -7.455053739925748,
+     "mean_gap": 4.002915459774947e-08,
+     "median_gap": 4.083801607990267e-08,
+     "runs": 10,
+     "failures": 0
+    },
+    "griewank-20": {
+     "mean_log_gap": -6.940657969338012,
+     "mean_gap": 0.0017253380480169625,
+     "median_gap": 7.009225e-09,
+     "runs": 10,
+     "failures": 0
+    },
+    "schwefel_1_2-20": {
+     "mean_log_gap": -8.11313589989195,
+     "mean_gap": 7.711340000000001e-09,
+     "median_gap": 7.643675e-09,
+     "runs": 10,
+     "failures": 0
+    },
+    "expanded_schaffer_f6-20": {
+     "mean_log_gap": 0.8867363537237887,
+     "mean_gap": 7.706747466489453,
+     "median_gap": 7.71538519255223,
+     "runs": 10,
+     "failures": 0
+    }
+   }
+  },
+  "top3 (trial 117)": {
+   "score": -5.560264049660288,
+   "difference_to_baseline": -1.9942735972978203,
+   "problems_better": 5,
+   "problems_worse": 5,
+   "wilcoxon_p": 0.375,
+   "failures": 0,
+   "config": {
+    "popsize": 5,
+    "strategy": "rand1bin",
+    "mutation_low": 0.7870049439404583,
+    "mutation_high": 0.47385883057964817,
+    "recombination": 0.971443141008358
+   },
+   "problems": {
+    "sphere-20": {
+     "mean_log_gap": -8.373061698341619,
+     "mean_gap": 4.2371949999999994e-09,
+     "median_gap": 4.26095e-09,
+     "runs": 10,
+     "failures": 0
+    },
+    "rastrigin-20": {
+     "mean_log_gap": 2.028604892591436,
+     "mean_gap": 107.01043402493092,
+     "median_gap": 108.27608989088803,
+     "runs": 10,
+     "failures": 0
+    },
+    "styblinski_tang-20": {
+     "mean_log_gap": -7.304847473523377,
+     "mean_gap": 1.4136719099956123,
+     "median_gap": 5.695025e-09,
+     "runs": 10,
+     "failures": 0
+    },
+    "high_conditioned_elliptic-20": {
+     "mean_log_gap": -2.4367454046642054,
+     "mean_gap": 0.02837196669442175,
+     "median_gap": 0.004287470241288675,
+     "runs": 10,
+     "failures": 0
+    },
+    "levy-20": {
+     "mean_log_gap": -8.272976414411772,
+     "mean_gap": 5.340845e-09,
+     "median_gap": 5.3719000000000004e-09,
+     "runs": 10,
+     "failures": 0
+    },
+    "rosenbrock-20": {
+     "mean_log_gap": -8.226872923050928,
+     "mean_gap": 5.936545e-09,
+     "median_gap": 5.858900000000001e-09,
+     "runs": 10,
+     "failures": 0
+    },
+    "ackley-20": {
+     "mean_log_gap": -8.102977902153423,
+     "mean_gap": 7.890505e-09,
+     "median_gap": 7.933075e-09,
+     "runs": 10,
+     "failures": 0
+    },
+    "griewank-20": {
+     "mean_log_gap": -7.657822219255825,
+     "mean_gap": 0.0007396088504114896,
+     "median_gap": 5.3811999999999996e-09,
+     "runs": 10,
+     "failures": 0
+    },
+    "schwefel_1_2-20": {
+     "mean_log_gap": -8.139739661344025,
+     "mean_gap": 7.252e-09,
+     "median_gap": 7.2363999999999995e-09,
+     "runs": 10,
+     "failures": 0
+    },
+    "expanded_schaffer_f6-20": {
+     "mean_log_gap": 0.8837983075508576,
+     "mean_gap": 7.654642055895894,
+     "median_gap": 7.740336132342117,
+     "runs": 10,
+     "failures": 0
+    }
+   }
+  },
+  "library default": {
+   "score": -1.864658669230702,
+   "difference_to_baseline": 1.7013317831317663,
+   "problems_better": 0,
+   "problems_worse": 10,
+   "wilcoxon_p": 0.001953125,
+   "failures": 0,
+   "config": {
+    "popsize": 15,
+    "strategy": "best1bin",
+    "mutation_low": 0.5,
+    "mutation_high": 1.0,
+    "recombination": 0.7
+   },
+   "problems": {
+    "sphere-20": {
+     "mean_log_gap": -8.510045407650548,
+     "mean_gap": 3.094055e-09,
+     "median_gap": 3.1248749999999997e-09,
+     "runs": 10,
+     "failures": 0
+    },
+    "rastrigin-20": {
+     "mean_log_gap": 2.0002149471631254,
+     "mean_gap": 100.44637189689945,
+     "median_gap": 101.78475320871048,
+     "runs": 10,
+     "failures": 0
+    },
+    "styblinski_tang-20": {
+     "mean_log_gap": 0.42746159934199995,
+     "mean_gap": 24.32316943669291,
+     "median_gap": 28.273438096974928,
+     "runs": 10,
+     "failures": 0
+    },
+    "high_conditioned_elliptic-20": {
+     "mean_log_gap": 6.557467487918338,
+     "mean_gap": 4038375.635664192,
+     "median_gap": 3415215.0138516705,
+     "runs": 10,
+     "failures": 0
+    },
+    "levy-20": {
+     "mean_log_gap": -5.94046912434474,
+     "mean_gap": 0.18172961034316945,
+     "median_gap": 4.3458000000000004e-09,
+     "runs": 10,
+     "failures": 0
+    },
+    "rosenbrock-20": {
+     "mean_log_gap": -2.7324590596859935,
+     "mean_gap": 0.0030083874443873008,
+     "median_gap": 0.0018182356446570583,
+     "runs": 10,
+     "failures": 0
+    },
+    "ackley-20": {
+     "mean_log_gap": -8.233561166646979,
+     "mean_gap": 5.851374999999999e-09,
+     "median_gap": 5.90195e-09,
+     "runs": 10,
+     "failures": 0
+    },
+    "griewank-20": {
+     "mean_log_gap": -2.5220978672800265,
+     "mean_gap": 0.013548177235038783,
+     "median_gap": 0.011092830468056425,
+     "runs": 10,
+     "failures": 0
+    },
+    "schwefel_1_2-20": {
+     "mean_log_gap": -0.5679828711762406,
+     "mean_gap": 0.36451654234805797,
+     "median_gap": 0.2826009293496448,
+     "runs": 10,
+     "failures": 0
+    },
+    "expanded_schaffer_f6-20": {
+     "mean_log_gap": 0.8748847700540494,
+     "mean_gap": 7.501029506903923,
+     "median_gap": 7.650104908249193,
+     "runs": 10,
+     "failures": 0
+    }
+   }
+  },
+  "50-D winner": {
+   "score": -3.157894165676186,
+   "difference_to_baseline": 0.4080962866862823,
+   "problems_better": 3,
+   "problems_worse": 7,
+   "wilcoxon_p": 0.232421875,
+   "failures": 0,
+   "config": {
+    "popsize": 1,
+    "strategy": "currenttobest1bin",
+    "mutation_low": 0.4755709167072811,
+    "mutation_high": 0.8191028491013945,
+    "recombination": 0.414953255407626
+   },
+   "problems": {
+    "sphere-20": {
+     "mean_log_gap": -9.609394801414112,
+     "mean_gap": 2.4585000000000004e-10,
+     "median_gap": 2.454e-10,
+     "runs": 10,
+     "failures": 0
+    },
+    "rastrigin-20": {
+     "mean_log_gap": 1.8720138197274359,
+     "mean_gap": 74.81490782258919,
+     "median_gap": 76.61813768815429,
+     "runs": 10,
+     "failures": 0
+    },
+    "styblinski_tang-20": {
+     "mean_log_gap": -0.7861760243152226,
+     "mean_gap": 24.231193258729725,
+     "median_gap": 14.136719048487635,
+     "runs": 10,
+     "failures": 0
+    },
+    "high_conditioned_elliptic-20": {
+     "mean_log_gap": 6.180967674622267,
+     "mean_gap": 1643509.6159604848,
+     "median_gap": 1474443.8355561455,
+     "runs": 10,
+     "failures": 0
+    },
+    "levy-20": {
+     "mean_log_gap": -4.887740330304956,
+     "mean_gap": 0.1445817543617403,
+     "median_gap": 0.044764125745595615,
+     "runs": 10,
+     "failures": 0
+    },
+    "rosenbrock-20": {
+     "mean_log_gap": -3.080260828792706,
+     "mean_gap": 0.005878992466697704,
+     "median_gap": 0.0009035824420938756,
+     "runs": 10,
+     "failures": 0
+    },
+    "ackley-20": {
+     "mean_log_gap": -9.340511386840747,
+     "mean_gap": 4.567600000000001e-10,
+     "median_gap": 4.5552500000000004e-10,
+     "runs": 10,
+     "failures": 0
+    },
+    "griewank-20": {
+     "mean_log_gap": -4.182807732936711,
+     "mean_gap": 0.00763749157379273,
+     "median_gap": 0.007396040334115395,
+     "runs": 10,
+     "failures": 0
+    },
+    "schwefel_1_2-20": {
+     "mean_log_gap": -8.585951688638158,
+     "mean_gap": 2.60453e-09,
+     "median_gap": 2.65815e-09,
+     "runs": 10,
+     "failures": 0
+    },
+    "expanded_schaffer_f6-20": {
+     "mean_log_gap": 0.8409196421310515,
+     "mean_gap": 6.940768310542633,
+     "median_gap": 7.060159699176589,
+     "runs": 10,
+     "failures": 0
+    }
+   }
+  }
+ }
+}

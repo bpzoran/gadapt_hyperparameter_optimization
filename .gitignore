@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+*.log
+*.done
+.DS_Store
+.idea/
+.qodo/
+# results: every validation file and the study databases of the 20d-2000 campaign; the PyGAD blend studies are committed once they
+# have finished (a database being written is not a consistent snapshot)
+results/*
+!results/*_validation.json
+!results/*20d-2000*.db
+results/*blend*.db

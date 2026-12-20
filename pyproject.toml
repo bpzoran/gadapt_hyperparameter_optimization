@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gadapt-hyperparameter-optimization"
+version = "0.1.0"
+description = "Hyperparameter optimization of GAdapt (diversity mutation) over a suite of benchmark functions"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "gadapt",          # always the newest release from PyPI; the installed version is saved with every study
+    "numpy",
+    "scipy",
+    "optuna>=4.0",
+    "cmaes",           # CMA-ES, the second strategy whose hyperparameters can be optimized (--strategy cmaes)
+    "pygad==3.5.0",    # PyGAD with random or adaptive mutation (--strategy pygad_random, pygad_adaptive), as in gadapt_experiments
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+gadapt-hpo = "gadapt_hpo.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["gadapt_hpo*"]
+
+[tool.setuptools.package-data]
+"gadapt_hpo.benchmarks" = ["reference_optima.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,81 @@
+import math
+import random
+
+from gadapt.operations.mutation.decision_variable_mutation.base_decision_variable_mutator import BaseDecisionVariableMutator
+from gadapt.operations.mutation.decision_variable_mutation.random_decision_variable_mutator import RandomDecisionVariableMutator
+
+
+class AdaptiveStepDecisionVariableMutator(BaseDecisionVariableMutator):
+    """
+    Mutates a value by a normally distributed step whose width is learned for every decision variable from the outcome
+    of the earlier steps (a success rule). When an offspring is better than the better of its parents, the width of each
+    decision variable that got such a step grows by the factor SUCCESS_FACTOR, otherwise it shrinks by FAILURE_FACTOR.
+    The width is stable where one step in five is successful.
+
+    With the probability random_probability the new value is instead drawn anywhere in the range, which keeps the
+    ability to leave a local optimum. These draws do not change the width.
+
+    The width is a fraction of the range of the decision variable. It starts at max_step_width and never exceeds it.
+    It is kept for the duration of one run.
+    """
+
+    SUCCESS_FACTOR = math.exp(0.2)
+    FAILURE_FACTOR = math.exp(-0.05)
+    # the width of a continuous decision variable never gets below this
+    ABSOLUTE_MIN_STEP_WIDTH = 1e-12
+
+    def __init__(self, random_probability: float = 0.25, max_step_width: float = 0.6):
+        self.random_probability = random_probability
+        self.max_step_width = max_step_width if 0.0 < max_step_width <= 1.0 else 0.6
+        self._random_mutator = RandomDecisionVariableMutator()
+        self._step_widths = {}
+
+    def start_run(self):
+        self._step_widths = {}
+
+    def step_width(self, decision_variable) -> float:
+        """
+        The current width of the steps of a decision variable, as a fraction of its range
+        """
+        return self._step_widths.get(decision_variable.variable_id, self.max_step_width)
+
+    def _make_mutated_value(self):
+        if random.random() < self.random_probability:
+            self._random_mutator.variable_value = self.variable_value
+            return self._random_mutator._make_mutated_value()
+        decision_variable = self.variable_value.decision_variable
+        low, high = decision_variable.min_value, decision_variable.max_value
+        current = self.variable_value.value
+        if math.isnan(current):
+            current = decision_variable.make_random_value()
+        value = current + random.gauss(0.0, self.step_width(decision_variable)) * (high - low)
+        # reflect at the bounds; the second min / max catches a step that is longer than the range
+        if value < low:
+            value = min(2 * low - value, high)
+        if value > high:
+            value = max(2 * high - value, low)
+        if decision_variable.is_discrete:
+            value = decision_variable.snap_to_grid(value)
+            if value == current:
+                # a step smaller than the grid: move by one step of the grid
+                direction = random.choice([-1, 1])
+                value = decision_variable.snap_to_grid(current + direction * decision_variable.step)
+                if value == current:
+                    value = decision_variable.snap_to_grid(current - direction * decision_variable.step)
+        self.variable_value.adaptive_step = True
+        return value
+
+    def learn(self, candidate_solution):
+        parent_cost = candidate_solution.parent_cost_value
+        if math.isnan(parent_cost) or math.isnan(candidate_solution.cost_value):
+            return
+        factor = self.SUCCESS_FACTOR if candidate_solution.cost_value < parent_cost else self.FAILURE_FACTOR
+        for variable_value in candidate_solution:
+            if not variable_value.adaptive_step:
+                continue
+            decision_variable = variable_value.decision_variable
+            min_step_width = self.ABSOLUTE_MIN_STEP_WIDTH
+            if decision_variable.is_discrete:
+                min_step_width = decision_variable.step / (decision_variable.max_value - decision_variable.min_value)
+            width = max(self.step_width(decision_variable) * factor, min_step_width)
+            self._step_widths[decision_variable.variable_id] = min(width, self.max_step_width)

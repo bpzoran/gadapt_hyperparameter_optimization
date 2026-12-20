@@ -1,0 +1,343 @@
+{
+ "settings": {
+  "budget_mode": "evaluations_per_variable",
+  "evaluations_per_variable": 10000,
+  "max_evaluations": 20000,
+  "dimensions": [
+   20
+  ],
+  "functions": [
+   "sphere",
+   "rastrigin",
+   "styblinski_tang",
+   "high_conditioned_elliptic",
+   "levy"
+  ],
+  "function_transform": "shifted",
+  "runs_per_problem": 8,
+  "instances": 4,
+  "seeds": "per_trial",
+  "seed": 0,
+  "strategy": "scipy_de",
+  "scoring": "target"
+ },
+ "runs_per_problem": 10,
+ "library": {
+  "package": "scipy",
+  "version": "1.17.1"
+ },
+ "candidates": {
+  "baseline": {
+   "score": -8.116777456071882,
+   "difference_to_baseline": 0.0,
+   "problems_better": 0,
+   "problems_worse": 0,
+   "wilcoxon_p": NaN,
+   "failures": 0,
+   "config": {
+    "popsize": 1,
+    "strategy": "best1exp",
+    "mutation_low": 0.5,
+    "mutation_high": 1.0,
+    "recombination": 0.7
+   },
+   "problems": {
+    "sphere-20": {
+     "mean_log_gap": -9.35551884823207,
+     "mean_gap": 4.4118e-10,
+     "median_gap": 4.39475e-10,
+     "runs": 10,
+     "failures": 0
+    },
+    "rastrigin-20": {
+     "mean_log_gap": -4.522519230566545,
+     "mean_gap": 0.5969754346507581,
+     "median_gap": 0.49747952896267345,
+     "runs": 10,
+     "failures": 0
+    },
+    "styblinski_tang-20": {
+     "mean_log_gap": -8.24355073880854,
+     "mean_gap": 1.4136719053133857,
+     "median_gap": 5.14625e-10,
+     "runs": 10,
+     "failures": 0
+    },
+    "high_conditioned_elliptic-20": {
+     "mean_log_gap": -9.14815298194877,
+     "mean_gap": 7.11255e-10,
+     "median_gap": 7.106749999999999e-10,
+     "runs": 10,
+     "failures": 0
+    },
+    "levy-20": {
+     "mean_log_gap": -9.314145480803479,
+     "mean_gap": 4.8534e-10,
+     "median_gap": 4.845750000000001e-10,
+     "runs": 10,
+     "failures": 0
+    }
+   }
+  },
+  "top1 (trial 36)": {
+   "score": -9.292369756274297,
+   "difference_to_baseline": -1.1755923002024158,
+   "problems_better": 5,
+   "problems_worse": 0,
+   "wilcoxon_p": 0.0625,
+   "failures": 0,
+   "config": {
+    "popsize": 1,
+    "strategy": "rand1exp",
+    "mutation_low": 0.5289568519750936,
+    "mutation_high": 0.13275268220591693,
+    "recombination": 0.3265232000433867
+   },
+   "problems": {
+    "sphere-20": {
+     "mean_log_gap": -9.383816658250236,
+     "mean_gap": 4.1327499999999995e-10,
+     "median_gap": 4.11725e-10,
+     "runs": 10,
+     "failures": 0
+    },
+    "rastrigin-20": {
+     "mean_log_gap": -9.195187585161845,
+     "mean_gap": 6.383200000000001e-10,
+     "median_gap": 6.44825e-10,
+     "runs": 10,
+     "failures": 0
+    },
+    "styblinski_tang-20": {
+     "mean_log_gap": -9.329214582518215,
+     "mean_gap": 4.6878e-10,
+     "median_gap": 4.661000000000001e-10,
+     "runs": 10,
+     "failures": 0
+    },
+    "high_conditioned_elliptic-20": {
+     "mean_log_gap": -9.179674562077075,
+     "mean_gap": 6.614599999999999e-10,
+     "median_gap": 6.58675e-10,
+     "runs": 10,
+     "failures": 0
+    },
+    "levy-20": {
+     "mean_log_gap": -9.373955393364117,
+     "mean_gap": 4.2288500000000003e-10,
+     "median_gap": 4.23325e-10,
+     "runs": 10,
+     "failures": 0
+    }
+   }
+  },
+  "top2 (trial 137)": {
+   "score": -9.127084959995354,
+   "difference_to_baseline": -1.0103075039234728,
+   "problems_better": 5,
+   "problems_worse": 0,
+   "wilcoxon_p": 0.0625,
+   "failures": 0,
+   "config": {
+    "popsize": 1,
+    "strategy": "rand1exp",
+    "mutation_low": 0.5045012221734503,
+    "mutation_high": 0.1302777529498508,
+    "recombination": 0.10867388600414545
+   },
+   "problems": {
+    "sphere-20": {
+     "mean_log_gap": -9.3811238114573,
+     "mean_gap": 4.1596e-10,
+     "median_gap": 4.12975e-10,
+     "runs": 10,
+     "failures": 0
+    },
+    "rastrigin-20": {
+     "mean_log_gap": -8.39686587454622,
+     "mean_gap": 0.004557200512386129,
+     "median_gap": 6.450250000000001e-10,
+     "runs": 10,
+     "failures": 0
+    },
+    "styblinski_tang-20": {
+     "mean_log_gap": -9.324180789349574,
+     "mean_gap": 4.74225e-10,
+     "median_gap": 4.73925e-10,
+     "runs": 10,
+     "failures": 0
+    },
+    "high_conditioned_elliptic-20": {
+     "mean_log_gap": -9.165599707797975,
+     "mean_gap": 6.83085e-10,
+     "median_gap": 6.860999999999999e-10,
+     "runs": 10,
+     "failures": 0
+    },
+    "levy-20": {
+     "mean_log_gap": -9.3676546168257,
+     "mean_gap": 4.291200000000001e-10,
+     "median_gap": 4.3505e-10,
+     "runs": 10,
+     "failures": 0
+    }
+   }
+  },
+  "top3 (trial 129)": {
+   "score": -9.28361984430322,
+   "difference_to_baseline": -1.1668423882313377,
+   "problems_better": 5,
+   "problems_worse": 0,
+   "wilcoxon_p": 0.0625,
+   "failures": 0,
+   "config": {
+    "popsize": 1,
+    "strategy": "rand1exp",
+    "mutation_low": 0.52556672976035,
+    "mutation_high": 0.15473040820880596,
+    "recombination": 0.11728670463870826
+   },
+   "problems": {
+    "sphere-20": {
+     "mean_log_gap": -9.374188601380588,
+     "mean_gap": 4.2264e-10,
+     "median_gap": 4.2457499999999995e-10,
+     "runs": 10,
+     "failures": 0
+    },
+    "rastrigin-20": {
+     "mean_log_gap": -9.193878150220709,
+     "mean_gap": 6.4031e-10,
+     "median_gap": 6.4735e-10,
+     "runs": 10,
+     "failures": 0
+    },
+    "styblinski_tang-20": {
+     "mean_log_gap": -9.324529828861115,
+     "mean_gap": 4.737350000000001e-10,
+     "median_gap": 4.748500000000001e-10,
+     "runs": 10,
+     "failures": 0
+    },
+    "high_conditioned_elliptic-20": {
+     "mean_log_gap": -9.162211514451878,
+     "mean_gap": 6.88775e-10,
+     "median_gap": 6.839e-10,
+     "runs": 10,
+     "failures": 0
+    },
+    "levy-20": {
+     "mean_log_gap": -9.363291126601807,
+     "mean_gap": 4.33425e-10,
+     "median_gap": 4.3655e-10,
+     "runs": 10,
+     "failures": 0
+    }
+   }
+  },
+  "library default": {
+   "score": -6.183265422487231,
+   "difference_to_baseline": 1.93351203358465,
+   "problems_better": 0,
+   "problems_worse": 5,
+   "wilcoxon_p": 0.0625,
+   "failures": 0,
+   "config": {
+    "popsize": 15,
+    "strategy": "best1bin",
+    "mutation_low": 0.5,
+    "mutation_high": 1.0,
+    "recombination": 0.7
+   },
+   "problems": {
+    "sphere-20": {
+     "mean_log_gap": -8.510045407650548,
+     "mean_gap": 3.094055e-09,
+     "median_gap": 3.1248749999999997e-09,
+     "runs": 10,
+     "failures": 0
+    },
+    "rastrigin-20": {
+     "mean_log_gap": 1.8356644616947122,
+     "mean_gap": 68.82957135761491,
+     "median_gap": 68.1349429188311,
+     "runs": 10,
+     "failures": 0
+    },
+    "styblinski_tang-20": {
+     "mean_log_gap": -7.4815643980721465,
+     "mean_gap": 1.4136719081185019,
+     "median_gap": 3.5832250000000003e-09,
+     "runs": 10,
+     "failures": 0
+    },
+    "high_conditioned_elliptic-20": {
+     "mean_log_gap": -8.32083626003135,
+     "mean_gap": 4.784069999999999e-09,
+     "median_gap": 4.777575e-09,
+     "runs": 10,
+     "failures": 0
+    },
+    "levy-20": {
+     "mean_log_gap": -8.439545508376824,
+     "mean_gap": 3.644475e-09,
+     "median_gap": 3.6022250000000003e-09,
+     "runs": 10,
+     "failures": 0
+    }
+   }
+  },
+  "50-D winner": {
+   "score": -5.7986649752933515,
+   "difference_to_baseline": 2.31811248077853,
+   "problems_better": 0,
+   "problems_worse": 5,
+   "wilcoxon_p": 0.0625,
+   "failures": 0,
+   "config": {
+    "popsize": 1,
+    "strategy": "randtobest1bin",
+    "mutation_low": 0.16626907362923674,
+    "mutation_high": 0.4129527713473863,
+    "recombination": 0.05062340395705392
+   },
+   "problems": {
+    "sphere-20": {
+     "mean_log_gap": -8.749819466771816,
+     "mean_gap": 2.392849113001525e-05,
+     "median_gap": 3.1285e-10,
+     "runs": 10,
+     "failures": 0
+    },
+    "rastrigin-20": {
+     "mean_log_gap": -1.794898477899578,
+     "mean_gap": 1.3075582070547362,
+     "median_gap": 0.9952174597599424,
+     "runs": 10,
+     "failures": 0
+    },
+    "styblinski_tang-20": {
+     "mean_log_gap": -7.421955518264054,
+     "mean_gap": 0.008436143685386843,
+     "median_gap": 3.8754999999999997e-10,
+     "runs": 10,
+     "failures": 0
+    },
+    "high_conditioned_elliptic-20": {
+     "mean_log_gap": -2.3893614426224175,
+     "mean_gap": 602.3121441790653,
+     "median_gap": 47.680048564665434,
+     "runs": 10,
+     "failures": 0
+    },
+    "levy-20": {
+     "mean_log_gap": -8.637289970908895,
+     "mean_gap": 0.0003116328428202378,
+     "median_gap": 3.2705e-10,
+     "runs": 10,
+     "failures": 0
+    }
+   }
+  }
+ }
+}
