@@ -74,6 +74,8 @@ def remaining(study: str, target: int) -> int:
     """The trials still to run; trials left RUNNING by an interruption are marked FAIL (they would never finish)."""
     import optuna
     optuna.logging.set_verbosity(optuna.logging.ERROR)
+    if not (ROOT / "results" / f"{study}.db").exists():  # not started yet (do not create an empty database)
+        return target
     try:
         s = optuna.load_study(study_name=study, storage=f"sqlite:///results/{study}.db")
     except Exception:

@@ -18,7 +18,11 @@ for db in sorted(glob.glob("results/*.db"), key=os.path.getmtime):
         continue
     url = f"sqlite:///{db}"
     try:
-        study = optuna.load_study(study_name=optuna.get_all_study_names(url)[0], storage=url)
+        names = optuna.get_all_study_names(url)
+        if not names:
+            rows.append((name, "0", "0", "-", "no study yet"))
+            continue
+        study = optuna.load_study(study_name=names[0], storage=url)
     except Exception as error:  # a database being created right now
         rows.append((name, "?", "?", "?", f"unreadable: {error}"))
         continue

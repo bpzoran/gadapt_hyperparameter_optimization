@@ -1,6 +1,6 @@
 ---
 name: apply-tuned-config
-description: Apply the validated winners of a finished tuning study to the gadapt_experiments project - rewrite its `<group>_functions_20d.py` configuration files for GAdapt, PyGAD random/adaptive, CMA-ES or SciPy DE, with the docstring, README, run-file comments, a smoke run and a commit. Use it whenever an algorithm's studies have finished and the user wants the results in gadapt_experiments ("apply the results", "replace the _20d files", "update the configs", "commit the tuned configuration"), or when a tuning step is done and the campaign rule says to apply, commit and push before the next algorithm.
+description: Apply the validated winners of a finished tuning study to the gadapt_experiments project - rewrite its `*_functions_20d.py` configuration files (separable, non-separable, rotated) for GAdapt, PyGAD random/adaptive, CMA-ES or SciPy DE, with the docstring, README, run-file comments, a smoke run and a commit. Use it whenever an algorithm's studies have finished and the user wants the results in gadapt_experiments ("apply the results", "replace the _20d files", "update the configs", "commit the tuned configuration"), or when a tuning step is done and the campaign rule says to apply, commit and push before the next algorithm.
 ---
 
 # Applying tuned configurations to gadapt_experiments
