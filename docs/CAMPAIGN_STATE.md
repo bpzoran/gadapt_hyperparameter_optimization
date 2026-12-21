@@ -75,12 +75,12 @@ Study names: `<strategy>-<separable|nonseparable|all>-20d-2000-<shifted|shifted-
 | PyGAD random, blend | done 2026-12-20 | commit 835a579 (trials 35, 167, 141) |
 | PyGAD adaptive, blend | done 2026-12-20 | commit 2c87c0d (trials 172, 132, 148); README and run comments updated |
 | GAdapt 0.6.7 retune (full7, `gadapt_067`) | done 2026-12-20 | commit f3938d2 (non-separable trial 78, rotated 91; separable unchanged), pushed |
-| GAdapt separable dvdiv-pd (`gadapt_dvdiv`) | done 2026-12-21 | commit f31c086 (separable trial 303), **not pushed** |
+| GAdapt separable dvdiv-pd (`gadapt_dvdiv`) | done 2026-12-21 | commit 09168b4 (separable trial 303; rebased from f31c086) and 9bde072 (version notes), **not pushed** |
 | Cross-comparison | not started | - |
 
 The five gadapt_experiments commits above (3897eb3, b77b002, abcd317, 835a579, 2c87c0d) are pushed to GitHub (2026-12-20). Every `_20d`
 configuration of every algorithm is tuned for 2,000 evaluations per variable: the retune is complete. f3938d2 (GAdapt non-separable and rotated
-from the 0.6.7 retune) is pushed too; f31c086 (GAdapt separable trial 303) is not pushed yet.
+from the 0.6.7 retune) is pushed too; 09168b4 (GAdapt separable trial 303) and 9bde072 (gadapt version notes) are not pushed yet.
 
 Rough durations on a 14-core Mac: GAdapt group 1.5-2 h; diversity space ~1.5 h (all three groups); PyGAD ~9 h per variant (rotated is
 6 h of it); CMA-ES ~40 min; SciPy DE ~40 min; gadapt_067 (100 trials) ~1 h separable, ~1.3 h non-separable, ~45 min rotated; gadapt_dvdiv (400 trials, separable) ~4.5 h plus ~30 min of validation.
@@ -108,6 +108,11 @@ only with adaptive_step. Warm start: the top 3 validated full6 configurations of
 new options added (0.05 / selection / both). Validation on gadapt 0.6.7. Re-run on 0.6.7, the current non-separable and rotated `_20d`
 score exactly as on 0.6.4; the separable one (trial 196) scores -8.991 against -9.001, because it uses the decay of the lower bound of the
 standard deviation, which gadapt 0.6.6 changed (floor 1e-15 instead of 1e-9, and a restart cycle).
+
+gadapt 0.6.8 (gadapt_experiments requirements.txt since 2026-12-20) only adds the opt-in `adaptive_step_diversity_lookback` (the
+diversity-driven adaptive_step target relative to the diversity N generations ago instead of the first population; only with
+adaptive_step_min_success_rate). With it off, seeded runs of the three GAdapt `_20d` configs are identical on 0.6.7 and 0.6.8 (checked
+2026-12-21), so no study needs a re-run. Not vendored and not tuned: the diversity target lost in every group of the 0.6.7 retune.
 
 | Group | Current `_20d` | New winner | New options in it |
 |---|---|---|---|
