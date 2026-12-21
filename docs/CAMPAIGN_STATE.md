@@ -221,8 +221,8 @@ A group takes about 30 min for all five algorithms.
 | Group | Status | gadapt_experiments |
 |---|---|---|
 | Separable | done 2026-12-21 | commit 72bdc78 |
-| Non-separable | running | - |
-| Rotated | not started | - |
+| Non-separable | done 2026-12-22 | commit c1f0e4f |
+| Rotated | running | - |
 
 Separable (validated mean log10 area gap; auto before / 20-variable config -> new):
 
@@ -233,6 +233,19 @@ Separable (validated mean log10 area gap; auto before / 20-variable config -> ne
 | SciPy DE | trial 133 (popsize 3, currenttobest1bin) | -1.85 / -1.62 -> -9.20 (popsize 1 fails at 2 variables) |
 | PyGAD random | trial 179 (pop 30, blend 0.72) | -8.66 / -8.49 -> -9.00 |
 | PyGAD adaptive | trial 167 (pop 24, blend 0.90) | -8.26 / -8.07 -> -8.48, weak |
+
+Non-separable (Rosenbrock, Griewank and Expanded Schaffer F6 are unsolved in most runs by most configurations; their means decide):
+
+| Algorithm | Winner | Result |
+|---|---|---|
+| GAdapt | trial 122 (pop 101, BLX 1.29; pmr cost+columnar, pms parent_diversity, csr/csm/dv columnar) | -5.15 / -4.92 -> -6.03 |
+| CMA-ES | trial 66 (pop 12, sigma 0.44) | -6.21 (common settings = auto) / -6.53 -> -6.86, weak (Griewank) |
+| SciPy DE | trial 39 (popsize 5, currenttobest1bin) | -4.85 / -3.89 -> -8.27 (SciPy defaults -7.59) |
+| PyGAD random | trial 144 (pop 71, blend 0.57) | -5.64 / -5.74 -> -5.86, no evidence (all -5.6 to -5.9) |
+| PyGAD adaptive | trial 56 (pop 30, blend 1.0) | -5.17 / -4.95 -> -5.31, weak |
+
+Smoke runs of the `_2d` files need at least ~500 evaluations per variable: with 50, PyGAD's population of 71 exceeds the budget of 100
+evaluations (a RuntimeError of the budget check, not a fault of the configuration).
 
 Note: the separable "auto before" extra of SciPy DE is the earlier 50-variable winner, not exactly separable_functions.py (same
 popsize 1 and strategy); the non-separable and rotated extras were rebuilt from the experiments files before those studies validated.
