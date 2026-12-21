@@ -155,7 +155,7 @@ def test_comparison_variants_are_parsed_and_checked():
 def test_columnar_search_space_extends_the_standard_one_and_contains_the_baseline():
     from gadapt_hpo.search_space import PARAMETERS_COLUMNAR, SEARCH_SPACES
     from gadapt_hpo.search_space import DIVERSITY_SPACES
-    assert set(SEARCH_SPACES) == {"standard", "columnar", "full", "full2", "full3", "full4", "full5", "full6", "full7", *DIVERSITY_SPACES}
+    assert set(SEARCH_SPACES) == {"standard", "columnar", "full", "full2", "full3", "full4", "full5", "full6", "full7", "dvdiv-pd", *DIVERSITY_SPACES}
     standard = {p.name: p for p in PARAMETERS}
     for p in PARAMETERS_COLUMNAR:
         if p.kind == "categorical":
@@ -665,3 +665,22 @@ def test_full7_baseline_has_every_parameter_of_the_space():
     baseline = STRATEGIES["gadapt"].baseline_for("full7")
     assert {p.name for p in sp.PARAMETERS_FULL7} <= set(baseline)
     assert sp.gadapt_options(baseline) == sp.gadapt_options(sp.BASELINE_V5)
+
+
+def test_dvdiv_pd_space_requires_its_three_diversity_rules_and_no_adaptive_step():
+    import optuna
+    import gadapt_hpo.search_space as sp
+    from gadapt_hpo.strategies import STRATEGIES
+    baseline = STRATEGIES["gadapt"].baseline_for("dvdiv-pd")
+    assert sp.space_violation(baseline, "dvdiv-pd") is None
+    assert sp.space_violation({**baseline, "dv_columnar": False, "dv_cost_diversity": False, "dv_random": True}, "dvdiv-pd")
+    assert sp.space_violation({**baseline, "population_mutation_selection": "random"}, "dvdiv-pd")
+    assert sp.space_violation({**baseline, "pmr_cost_diversity": False, "pmr_columnar": False, "pmr_random": True}, "dvdiv-pd")
+    assert sp.space_violation({**baseline, "pmr_columnar": False, "pmr_random": True, "pmr_strict": True}, "dvdiv-pd") is None
+    study = optuna.create_study(sampler=optuna.samplers.RandomSampler(seed=5))
+    for _ in range(200):
+        trial = study.ask()
+        config = sp.suggest(trial, "dvdiv-pd")
+        study.tell(trial, 0.0)
+        assert config["dv_adaptive_step"] is False and "parent_diversity" in config["population_mutation_selection"]
+        assert set(config) == {p.name for p in sp.active_parameters(sp.complete_v5(config), "dvdiv-pd")}

@@ -49,9 +49,15 @@ STRATEGIES = {"gadapt": (250, 40, "full6"), "pygad_random": (200, 30, "native"),
               "cmaes": (100, 20, "standard"), "scipy_de": (150, 30, "standard"),
               # GAdapt 0.6.7: the full7 space (full6 + the two new adaptive_step options), a shorter study warm-started from the
               # 2000/variable full6 winners (campaign JSON "gadapt_067")
-              "gadapt_067": (100, 20, "full7")}
+              "gadapt_067": (100, 20, "full7"),
+              # GAdapt, separable only, without adaptive_step, with diversity rules required in the decision variable mutation and
+              # the population mutation rate and parent_diversity in the selection (the dvdiv-pd space); a deeper search
+              "gadapt_dvdiv": (400, 40, "dvdiv-pd")}
 # strategy -> (the strategy of gadapt_hpo, the vendored gadapt it runs with)
-VENDORS = {"gadapt_067": ("gadapt", "gadapt-0.6.7")}
+VENDORS = {"gadapt_067": ("gadapt", "gadapt-0.6.7"), "gadapt_dvdiv": ("gadapt", "gadapt-0.6.7")}
+# strategy -> the groups it tunes (default: all three) and how many of its best trials are validated (default 3)
+GROUPS_OF = {"gadapt_dvdiv": ("separable",)}
+VALIDATE_TOP = {"gadapt_dvdiv": 5}
 DIVERSITY_TRIALS, DIVERSITY_STARTUP = 120, 25
 DEFAULT_SPACES = ["div-none+as", "div-only-pmr_cost+as", "div-only-pmr_columnar+as", "div-only-parent_selection+as",
                   "div-only-csr_columnar+as", "div-only-columnar_selection+as", "div-only-dv_columnar", "div-only-dv_cost", "div-all",
@@ -154,14 +160,14 @@ def _study_entry(strategy: str, group: str) -> dict:
     return json.loads(CAMPAIGN.read_text())[strategy][group]
 
 
-def step(study: str, optimize_args: list[str], trials: int, validate_args: list[str]) -> None:
+def step(study: str, optimize_args: list[str], trials: int, validate_args: list[str], top: int = 3) -> None:
     if (ROOT / "results" / f"{study}_validation.json").exists():
         say(f"already done: {study}")
         return
     if not guarded(f"results_20d_2000_{study}.log", study, trials, ["optimize", "--study-name", study, *optimize_args]):
         sys.exit(f"study failed: {study}")
     if not guarded(f"results_20d_2000_{study}_validate.log", study, 0,
-                   ["validate", "--study-name", study, "--top", "3", "--validation-runs", "10", *validate_args]):
+                   ["validate", "--study-name", study, "--top", str(top), "--validation-runs", "10", *validate_args]):
         sys.exit(f"validation failed: {study}")
     if not DRY_RUN:
         say(f"finished {study}")
@@ -178,13 +184,15 @@ def tune(strategy: str, scoring: str, blend: bool) -> None:
             sys.exit("--blend is for pygad_random and pygad_adaptive only")
         space, variant, warm_key = "standard", "-blend", "warm_starts_blend"
     for group, label, functions, transform, runs in GROUPS:
+        if group not in GROUPS_OF.get(strategy, (group,)):
+            continue
         study = f"{strategy.replace('_', '-')}-{label}-20d-2000-{transform.replace('_', '-')}{variant}-{scoring}"
         entry = _study_entry(strategy, group)
         enqueue = [a for c in entry[warm_key] for a in ("--enqueue", json.dumps(c))]
         extras = [a for k, v in entry["extras"].items() for a in ("--extra", f"{k}={json.dumps(v)}")]
         step(study, ["--strategy", hpo_strategy, "--search-space", space, *budget(scoring), "--functions", *functions,
                      "--function-transform", transform, "--runs-per-problem", str(runs), "--startup-trials", str(startup), *enqueue],
-             trials, extras)
+             trials, extras, VALIDATE_TOP.get(strategy, 3))
     suffix = "_area" if scoring == "area" else ""
     if not DRY_RUN:
         (ROOT / f"results_20d_2000_{strategy}{variant.replace('-', '_')}{suffix}.done").write_text("done\n")
