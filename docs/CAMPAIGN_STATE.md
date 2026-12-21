@@ -222,7 +222,7 @@ A group takes about 30 min for all five algorithms.
 |---|---|---|
 | Separable | done 2026-12-21 | commit 72bdc78 |
 | Non-separable | done 2026-12-22 | commit c1f0e4f |
-| Rotated | running | - |
+| Rotated | done 2026-12-22 | commit 8a9649e |
 
 Separable (validated mean log10 area gap; auto before / 20-variable config -> new):
 
@@ -243,6 +243,18 @@ Non-separable (Rosenbrock, Griewank and Expanded Schaffer F6 are unsolved in mos
 | SciPy DE | trial 39 (popsize 5, currenttobest1bin) | -4.85 / -3.89 -> -8.27 (SciPy defaults -7.59) |
 | PyGAD random | trial 144 (pop 71, blend 0.57) | -5.64 / -5.74 -> -5.86, no evidence (all -5.6 to -5.9) |
 | PyGAD adaptive | trial 56 (pop 30, blend 1.0) | -5.17 / -4.95 -> -5.31, weak |
+
+Rotated (all ten functions, shifted and rotated; the rotated High-Conditioned Elliptic is solved only by DE and CMA-ES):
+
+| Algorithm | Winner | Result |
+|---|---|---|
+| GAdapt | trial 224 (pop 112; pms parent_diversity, dv cost_diversity, pmr strict only) | -5.77 / -5.45 -> -6.36 (9 of 10 functions better than auto before) |
+| CMA-ES | trial 85 (pop 8, sigma 0.48) | -7.43 (common settings = auto) / -7.64 -> -7.91; library default -7.73 |
+| SciPy DE | trial 38 (popsize 12, rand1exp, recombination 0.95) | -4.03 / -7.50 -> -8.52 (SciPy defaults -7.62) |
+| PyGAD random | trial 162 (pop 137, blend 0.072) | -5.94 / -5.53 -> -6.29, weak |
+| PyGAD adaptive | trial 158 (pop 48, blend 0.42) | -4.86 / -5.22 -> -5.76 |
+
+The 2-variable campaign is complete: every algorithm has separable_functions_2d, non_separable_functions_2d and rotated_functions_2d.
 
 Smoke runs of the `_2d` files need at least ~500 evaluations per variable: with 50, PyGAD's population of 71 exceeds the budget of 100
 evaluations (a RuntimeError of the budget check, not a fault of the configuration).
