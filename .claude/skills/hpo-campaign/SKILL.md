@@ -51,6 +51,8 @@ names, logs, `.done` files), so either can resume the other's work; on Windows o
 <python> campaign.py tune gadapt                       # one algorithm, three groups: study + validation of the top 3
 <python> campaign.py tune gadapt_067                   # GAdapt 0.6.7, full7 space, 100 trials (20), warm start "gadapt_067"
 <python> campaign.py tune pygad_random pygad_adaptive --blend   # several in a row; --blend = PyGAD with the blend crossover
+<python> campaign.py tune gadapt_noas cmaes scipy_de --dimensions 2 --groups separable   # the 2-variable campaign, one group
+<python> campaign.py tune pygad_random pygad_adaptive --blend --dimensions 2 --groups separable   # (campaign_2d_2000.json)
 <python> campaign.py diversity                         # all diversity spaces; or name them: diversity div-none div-all
 <python> campaign.py tune cmaes --after results_20d_2000_pygad_adaptive_blend_area.done   # queue behind another runner
 <python> campaign.py tune scipy_de --dry-run           # print the commands only

@@ -1,0 +1,1455 @@
+{
+  "gadapt_noas": {
+    "separable": {
+      "warm_starts": [
+        {
+          "population_size": 14,
+          "keep_elitism_percentage": 28.30956957237277,
+          "crossover_parents_ratio": 0.28401934454214944,
+          "immigration_number": 0,
+          "parent_selection": "tournament",
+          "percentage_of_mutation_candidate_solutions": 64.03543924429965,
+          "pmr_cost_diversity": true,
+          "pmr_columnar": false,
+          "pmr_random": true,
+          "pmr_strict": true,
+          "population_mutation_selection": "parent_diversity, random",
+          "parent_diversity_sampling": "roulette_wheel",
+          "must_mutate_for_same_parents": false,
+          "csr_columnar": false,
+          "csr_random": true,
+          "csr_strict": false,
+          "candidate_solution_mutation_selection": "random",
+          "percentage_of_mutation_decision_variables": 1.1618857228566635,
+          "dv_adaptive_step": false,
+          "dv_columnar": false,
+          "dv_cost_diversity": true,
+          "dv_random": true,
+          "normal_distribution_mutation_min_std_dev": 1.5026493341347208e-06,
+          "normal_distribution_mutation_max_std_dev": 2.2015711772325735,
+          "normal_distribution_mutation_min_std_dev_decay_generations": 10.0,
+          "mutation_focus_generations": 2.5,
+          "mutation_focus_exploration_probability": 0.6614404381239083,
+          "crossover_type": "blending",
+          "co_columnar": false,
+          "co_cost_diversity": false,
+          "crossover_probability": 0.7229541056527359,
+          "saturation_reset_enabled": false,
+          "parent_pool": "survivors"
+        },
+        {
+          "population_size": 15,
+          "keep_elitism_percentage": 28.446968091729154,
+          "crossover_parents_ratio": 0.2909991005962093,
+          "immigration_number": 0,
+          "parent_selection": "tournament",
+          "percentage_of_mutation_candidate_solutions": 42.42427859501761,
+          "pmr_cost_diversity": true,
+          "pmr_columnar": false,
+          "pmr_random": true,
+          "pmr_strict": true,
+          "population_mutation_selection": "parent_diversity, random",
+          "parent_diversity_sampling": "roulette_wheel",
+          "must_mutate_for_same_parents": false,
+          "csr_columnar": false,
+          "csr_random": true,
+          "csr_strict": false,
+          "candidate_solution_mutation_selection": "random",
+          "percentage_of_mutation_decision_variables": 2.7614121991480216,
+          "dv_adaptive_step": false,
+          "dv_columnar": false,
+          "dv_cost_diversity": true,
+          "dv_random": true,
+          "normal_distribution_mutation_min_std_dev": 4.305365035201519e-06,
+          "normal_distribution_mutation_max_std_dev": 2.503094598711111,
+          "normal_distribution_mutation_min_std_dev_decay_generations": 10.0,
+          "mutation_focus_generations": 2.5,
+          "mutation_focus_exploration_probability": 0.5227640758832184,
+          "crossover_type": "blending",
+          "co_columnar": false,
+          "co_cost_diversity": false,
+          "crossover_probability": 0.695887551777949,
+          "saturation_reset_enabled": false,
+          "parent_pool": "survivors"
+        },
+        {
+          "population_size": 14,
+          "keep_elitism_percentage": 38.40703134607392,
+          "crossover_parents_ratio": 0.280967287272479,
+          "immigration_number": 0,
+          "parent_selection": "tournament",
+          "percentage_of_mutation_candidate_solutions": 42.22337349301254,
+          "pmr_cost_diversity": true,
+          "pmr_columnar": false,
+          "pmr_random": true,
+          "pmr_strict": true,
+          "population_mutation_selection": "random",
+          "csr_columnar": false,
+          "csr_random": true,
+          "csr_strict": false,
+          "candidate_solution_mutation_selection": "variable_columnar_diversity, random",
+          "columnar_diversity_sampling": "tournament",
+          "percentage_of_mutation_decision_variables": 3.8316743636611905,
+          "dv_adaptive_step": false,
+          "dv_columnar": false,
+          "dv_cost_diversity": true,
+          "dv_random": true,
+          "normal_distribution_mutation_min_std_dev": 0.0001297127621685085,
+          "normal_distribution_mutation_max_std_dev": 1.991271124923038,
+          "normal_distribution_mutation_min_std_dev_decay_generations": 5.0,
+          "mutation_focus_generations": 5.0,
+          "mutation_focus_exploration_probability": 0.22984159653447836,
+          "crossover_type": "blending",
+          "co_columnar": false,
+          "co_cost_diversity": false,
+          "crossover_probability": 0.819433885980446,
+          "saturation_reset_enabled": false,
+          "parent_pool": "survivors"
+        },
+        {
+          "population_size": 12,
+          "keep_elitism_percentage": 39.08640209125535,
+          "crossover_parents_ratio": 0.26600033493596414,
+          "immigration_number": 0,
+          "parent_selection": "tournament",
+          "percentage_of_mutation_candidate_solutions": 52.113309213877216,
+          "pmr_cost_diversity": true,
+          "pmr_columnar": false,
+          "pmr_random": true,
+          "pmr_strict": true,
+          "population_mutation_selection": "parent_diversity, random",
+          "parent_diversity_sampling": "roulette_wheel",
+          "must_mutate_for_same_parents": false,
+          "csr_columnar": false,
+          "csr_random": true,
+          "csr_strict": false,
+          "candidate_solution_mutation_selection": "random",
+          "percentage_of_mutation_decision_variables": 1.871042502358013,
+          "dv_adaptive_step": false,
+          "dv_columnar": false,
+          "dv_cost_diversity": true,
+          "dv_random": true,
+          "normal_distribution_mutation_min_std_dev": 3.390183757637995e-06,
+          "normal_distribution_mutation_max_std_dev": 2.5048956715862305,
+          "normal_distribution_mutation_min_std_dev_decay_generations": 10.0,
+          "mutation_focus_generations": 5.0,
+          "mutation_focus_exploration_probability": 0.4971053419481974,
+          "crossover_type": "blending",
+          "co_columnar": false,
+          "co_cost_diversity": false,
+          "crossover_probability": 0.6618368175403639,
+          "saturation_reset_enabled": false,
+          "parent_pool": "evaluated"
+        },
+        {
+          "population_size": 6,
+          "keep_elitism_percentage": 45.74045281082346,
+          "crossover_parents_ratio": 0.26792350433782186,
+          "immigration_number": 0,
+          "parent_selection": "random",
+          "percentage_of_mutation_candidate_solutions": 84.10282266438027,
+          "percentage_of_mutation_decision_variables": 1.1143326305508086,
+          "pmr_cost_diversity": true,
+          "pmr_columnar": false,
+          "pmr_random": true,
+          "pmr_strict": true,
+          "population_mutation_selection": "parent_diversity, random",
+          "parent_diversity_sampling": "from_top_to_bottom",
+          "must_mutate_for_same_parents": true,
+          "csr_columnar": false,
+          "csr_random": true,
+          "csr_strict": false,
+          "candidate_solution_mutation_selection": "random",
+          "dv_columnar": false,
+          "dv_cost_diversity": true,
+          "dv_random": true,
+          "dv_adaptive_step": false,
+          "normal_distribution_mutation_min_std_dev": 0.038928738481576984,
+          "normal_distribution_mutation_max_std_dev": 0.3780484153715019,
+          "normal_distribution_mutation_min_std_dev_decay_generations": 1.0,
+          "mutation_focus_generations": 5.0,
+          "mutation_focus_exploration_probability": 0.8542941640904933,
+          "crossover_type": "blending",
+          "co_columnar": false,
+          "co_cost_diversity": false,
+          "co_fixed": false,
+          "crossover_probability": 0.6179250094210287,
+          "saturation_reset_enabled": false,
+          "parent_pool": "survivors"
+        }
+      ],
+      "extras": {
+        "current separable_20d (trial 303, 20 variables)": {
+          "population_size": 14,
+          "keep_elitism_percentage": 28.30956957237277,
+          "crossover_parents_ratio": 0.28401934454214944,
+          "immigration_number": 0,
+          "parent_selection": "tournament",
+          "percentage_of_mutation_candidate_solutions": 64.03543924429965,
+          "pmr_cost_diversity": true,
+          "pmr_columnar": false,
+          "pmr_random": true,
+          "pmr_strict": true,
+          "population_mutation_selection": "parent_diversity, random",
+          "parent_diversity_sampling": "roulette_wheel",
+          "must_mutate_for_same_parents": false,
+          "csr_columnar": false,
+          "csr_random": true,
+          "csr_strict": false,
+          "candidate_solution_mutation_selection": "random",
+          "percentage_of_mutation_decision_variables": 1.1618857228566635,
+          "dv_adaptive_step": false,
+          "dv_columnar": false,
+          "dv_cost_diversity": true,
+          "dv_random": true,
+          "normal_distribution_mutation_min_std_dev": 1.5026493341347208e-06,
+          "normal_distribution_mutation_max_std_dev": 2.2015711772325735,
+          "normal_distribution_mutation_min_std_dev_decay_generations": 10.0,
+          "mutation_focus_generations": 2.5,
+          "mutation_focus_exploration_probability": 0.6614404381239083,
+          "crossover_type": "blending",
+          "co_columnar": false,
+          "co_cost_diversity": false,
+          "crossover_probability": 0.7229541056527359,
+          "saturation_reset_enabled": false,
+          "parent_pool": "survivors"
+        },
+        "experiments config (auto for 2 variables)": {
+          "population_size": 6,
+          "keep_elitism_percentage": 45.74045281082346,
+          "crossover_parents_ratio": 0.26792350433782186,
+          "immigration_number": 0,
+          "parent_selection": "random",
+          "percentage_of_mutation_candidate_solutions": 84.10282266438027,
+          "percentage_of_mutation_decision_variables": 1.1143326305508086,
+          "pmr_cost_diversity": true,
+          "pmr_columnar": false,
+          "pmr_random": true,
+          "pmr_strict": true,
+          "population_mutation_selection": "parent_diversity, random",
+          "parent_diversity_sampling": "from_top_to_bottom",
+          "must_mutate_for_same_parents": true,
+          "csr_columnar": false,
+          "csr_random": true,
+          "csr_strict": false,
+          "candidate_solution_mutation_selection": "random",
+          "dv_columnar": false,
+          "dv_cost_diversity": true,
+          "dv_random": true,
+          "dv_adaptive_step": false,
+          "normal_distribution_mutation_min_std_dev": 0.038928738481576984,
+          "normal_distribution_mutation_max_std_dev": 0.3780484153715019,
+          "normal_distribution_mutation_min_std_dev_decay_generations": 1.0,
+          "mutation_focus_generations": 5.0,
+          "mutation_focus_exploration_probability": 0.8542941640904933,
+          "crossover_type": "blending",
+          "co_columnar": false,
+          "co_cost_diversity": false,
+          "co_fixed": false,
+          "crossover_probability": 0.6179250094210287,
+          "saturation_reset_enabled": false,
+          "parent_pool": "survivors"
+        }
+      }
+    },
+    "nonseparable": {
+      "warm_starts": [
+        {
+          "population_size": 37,
+          "keep_elitism_percentage": 56.645549818217575,
+          "crossover_parents_ratio": 1.878488712633624,
+          "immigration_number": 0,
+          "parent_selection": "tournament",
+          "percentage_of_mutation_candidate_solutions": 12.912428972859415,
+          "pmr_cost_diversity": true,
+          "pmr_columnar": true,
+          "pmr_random": false,
+          "pmr_strict": false,
+          "population_mutation_selection": "parent_diversity",
+          "parent_diversity_sampling": "tournament",
+          "must_mutate_for_same_parents": true,
+          "csr_columnar": true,
+          "csr_random": true,
+          "csr_strict": false,
+          "candidate_solution_mutation_selection": "variable_columnar_diversity, random",
+          "columnar_diversity_sampling": "roulette_wheel",
+          "percentage_of_mutation_decision_variables": 6.989301528313228,
+          "dv_adaptive_step": false,
+          "dv_columnar": true,
+          "dv_cost_diversity": true,
+          "dv_random": true,
+          "normal_distribution_mutation_min_std_dev": 9.157498292447569e-05,
+          "normal_distribution_mutation_max_std_dev": 1.8648068659540311,
+          "normal_distribution_mutation_min_std_dev_decay_generations": 1.0,
+          "mutation_focus_generations": 25.0,
+          "mutation_focus_exploration_probability": 0.4804798531436631,
+          "crossover_type": "blx",
+          "crossover_blx_alpha": 1.015984017937066,
+          "co_columnar": false,
+          "co_cost_diversity": false,
+          "crossover_probability": 0.9870412279520432,
+          "saturation_reset_enabled": false,
+          "parent_pool": "evaluated"
+        },
+        {
+          "population_size": 31,
+          "keep_elitism_percentage": 61.65919331101692,
+          "crossover_parents_ratio": 1.2409386591824325,
+          "immigration_number": 0,
+          "parent_selection": "tournament",
+          "percentage_of_mutation_candidate_solutions": 5.8185769215112675,
+          "pmr_cost_diversity": true,
+          "pmr_columnar": true,
+          "pmr_random": false,
+          "pmr_strict": false,
+          "population_mutation_selection": "parent_diversity",
+          "parent_diversity_sampling": "tournament",
+          "must_mutate_for_same_parents": true,
+          "csr_columnar": true,
+          "csr_random": true,
+          "csr_strict": false,
+          "candidate_solution_mutation_selection": "variable_columnar_diversity, random",
+          "columnar_diversity_sampling": "roulette_wheel",
+          "percentage_of_mutation_decision_variables": 5.317724609181604,
+          "dv_adaptive_step": false,
+          "dv_columnar": true,
+          "dv_cost_diversity": true,
+          "dv_random": true,
+          "normal_distribution_mutation_min_std_dev": 5.532531456655868e-05,
+          "normal_distribution_mutation_max_std_dev": 1.3834690668214262,
+          "normal_distribution_mutation_min_std_dev_decay_generations": 1.0,
+          "mutation_focus_generations": 25.0,
+          "mutation_focus_exploration_probability": 0.34961743823248004,
+          "crossover_type": "blx",
+          "crossover_blx_alpha": 1.0233349740231619,
+          "co_columnar": false,
+          "co_cost_diversity": false,
+          "crossover_probability": 0.9266599045646083,
+          "saturation_reset_enabled": false,
+          "parent_pool": "evaluated"
+        },
+        {
+          "population_size": 22,
+          "keep_elitism_percentage": 56.25908291099098,
+          "crossover_parents_ratio": 1.8390755225845385,
+          "immigration_number": 0,
+          "parent_selection": "tournament",
+          "percentage_of_mutation_candidate_solutions": 13.95184381144809,
+          "pmr_cost_diversity": true,
+          "pmr_columnar": true,
+          "pmr_random": false,
+          "pmr_strict": false,
+          "population_mutation_selection": "parent_diversity",
+          "parent_diversity_sampling": "tournament",
+          "must_mutate_for_same_parents": true,
+          "csr_columnar": true,
+          "csr_random": true,
+          "csr_strict": false,
+          "candidate_solution_mutation_selection": "variable_columnar_diversity, random",
+          "columnar_diversity_sampling": "roulette_wheel",
+          "percentage_of_mutation_decision_variables": 7.635107776182876,
+          "dv_adaptive_step": false,
+          "dv_columnar": true,
+          "dv_cost_diversity": true,
+          "dv_random": true,
+          "normal_distribution_mutation_min_std_dev": 1.767016968780958e-05,
+          "normal_distribution_mutation_max_std_dev": 1.2314320062687205,
+          "normal_distribution_mutation_min_std_dev_decay_generations": 1.0,
+          "mutation_focus_generations": 25.0,
+          "mutation_focus_exploration_probability": 0.45991354608698254,
+          "crossover_type": "blx",
+          "crossover_blx_alpha": 1.2086073270930686,
+          "co_columnar": false,
+          "co_cost_diversity": false,
+          "crossover_probability": 0.8406956540670378,
+          "saturation_reset_enabled": false,
+          "parent_pool": "evaluated"
+        },
+        {
+          "population_size": 37,
+          "keep_elitism_percentage": 40.122993603571395,
+          "crossover_parents_ratio": 0.42652416983636343,
+          "immigration_number": 0,
+          "parent_selection": "roulette_wheel",
+          "percentage_of_mutation_candidate_solutions": 76.51966059714853,
+          "pmr_cost_diversity": false,
+          "pmr_columnar": false,
+          "pmr_random": true,
+          "pmr_strict": false,
+          "population_mutation_selection": "random",
+          "csr_columnar": false,
+          "csr_random": true,
+          "csr_strict": false,
+          "candidate_solution_mutation_selection": "random",
+          "percentage_of_mutation_decision_variables": 1.3074573778027125,
+          "dv_adaptive_step": false,
+          "dv_columnar": true,
+          "dv_cost_diversity": false,
+          "dv_random": true,
+          "dv_normal_distribution": false,
+          "normal_distribution_mutation_min_std_dev": 0.005992198407595061,
+          "normal_distribution_mutation_max_std_dev": 0.45924565700846043,
+          "normal_distribution_mutation_min_std_dev_decay_generations": 10.0,
+          "mutation_focus_generations": 5.0,
+          "mutation_focus_exploration_probability": 0.4266715262437396,
+          "crossover_type": "blending",
+          "co_columnar": false,
+          "co_cost_diversity": false,
+          "crossover_probability": 0.6267686566251948,
+          "saturation_reset_enabled": true,
+          "saturation_to_reset": 9,
+          "parent_pool": "survivors"
+        },
+        {
+          "population_size": 44,
+          "keep_elitism_percentage": 28.085493440155865,
+          "crossover_parents_ratio": 0.3712639557292054,
+          "immigration_number": 0,
+          "parent_selection": "roulette_wheel",
+          "percentage_of_mutation_candidate_solutions": 79.29400309757548,
+          "pmr_cost_diversity": false,
+          "pmr_columnar": false,
+          "pmr_random": true,
+          "pmr_strict": false,
+          "population_mutation_selection": "random",
+          "csr_columnar": false,
+          "csr_random": true,
+          "csr_strict": false,
+          "candidate_solution_mutation_selection": "random",
+          "percentage_of_mutation_decision_variables": 1.2826674799322924,
+          "dv_adaptive_step": false,
+          "dv_columnar": true,
+          "dv_cost_diversity": false,
+          "dv_random": true,
+          "dv_normal_distribution": false,
+          "normal_distribution_mutation_min_std_dev": 0.014451735433229479,
+          "normal_distribution_mutation_max_std_dev": 0.6105378473057571,
+          "normal_distribution_mutation_min_std_dev_decay_generations": 10.0,
+          "mutation_focus_generations": 5.0,
+          "mutation_focus_exploration_probability": 0.2057069372220488,
+          "crossover_type": "blending",
+          "co_columnar": false,
+          "co_cost_diversity": false,
+          "crossover_probability": 0.6381986651340777,
+          "saturation_reset_enabled": true,
+          "saturation_to_reset": 134,
+          "parent_pool": "survivors"
+        }
+      ],
+      "extras": {
+        "current nonseparable_20d (trial 78, 20 variables)": {
+          "population_size": 11,
+          "keep_elitism_percentage": 89.09045719557044,
+          "crossover_parents_ratio": 0.5518449127484784,
+          "immigration_number": 0,
+          "parent_selection": "from_top_to_bottom",
+          "percentage_of_mutation_candidate_solutions": 93.23541524724689,
+          "pmr_cost_diversity": true,
+          "pmr_columnar": false,
+          "pmr_random": true,
+          "pmr_strict": true,
+          "population_mutation_selection": "parent_diversity, random",
+          "parent_diversity_sampling": "roulette_wheel",
+          "must_mutate_for_same_parents": true,
+          "csr_columnar": false,
+          "csr_random": true,
+          "csr_strict": false,
+          "candidate_solution_mutation_selection": "variable_columnar_diversity",
+          "columnar_diversity_sampling": "roulette_wheel",
+          "percentage_of_mutation_decision_variables": 28.128350752824574,
+          "dv_adaptive_step": true,
+          "adaptive_step_random_probability": 0.030907272706287486,
+          "as_diversity_target": false,
+          "csm_adaptive_step": false,
+          "normal_distribution_mutation_max_std_dev": 0.26206520721336485,
+          "mutation_focus_generations": 5.0,
+          "mutation_focus_exploration_probability": 0.5575110082048318,
+          "crossover_type": "uniform",
+          "co_columnar": true,
+          "co_cost_diversity": false,
+          "co_fixed": false,
+          "crossover_min_probability": 0.3192261986814702,
+          "crossover_max_probability": 0.3188591105721994,
+          "saturation_reset_enabled": true,
+          "saturation_to_reset": 3839,
+          "parent_pool": "survivors"
+        },
+        "experiments config (auto for 2 variables)": {
+          "population_size": 27,
+          "keep_elitism_percentage": 54.29686269808448,
+          "crossover_parents_ratio": 0.27251624891270426,
+          "immigration_number": 0,
+          "parent_selection": "from_top_to_bottom",
+          "percentage_of_mutation_candidate_solutions": 82.52042839956997,
+          "percentage_of_mutation_decision_variables": 13.47347849518589,
+          "pmr_cost_diversity": true,
+          "pmr_columnar": false,
+          "pmr_random": true,
+          "pmr_strict": true,
+          "population_mutation_selection": "parent_diversity, random",
+          "parent_diversity_sampling": "roulette_wheel",
+          "must_mutate_for_same_parents": false,
+          "csr_columnar": false,
+          "csr_random": true,
+          "csr_strict": false,
+          "candidate_solution_mutation_selection": "random",
+          "dv_columnar": false,
+          "dv_cost_diversity": false,
+          "dv_random": false,
+          "dv_normal_distribution": false,
+          "dv_adaptive_step": true,
+          "adaptive_step_random_probability": 0.05995089254098316,
+          "normal_distribution_mutation_max_std_dev": 0.6,
+          "mutation_focus_generations": 5.0,
+          "mutation_focus_exploration_probability": 0.9868533292125777,
+          "crossover_type": "blending",
+          "co_columnar": false,
+          "co_cost_diversity": false,
+          "co_fixed": false,
+          "crossover_probability": 0.875589558689789,
+          "saturation_reset_enabled": true,
+          "saturation_to_reset": 80,
+          "parent_pool": "survivors"
+        }
+      }
+    },
+    "rotated": {
+      "warm_starts": [
+        {
+          "population_size": 248,
+          "keep_elitism_percentage": 71.21736715480252,
+          "crossover_parents_ratio": 1.961441516137185,
+          "immigration_number": 1,
+          "parent_selection": "tournament",
+          "percentage_of_mutation_candidate_solutions": 6.979927343248709,
+          "pmr_cost_diversity": true,
+          "pmr_columnar": true,
+          "pmr_random": false,
+          "pmr_strict": false,
+          "population_mutation_selection": "parent_diversity",
+          "parent_diversity_sampling": "tournament",
+          "must_mutate_for_same_parents": true,
+          "csr_columnar": true,
+          "csr_random": true,
+          "csr_strict": false,
+          "candidate_solution_mutation_selection": "variable_columnar_diversity",
+          "columnar_diversity_sampling": "roulette_wheel",
+          "percentage_of_mutation_decision_variables": 22.00661740380961,
+          "dv_adaptive_step": false,
+          "dv_columnar": true,
+          "dv_cost_diversity": true,
+          "dv_random": true,
+          "normal_distribution_mutation_min_std_dev": 0.00030736882379563715,
+          "normal_distribution_mutation_max_std_dev": 0.12442543713163357,
+          "normal_distribution_mutation_min_std_dev_decay_generations": 1.0,
+          "mutation_focus_generations": 25.0,
+          "mutation_focus_exploration_probability": 0.4371316570023516,
+          "crossover_type": "blx",
+          "crossover_blx_alpha": 0.5157651993923416,
+          "co_columnar": false,
+          "co_cost_diversity": false,
+          "crossover_probability": 0.8856768210849819,
+          "saturation_reset_enabled": false,
+          "parent_pool": "evaluated"
+        },
+        {
+          "population_size": 231,
+          "keep_elitism_percentage": 88.97500980568364,
+          "crossover_parents_ratio": 1.63013724833629,
+          "immigration_number": 5,
+          "parent_selection": "tournament",
+          "percentage_of_mutation_candidate_solutions": 5.896169750371272,
+          "pmr_cost_diversity": true,
+          "pmr_columnar": true,
+          "pmr_random": false,
+          "pmr_strict": false,
+          "population_mutation_selection": "parent_diversity",
+          "parent_diversity_sampling": "tournament",
+          "must_mutate_for_same_parents": true,
+          "csr_columnar": true,
+          "csr_random": true,
+          "csr_strict": false,
+          "candidate_solution_mutation_selection": "variable_columnar_diversity",
+          "columnar_diversity_sampling": "roulette_wheel",
+          "percentage_of_mutation_decision_variables": 39.416134862859074,
+          "dv_adaptive_step": false,
+          "dv_columnar": true,
+          "dv_cost_diversity": true,
+          "dv_random": true,
+          "normal_distribution_mutation_min_std_dev": 0.00018496281900790614,
+          "normal_distribution_mutation_max_std_dev": 0.27005761216477425,
+          "normal_distribution_mutation_min_std_dev_decay_generations": 1.0,
+          "mutation_focus_generations": 25.0,
+          "mutation_focus_exploration_probability": 0.4270899900151481,
+          "crossover_type": "blx",
+          "crossover_blx_alpha": 0.5424897091088153,
+          "co_columnar": false,
+          "co_cost_diversity": false,
+          "crossover_probability": 0.8526582171087734,
+          "saturation_reset_enabled": false,
+          "parent_pool": "evaluated"
+        },
+        {
+          "population_size": 204,
+          "keep_elitism_percentage": 66.71650684782344,
+          "crossover_parents_ratio": 0.40434926443089325,
+          "immigration_number": 4,
+          "parent_selection": "tournament",
+          "percentage_of_mutation_candidate_solutions": 26.542560554285753,
+          "pmr_cost_diversity": false,
+          "pmr_columnar": false,
+          "pmr_random": false,
+          "pmr_strict": true,
+          "population_mutation_selection": "random",
+          "csr_columnar": false,
+          "csr_random": true,
+          "csr_strict": false,
+          "candidate_solution_mutation_selection": "random",
+          "percentage_of_mutation_decision_variables": 6.995531715962323,
+          "dv_adaptive_step": false,
+          "dv_columnar": false,
+          "dv_cost_diversity": true,
+          "dv_random": false,
+          "normal_distribution_mutation_min_std_dev": 2.339507772924589e-06,
+          "normal_distribution_mutation_max_std_dev": 0.5694817737917268,
+          "normal_distribution_mutation_min_std_dev_decay_generations": 10.0,
+          "mutation_focus_generations": 25.0,
+          "mutation_focus_exploration_probability": 0.7272297838000608,
+          "crossover_type": "blx",
+          "crossover_blx_alpha": 0.5588662140567496,
+          "co_columnar": false,
+          "co_cost_diversity": false,
+          "crossover_probability": 0.9050901484274954,
+          "saturation_reset_enabled": true,
+          "saturation_to_reset": 63,
+          "parent_pool": "survivors"
+        },
+        {
+          "population_size": 245,
+          "keep_elitism_percentage": 64.92609154772153,
+          "crossover_parents_ratio": 0.46274720270330033,
+          "immigration_number": 5,
+          "parent_selection": "tournament",
+          "percentage_of_mutation_candidate_solutions": 25.340263813750035,
+          "pmr_cost_diversity": false,
+          "pmr_columnar": false,
+          "pmr_random": false,
+          "pmr_strict": true,
+          "population_mutation_selection": "random",
+          "csr_columnar": false,
+          "csr_random": true,
+          "csr_strict": false,
+          "candidate_solution_mutation_selection": "random",
+          "percentage_of_mutation_decision_variables": 12.043159193181559,
+          "dv_adaptive_step": false,
+          "dv_columnar": false,
+          "dv_cost_diversity": true,
+          "dv_random": false,
+          "normal_distribution_mutation_min_std_dev": 2.231896365945148e-06,
+          "normal_distribution_mutation_max_std_dev": 0.6128068647191858,
+          "normal_distribution_mutation_min_std_dev_decay_generations": 10.0,
+          "mutation_focus_generations": 25.0,
+          "mutation_focus_exploration_probability": 0.7344114696517547,
+          "crossover_type": "blx",
+          "crossover_blx_alpha": 0.5652672334555531,
+          "co_columnar": false,
+          "co_cost_diversity": false,
+          "crossover_probability": 0.895466162589409,
+          "saturation_reset_enabled": true,
+          "saturation_to_reset": 31,
+          "parent_pool": "survivors"
+        },
+        {
+          "population_size": 241,
+          "keep_elitism_percentage": 59.08819978946354,
+          "crossover_parents_ratio": 0.3861589370515289,
+          "immigration_number": 5,
+          "parent_selection": "tournament",
+          "percentage_of_mutation_candidate_solutions": 15.892449751577034,
+          "pmr_cost_diversity": false,
+          "pmr_columnar": false,
+          "pmr_random": false,
+          "pmr_strict": true,
+          "population_mutation_selection": "random",
+          "csr_columnar": false,
+          "csr_random": true,
+          "csr_strict": false,
+          "candidate_solution_mutation_selection": "random",
+          "percentage_of_mutation_decision_variables": 3.8306791131374287,
+          "dv_adaptive_step": false,
+          "dv_columnar": false,
+          "dv_cost_diversity": true,
+          "dv_random": false,
+          "normal_distribution_mutation_min_std_dev": 1.5026921605467748e-06,
+          "normal_distribution_mutation_max_std_dev": 0.6496402205474814,
+          "normal_distribution_mutation_min_std_dev_decay_generations": 10.0,
+          "mutation_focus_generations": 25.0,
+          "mutation_focus_exploration_probability": 0.8333541335429802,
+          "crossover_type": "blx",
+          "crossover_blx_alpha": 0.6617907126195937,
+          "co_columnar": false,
+          "co_cost_diversity": false,
+          "crossover_probability": 0.9496389270772679,
+          "saturation_reset_enabled": true,
+          "saturation_to_reset": 406,
+          "parent_pool": "survivors"
+        }
+      ],
+      "extras": {
+        "current rotated_20d (trial 91, 20 variables)": {
+          "population_size": 111,
+          "keep_elitism_percentage": 74.19764278756377,
+          "crossover_parents_ratio": 0.32319616998603545,
+          "immigration_number": 0,
+          "parent_selection": "random",
+          "percentage_of_mutation_candidate_solutions": 67.2092288637961,
+          "pmr_cost_diversity": false,
+          "pmr_columnar": true,
+          "pmr_random": true,
+          "pmr_strict": true,
+          "population_mutation_selection": "random",
+          "csr_columnar": false,
+          "csr_random": true,
+          "csr_strict": false,
+          "candidate_solution_mutation_selection": "random",
+          "percentage_of_mutation_decision_variables": 5.043910595227906,
+          "dv_adaptive_step": true,
+          "adaptive_step_random_probability": 0.10425620198945942,
+          "as_diversity_target": false,
+          "csm_adaptive_step": false,
+          "normal_distribution_mutation_max_std_dev": 1.95769924219079,
+          "mutation_focus_generations": 1.0,
+          "mutation_focus_exploration_probability": 0.4258969082966909,
+          "crossover_type": "blx",
+          "crossover_blx_alpha": 0.2831025849541474,
+          "co_columnar": false,
+          "co_cost_diversity": true,
+          "co_fixed": false,
+          "crossover_min_probability": 0.39022198146803455,
+          "crossover_max_probability": 0.950717074785365,
+          "saturation_reset_enabled": true,
+          "saturation_to_reset": 2078,
+          "parent_pool": "evaluated"
+        },
+        "rotated_functions (experiments) (auto for 2 variables)": {
+          "population_size": 80,
+          "keep_elitism_percentage": 66.9,
+          "crossover_parents_ratio": 0.8333333333333334,
+          "immigration_number": 0,
+          "parent_selection": "roulette_wheel",
+          "percentage_of_mutation_candidate_solutions": 2.5,
+          "percentage_of_mutation_decision_variables": 2.0,
+          "pmr_cost_diversity": false,
+          "pmr_columnar": false,
+          "pmr_random": true,
+          "pmr_strict": false,
+          "population_mutation_selection": "random",
+          "csr_columnar": false,
+          "csr_random": true,
+          "csr_strict": false,
+          "candidate_solution_mutation_selection": "random",
+          "dv_columnar": false,
+          "dv_cost_diversity": false,
+          "dv_random": true,
+          "dv_normal_distribution": false,
+          "dv_adaptive_step": false,
+          "mutation_focus_generations": null,
+          "crossover_type": "blx",
+          "crossover_blx_alpha": 0.5618,
+          "co_columnar": false,
+          "co_cost_diversity": false,
+          "co_fixed": false,
+          "crossover_probability": 1.0,
+          "saturation_reset_enabled": false,
+          "parent_pool": "evaluated"
+        }
+      }
+    }
+  },
+  "pygad_random": {
+    "separable": {
+      "warm_starts_blend": [
+        {
+          "population_size": 18,
+          "keep_elitism_percentage": 73.81321486958632,
+          "parents_percentage": 41.920255279571904,
+          "parent_selection": "roulette_wheel",
+          "crossover_type": "blend",
+          "blend_alpha": 0.9914871035270024,
+          "mutation_probability": 0.012141864823441869
+        },
+        {
+          "population_size": 26,
+          "keep_elitism_percentage": 89.14539899370337,
+          "parents_percentage": 45.250662950971886,
+          "parent_selection": "roulette_wheel",
+          "crossover_type": "blend",
+          "blend_alpha": 0.8817386383371303,
+          "mutation_probability": 0.013433192557336618
+        },
+        {
+          "population_size": 25,
+          "keep_elitism_percentage": 78.95834339447816,
+          "parents_percentage": 20.49079979635136,
+          "parent_selection": "roulette_wheel",
+          "crossover_type": "blend",
+          "blend_alpha": 0.8551314596730373,
+          "mutation_probability": 0.009035187020546316
+        },
+        {
+          "population_size": 60,
+          "keep_elitism_percentage": 63.17,
+          "parents_percentage": 47.35,
+          "parent_selection": "roulette_wheel",
+          "crossover_type": "blend",
+          "blend_alpha": 0.5952,
+          "mutation_probability": 0.002676
+        }
+      ],
+      "extras": {
+        "current separable_20d (trial 35, 20 variables)": {
+          "population_size": 18,
+          "keep_elitism_percentage": 73.81321486958632,
+          "parents_percentage": 41.920255279571904,
+          "parent_selection": "roulette_wheel",
+          "crossover_type": "blend",
+          "blend_alpha": 0.9914871035270024,
+          "mutation_probability": 0.012141864823441869
+        },
+        "experiments config (auto for 2 variables)": {
+          "population_size": 60,
+          "keep_elitism_percentage": 63.17,
+          "parents_percentage": 47.35,
+          "parent_selection": "roulette_wheel",
+          "crossover_type": "blend",
+          "blend_alpha": 0.5952,
+          "mutation_probability": 0.002676
+        }
+      }
+    },
+    "nonseparable": {
+      "warm_starts_blend": [
+        {
+          "population_size": 73,
+          "keep_elitism_percentage": 48.22951470302218,
+          "parents_percentage": 52.814792461980446,
+          "parent_selection": "roulette_wheel",
+          "crossover_type": "blend",
+          "blend_alpha": 0.592909892937418,
+          "mutation_probability": 0.002141182784024256
+        },
+        {
+          "population_size": 80,
+          "keep_elitism_percentage": 62.18832724857212,
+          "parents_percentage": 70.78526103512164,
+          "parent_selection": "roulette_wheel",
+          "crossover_type": "blend",
+          "blend_alpha": 0.643525811372744,
+          "mutation_probability": 0.004346119889147148
+        },
+        {
+          "population_size": 64,
+          "keep_elitism_percentage": 45.37981527948026,
+          "parents_percentage": 52.63554151291038,
+          "parent_selection": "roulette_wheel",
+          "crossover_type": "blend",
+          "blend_alpha": 0.6690575878275697,
+          "mutation_probability": 0.003086131661098819
+        },
+        {
+          "population_size": 58,
+          "keep_elitism_percentage": 71.2,
+          "parents_percentage": 39.53,
+          "parent_selection": "roulette_wheel",
+          "crossover_type": "blend",
+          "blend_alpha": 0.6128,
+          "mutation_probability": 0.002993
+        }
+      ],
+      "extras": {
+        "current nonseparable_20d (trial 167, 20 variables)": {
+          "population_size": 73,
+          "keep_elitism_percentage": 48.22951470302218,
+          "parents_percentage": 52.814792461980446,
+          "parent_selection": "roulette_wheel",
+          "crossover_type": "blend",
+          "blend_alpha": 0.592909892937418,
+          "mutation_probability": 0.002141182784024256
+        },
+        "non_separable_functions (experiments; auto for 2 variables)": {
+          "population_size": 58,
+          "keep_elitism_percentage": 71.2,
+          "parents_percentage": 39.53,
+          "parent_selection": "roulette_wheel",
+          "crossover_type": "blend",
+          "blend_alpha": 0.6128,
+          "mutation_probability": 0.002993
+        }
+      }
+    },
+    "rotated": {
+      "warm_starts_blend": [
+        {
+          "population_size": 181,
+          "keep_elitism_percentage": 63.60348704807636,
+          "parents_percentage": 97.23297418448101,
+          "parent_selection": "roulette_wheel",
+          "crossover_type": "blend",
+          "blend_alpha": 0.5109305252512366,
+          "mutation_probability": 0.002150994155678585
+        },
+        {
+          "population_size": 175,
+          "keep_elitism_percentage": 75.41152292976469,
+          "parents_percentage": 75.38862855168144,
+          "parent_selection": "roulette_wheel",
+          "crossover_type": "blend",
+          "blend_alpha": 0.4967831390512115,
+          "mutation_probability": 0.0020351279060317135
+        },
+        {
+          "population_size": 105,
+          "keep_elitism_percentage": 76.9952495208303,
+          "parents_percentage": 98.76962266449092,
+          "parent_selection": "roulette_wheel",
+          "crossover_type": "blend",
+          "blend_alpha": 0.5363039299095349,
+          "mutation_probability": 0.003517891922839919
+        },
+        {
+          "population_size": 80,
+          "keep_elitism_percentage": 66.9,
+          "parents_percentage": 55.9,
+          "parent_selection": "roulette_wheel",
+          "crossover_type": "blend",
+          "blend_alpha": 0.5618,
+          "mutation_probability": 0.002143
+        }
+      ],
+      "extras": {
+        "current rotated_20d (trial 141, 20 variables)": {
+          "population_size": 181,
+          "keep_elitism_percentage": 63.60348704807636,
+          "parents_percentage": 97.23297418448101,
+          "parent_selection": "roulette_wheel",
+          "crossover_type": "blend",
+          "blend_alpha": 0.5109305252512366,
+          "mutation_probability": 0.002150994155678585
+        },
+        "rotated_functions (experiments; auto for 2 variables)": {
+          "population_size": 80,
+          "keep_elitism_percentage": 66.9,
+          "parents_percentage": 55.9,
+          "parent_selection": "roulette_wheel",
+          "crossover_type": "blend",
+          "blend_alpha": 0.5618,
+          "mutation_probability": 0.002143
+        }
+      }
+    }
+  },
+  "pygad_adaptive": {
+    "separable": {
+      "warm_starts_blend": [
+        {
+          "population_size": 21,
+          "keep_elitism_percentage": 76.65836170831929,
+          "parents_percentage": 61.78189334527988,
+          "parent_selection": "roulette_wheel",
+          "crossover_type": "blend",
+          "blend_alpha": 0.9989355727009341,
+          "mutation_probability_low_quality": 0.04183532736417552,
+          "mutation_probability_high_quality": 0.005500316708939365
+        },
+        {
+          "population_size": 20,
+          "keep_elitism_percentage": 79.82732387717145,
+          "parents_percentage": 67.55210938452366,
+          "parent_selection": "roulette_wheel",
+          "crossover_type": "blend",
+          "blend_alpha": 0.9606042170264483,
+          "mutation_probability_low_quality": 0.03543779990934018,
+          "mutation_probability_high_quality": 0.009345869939744775
+        },
+        {
+          "population_size": 23,
+          "keep_elitism_percentage": 88.91229104052469,
+          "parents_percentage": 60.9738377459516,
+          "parent_selection": "roulette_wheel",
+          "crossover_type": "blend",
+          "blend_alpha": 0.9720170439655396,
+          "mutation_probability_low_quality": 0.035977212000902536,
+          "mutation_probability_high_quality": 0.005675625265968217
+        },
+        {
+          "population_size": 61,
+          "keep_elitism_percentage": 75.41,
+          "parents_percentage": 35.17,
+          "parent_selection": "roulette_wheel",
+          "crossover_type": "blend",
+          "blend_alpha": 0.5814,
+          "mutation_probability_low_quality": 0.05213,
+          "mutation_probability_high_quality": 0.002513
+        }
+      ],
+      "extras": {
+        "current separable_20d (trial 172, 20 variables)": {
+          "population_size": 21,
+          "keep_elitism_percentage": 76.65836170831929,
+          "parents_percentage": 61.78189334527988,
+          "parent_selection": "roulette_wheel",
+          "crossover_type": "blend",
+          "blend_alpha": 0.9989355727009341,
+          "mutation_probability_low_quality": 0.04183532736417552,
+          "mutation_probability_high_quality": 0.005500316708939365
+        },
+        "experiments config (auto for 2 variables)": {
+          "population_size": 61,
+          "keep_elitism_percentage": 75.41,
+          "parents_percentage": 35.17,
+          "parent_selection": "roulette_wheel",
+          "crossover_type": "blend",
+          "blend_alpha": 0.5814,
+          "mutation_probability_low_quality": 0.05213,
+          "mutation_probability_high_quality": 0.002513
+        }
+      }
+    },
+    "nonseparable": {
+      "warm_starts_blend": [
+        {
+          "population_size": 46,
+          "keep_elitism_percentage": 66.78399149852017,
+          "parents_percentage": 59.181894185652666,
+          "parent_selection": "roulette_wheel",
+          "crossover_type": "blend",
+          "blend_alpha": 0.7018764430615448,
+          "mutation_probability_low_quality": 0.06285449316623296,
+          "mutation_probability_high_quality": 0.003174867729811128
+        },
+        {
+          "population_size": 51,
+          "keep_elitism_percentage": 69.97840306142396,
+          "parents_percentage": 65.11997351503825,
+          "parent_selection": "roulette_wheel",
+          "crossover_type": "blend",
+          "blend_alpha": 0.7190531212883312,
+          "mutation_probability_low_quality": 0.07334006433733682,
+          "mutation_probability_high_quality": 0.0021024566658912904
+        },
+        {
+          "population_size": 48,
+          "keep_elitism_percentage": 60.12234638023119,
+          "parents_percentage": 48.46041079441875,
+          "parent_selection": "roulette_wheel",
+          "crossover_type": "blend",
+          "blend_alpha": 0.7567903599986231,
+          "mutation_probability_low_quality": 0.0549985939949372,
+          "mutation_probability_high_quality": 0.002247847098992091
+        },
+        {
+          "population_size": 62,
+          "keep_elitism_percentage": 64.73,
+          "parents_percentage": 38.99,
+          "parent_selection": "roulette_wheel",
+          "crossover_type": "blend",
+          "blend_alpha": 0.5834,
+          "mutation_probability_low_quality": 0.02976,
+          "mutation_probability_high_quality": 0.002018
+        }
+      ],
+      "extras": {
+        "current nonseparable_20d (trial 132, 20 variables)": {
+          "population_size": 46,
+          "keep_elitism_percentage": 66.78399149852017,
+          "parents_percentage": 59.181894185652666,
+          "parent_selection": "roulette_wheel",
+          "crossover_type": "blend",
+          "blend_alpha": 0.7018764430615448,
+          "mutation_probability_low_quality": 0.06285449316623296,
+          "mutation_probability_high_quality": 0.003174867729811128
+        },
+        "non_separable_functions (experiments; auto for 2 variables)": {
+          "population_size": 62,
+          "keep_elitism_percentage": 64.73,
+          "parents_percentage": 38.99,
+          "parent_selection": "roulette_wheel",
+          "crossover_type": "blend",
+          "blend_alpha": 0.5834,
+          "mutation_probability_low_quality": 0.02976,
+          "mutation_probability_high_quality": 0.002018
+        }
+      }
+    },
+    "rotated": {
+      "warm_starts_blend": [
+        {
+          "population_size": 81,
+          "keep_elitism_percentage": 56.84660095318692,
+          "parents_percentage": 80.46982982063848,
+          "parent_selection": "roulette_wheel",
+          "crossover_type": "blend",
+          "blend_alpha": 0.548775839552907,
+          "mutation_probability_low_quality": 0.12256001919472839,
+          "mutation_probability_high_quality": 0.002211782560134218
+        },
+        {
+          "population_size": 80,
+          "keep_elitism_percentage": 56.35672320987551,
+          "parents_percentage": 74.09860414578554,
+          "parent_selection": "roulette_wheel",
+          "crossover_type": "blend",
+          "blend_alpha": 0.5624742283475517,
+          "mutation_probability_low_quality": 0.1360281333503677,
+          "mutation_probability_high_quality": 0.002480694404276156
+        },
+        {
+          "population_size": 93,
+          "keep_elitism_percentage": 61.07177387980077,
+          "parents_percentage": 70.3696914072789,
+          "parent_selection": "roulette_wheel",
+          "crossover_type": "blend",
+          "blend_alpha": 0.5822597598323962,
+          "mutation_probability_low_quality": 0.20508411555430464,
+          "mutation_probability_high_quality": 0.0022213040013400495
+        },
+        {
+          "population_size": 98,
+          "keep_elitism_percentage": 58.0,
+          "parents_percentage": 54.99,
+          "parent_selection": "roulette_wheel",
+          "crossover_type": "blend",
+          "blend_alpha": 0.4918,
+          "mutation_probability_low_quality": 0.2396,
+          "mutation_probability_high_quality": 0.002481
+        }
+      ],
+      "extras": {
+        "current rotated_20d (trial 148, 20 variables)": {
+          "population_size": 81,
+          "keep_elitism_percentage": 56.84660095318692,
+          "parents_percentage": 80.46982982063848,
+          "parent_selection": "roulette_wheel",
+          "crossover_type": "blend",
+          "blend_alpha": 0.548775839552907,
+          "mutation_probability_low_quality": 0.12256001919472839,
+          "mutation_probability_high_quality": 0.002211782560134218
+        },
+        "rotated_functions (experiments; auto for 2 variables)": {
+          "population_size": 98,
+          "keep_elitism_percentage": 58.0,
+          "parents_percentage": 54.99,
+          "parent_selection": "roulette_wheel",
+          "crossover_type": "blend",
+          "blend_alpha": 0.4918,
+          "mutation_probability_low_quality": 0.2396,
+          "mutation_probability_high_quality": 0.002481
+        }
+      }
+    }
+  },
+  "cmaes": {
+    "separable": {
+      "warm_starts": [
+        {
+          "population_size": 22,
+          "sigma_fraction": 0.3585349160666596
+        },
+        {
+          "population_size": 47,
+          "sigma_fraction": 0.08987159082384302
+        },
+        {
+          "population_size": 26,
+          "sigma_fraction": 0.426708930436603
+        },
+        {
+          "population_size": 12,
+          "sigma_fraction": 0.3
+        },
+        {
+          "population_size": 143,
+          "sigma_fraction": 0.13689511632452353
+        }
+      ],
+      "extras": {
+        "current separable_20d (trial 49, 20 variables)": {
+          "population_size": 22,
+          "sigma_fraction": 0.3585349160666596
+        },
+        "library default": {
+          "population_size": 12,
+          "sigma_fraction": 0.3
+        },
+        "50-D winner (auto for 2 variables)": {
+          "population_size": 143,
+          "sigma_fraction": 0.13689511632452353
+        }
+      }
+    },
+    "nonseparable": {
+      "warm_starts": [
+        {
+          "population_size": 8,
+          "sigma_fraction": 0.44780169507662093
+        },
+        {
+          "population_size": 8,
+          "sigma_fraction": 0.2696382194616534
+        },
+        {
+          "population_size": 8,
+          "sigma_fraction": 0.26346994233154925
+        },
+        {
+          "population_size": 12,
+          "sigma_fraction": 0.3
+        },
+        {
+          "population_size": 45,
+          "sigma_fraction": 0.4052417621866608
+        }
+      ],
+      "extras": {
+        "current nonseparable_20d (trial 31, 20 variables)": {
+          "population_size": 8,
+          "sigma_fraction": 0.44780169507662093
+        },
+        "library default": {
+          "population_size": 12,
+          "sigma_fraction": 0.3
+        },
+        "50-D winner": {
+          "population_size": 45,
+          "sigma_fraction": 0.4052417621866608
+        }
+      }
+    },
+    "rotated": {
+      "warm_starts": [
+        {
+          "population_size": 18,
+          "sigma_fraction": 0.43004403517359346
+        },
+        {
+          "population_size": 21,
+          "sigma_fraction": 0.4542322674376229
+        },
+        {
+          "population_size": 13,
+          "sigma_fraction": 0.542963584030673
+        },
+        {
+          "population_size": 12,
+          "sigma_fraction": 0.3
+        },
+        {
+          "population_size": 44,
+          "sigma_fraction": 0.3908810627185561
+        }
+      ],
+      "extras": {
+        "current rotated_20d (trial 52, 20 variables)": {
+          "population_size": 18,
+          "sigma_fraction": 0.43004403517359346
+        },
+        "library default": {
+          "population_size": 12,
+          "sigma_fraction": 0.3
+        },
+        "50-D winner": {
+          "population_size": 44,
+          "sigma_fraction": 0.3908810627185561
+        }
+      }
+    }
+  },
+  "scipy_de": {
+    "separable": {
+      "warm_starts": [
+        {
+          "popsize": 1,
+          "strategy": "rand1exp",
+          "mutation_low": 0.15473040820880596,
+          "mutation_high": 0.52556672976035,
+          "recombination": 0.11728670463870826
+        },
+        {
+          "popsize": 1,
+          "strategy": "rand1exp",
+          "mutation_low": 0.10962364525049953,
+          "mutation_high": 0.5723460269551077,
+          "recombination": 0.28156085685970056
+        },
+        {
+          "popsize": 1,
+          "strategy": "rand1exp",
+          "mutation_low": 0.22892063483208092,
+          "mutation_high": 0.4296733565878772,
+          "recombination": 0.20151600862649977
+        },
+        {
+          "popsize": 15,
+          "strategy": "best1bin",
+          "mutation_low": 0.5,
+          "mutation_high": 1.0,
+          "recombination": 0.7
+        },
+        {
+          "popsize": 1,
+          "strategy": "randtobest1bin",
+          "mutation_low": 0.16626907362923674,
+          "mutation_high": 0.4129527713473863,
+          "recombination": 0.05062340395705392
+        }
+      ],
+      "extras": {
+        "current separable_20d (trial 3, 20 variables)": {
+          "popsize": 1,
+          "strategy": "rand1exp",
+          "mutation_low": 0.15473040820880596,
+          "mutation_high": 0.52556672976035,
+          "recombination": 0.11728670463870826
+        },
+        "library default": {
+          "popsize": 15,
+          "strategy": "best1bin",
+          "mutation_low": 0.5,
+          "mutation_high": 1.0,
+          "recombination": 0.7
+        },
+        "50-D winner (auto for 2 variables)": {
+          "popsize": 1,
+          "strategy": "randtobest1bin",
+          "mutation_low": 0.16626907362923674,
+          "mutation_high": 0.4129527713473863,
+          "recombination": 0.05062340395705392
+        }
+      }
+    },
+    "nonseparable": {
+      "warm_starts": [
+        {
+          "popsize": 2,
+          "strategy": "currenttobest1bin",
+          "mutation_low": 0.33779157971798,
+          "mutation_high": 1.0627666085960796,
+          "recombination": 0.7520308659774991
+        },
+        {
+          "popsize": 3,
+          "strategy": "currenttobest1bin",
+          "mutation_low": 0.26553715546452505,
+          "mutation_high": 0.9966100105632792,
+          "recombination": 0.7860227569470518
+        },
+        {
+          "popsize": 2,
+          "strategy": "currenttobest1bin",
+          "mutation_low": 0.3451989131074116,
+          "mutation_high": 1.0982975954031562,
+          "recombination": 0.803792073797793
+        },
+        {
+          "popsize": 15,
+          "strategy": "best1bin",
+          "mutation_low": 0.5,
+          "mutation_high": 1.0,
+          "recombination": 0.7
+        },
+        {
+          "popsize": 1,
+          "strategy": "currenttobest1bin",
+          "mutation_low": 0.4245235538336415,
+          "mutation_high": 0.8107428779601389,
+          "recombination": 0.3945272614254466
+        }
+      ],
+      "extras": {
+        "current nonseparable_20d (trial 116, 20 variables)": {
+          "popsize": 2,
+          "strategy": "currenttobest1bin",
+          "mutation_low": 0.33779157971798,
+          "mutation_high": 1.0627666085960796,
+          "recombination": 0.7520308659774991
+        },
+        "library default": {
+          "popsize": 15,
+          "strategy": "best1bin",
+          "mutation_low": 0.5,
+          "mutation_high": 1.0,
+          "recombination": 0.7
+        },
+        "non_separable_functions (experiments; auto for 2 variables)": {
+          "popsize": 1,
+          "strategy": "currenttobest1bin",
+          "mutation_low": 0.4245,
+          "mutation_high": 0.8107,
+          "recombination": 0.3945
+        }
+      }
+    },
+    "rotated": {
+      "warm_starts": [
+        {
+          "popsize": 1,
+          "strategy": "currenttobest1bin",
+          "mutation_low": 0.21732966045408314,
+          "mutation_high": 1.2841354391463402,
+          "recombination": 0.3228051895217737
+        },
+        {
+          "popsize": 1,
+          "strategy": "currenttobest1bin",
+          "mutation_low": 0.15640021654568767,
+          "mutation_high": 1.3942256907653678,
+          "recombination": 0.4442544371291252
+        },
+        {
+          "popsize": 1,
+          "strategy": "currenttobest1bin",
+          "mutation_low": 0.21633385787018933,
+          "mutation_high": 1.2356878778266964,
+          "recombination": 0.4631475741348919
+        },
+        {
+          "popsize": 15,
+          "strategy": "best1bin",
+          "mutation_low": 0.5,
+          "mutation_high": 1.0,
+          "recombination": 0.7
+        },
+        {
+          "popsize": 1,
+          "strategy": "currenttobest1bin",
+          "mutation_low": 0.4755709167072811,
+          "mutation_high": 0.8191028491013945,
+          "recombination": 0.414953255407626
+        }
+      ],
+      "extras": {
+        "current rotated_20d (trial 118, 20 variables)": {
+          "popsize": 1,
+          "strategy": "currenttobest1bin",
+          "mutation_low": 0.21732966045408314,
+          "mutation_high": 1.2841354391463402,
+          "recombination": 0.3228051895217737
+        },
+        "library default": {
+          "popsize": 15,
+          "strategy": "best1bin",
+          "mutation_low": 0.5,
+          "mutation_high": 1.0,
+          "recombination": 0.7
+        },
+        "rotated_functions (experiments; auto for 2 variables)": {
+          "popsize": 1,
+          "strategy": "currenttobest1bin",
+          "mutation_low": 0.5418,
+          "mutation_high": 0.6829,
+          "recombination": 0.4557
+        }
+      }
+    }
+  }
+}

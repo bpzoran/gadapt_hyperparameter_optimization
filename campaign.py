@@ -7,6 +7,8 @@ other's work. Run it with the Python of the project's virtual environment (macOS
         One algorithm after the other (gadapt, pygad_random, pygad_adaptive, cmaes, scipy_de), each on the three groups of functions
         (separable, non-separable, rotated): a study, then the validation of its top 3. --blend (PyGAD only): the search space with the
         experiments' blend crossover too (studies ...-blend-SCORING, warm starts "warm_starts_blend" of campaign_20d_2000.json).
+        --dimensions N (default 20): the number of variables; the studies are named ...-Nd-2000-..., the logs results_Nd_2000_...,
+        and the warm starts and extras come from campaign_Nd_2000.json. --groups separable nonseparable rotated: only these groups.
     python campaign.py diversity [SPACE ...]
         The GAdapt diversity studies (default: all the spaces of DEFAULT_SPACES, in that order).
     python campaign.py hpo ARGS...
@@ -37,7 +39,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 VENDOR = ROOT / "vendor" / "gadapt-0.6.4"  # the release of the campaign; a strategy of VENDORS runs with another one
-CAMPAIGN = ROOT / "campaign_20d_2000.json"
+DIMS = 20  # the number of variables of the campaign (tune --dimensions)
 SEPARABLE = ["sphere", "rastrigin", "styblinski_tang", "high_conditioned_elliptic", "levy"]
 NONSEPARABLE = ["rosenbrock", "ackley", "griewank", "schwefel_1_2", "expanded_schaffer_f6"]
 # group, label in the study name, functions, transform, runs per function and trial
@@ -55,13 +57,18 @@ STRATEGIES = {"gadapt": (250, 40, "full6"), "pygad_random": (200, 30, "native"),
               "gadapt_0610": (100, 20, "full8"),
               # GAdapt, separable only, without adaptive_step, with diversity rules required in the decision variable mutation and
               # the population mutation rate and parent_diversity in the selection (the dvdiv-pd space); a deeper search
-              "gadapt_dvdiv": (400, 40, "dvdiv-pd")}
+              "gadapt_dvdiv": (400, 40, "dvdiv-pd"),
+              # GAdapt without adaptive_step, at least one diversity rule (the 2-variable campaign)
+              "gadapt_noas": (250, 40, "full6-noas")}
 # strategy -> (the strategy of gadapt_hpo, the vendored gadapt it runs with)
 VENDORS = {"gadapt_067": ("gadapt", "gadapt-0.6.7"), "gadapt_0610": ("gadapt", "gadapt-0.6.10"),
-           "gadapt_dvdiv": ("gadapt", "gadapt-0.6.7")}
+           "gadapt_dvdiv": ("gadapt", "gadapt-0.6.7"), "gadapt_noas": ("gadapt", "gadapt-0.6.7")}
 # strategy -> the groups it tunes (default: all three) and how many of its best trials are validated (default 3)
 GROUPS_OF = {"gadapt_dvdiv": ("separable",), "gadapt_0610": ("rotated",)}
 VALIDATE_TOP = {"gadapt_dvdiv": 5}
+# number of variables -> (runs per function and trial x, trials and random start trials x, validation runs, validated top trials), for a
+# deeper campaign; none now (the 2-variable campaign uses the 20-variable depth: the user's choice of 21.12.2026)
+DEPTH: dict[int, tuple[int, int, int, int]] = {}
 DIVERSITY_TRIALS, DIVERSITY_STARTUP = 120, 25
 DEFAULT_SPACES = ["div-none+as", "div-only-pmr_cost+as", "div-only-pmr_columnar+as", "div-only-parent_selection+as",
                   "div-only-csr_columnar+as", "div-only-columnar_selection+as", "div-only-dv_columnar", "div-only-dv_cost", "div-all",
@@ -88,7 +95,7 @@ def say(text: str) -> None:
 
 
 def budget(scoring: str) -> list[str]:
-    return ["--evaluations-per-variable", "2000", "--dimensions", "20", "--instances", "4", "--scoring", scoring]
+    return ["--evaluations-per-variable", "2000", "--dimensions", str(DIMS), "--instances", "4", "--scoring", scoring]
 
 
 def remaining(study: str, target: int) -> int:
@@ -161,25 +168,27 @@ def guarded(log: str, study: str, target: int, args: list[str], stall_seconds: i
 
 
 def _study_entry(strategy: str, group: str) -> dict:
-    return json.loads(CAMPAIGN.read_text())[strategy][group]
+    return json.loads((ROOT / f"campaign_{DIMS}d_2000.json").read_text())[strategy][group]
 
 
-def step(study: str, optimize_args: list[str], trials: int, validate_args: list[str], top: int = 3) -> None:
+def step(study: str, optimize_args: list[str], trials: int, validate_args: list[str], top: int = 3, validation_runs: int = 10) -> None:
     if (ROOT / "results" / f"{study}_validation.json").exists():
         say(f"already done: {study}")
         return
-    if not guarded(f"results_20d_2000_{study}.log", study, trials, ["optimize", "--study-name", study, *optimize_args]):
+    if not guarded(f"results_{DIMS}d_2000_{study}.log", study, trials, ["optimize", "--study-name", study, *optimize_args]):
         sys.exit(f"study failed: {study}")
-    if not guarded(f"results_20d_2000_{study}_validate.log", study, 0,
-                   ["validate", "--study-name", study, "--top", str(top), "--validation-runs", "10", *validate_args]):
+    if not guarded(f"results_{DIMS}d_2000_{study}_validate.log", study, 0,
+                   ["validate", "--study-name", study, "--top", str(top), "--validation-runs", str(validation_runs), *validate_args]):
         sys.exit(f"validation failed: {study}")
     if not DRY_RUN:
         say(f"finished {study}")
 
 
-def tune(strategy: str, scoring: str, blend: bool) -> None:
+def tune(strategy: str, scoring: str, blend: bool, groups: list[str] | None = None) -> None:
     global ENV
     trials, startup, space = STRATEGIES[strategy]
+    runs_x, trials_x, validation_runs, top = DEPTH.get(DIMS, (1, 1, 10, VALIDATE_TOP.get(strategy, 3)))
+    trials, startup = trials * trials_x, startup * trials_x
     hpo_strategy, vendor = VENDORS.get(strategy, (strategy, VENDOR.name))
     ENV = environment(ROOT / "vendor" / vendor)
     variant, warm_key = "", "warm_starts"
@@ -188,18 +197,19 @@ def tune(strategy: str, scoring: str, blend: bool) -> None:
             sys.exit("--blend is for pygad_random and pygad_adaptive only")
         space, variant, warm_key = "standard", "-blend", "warm_starts_blend"
     for group, label, functions, transform, runs in GROUPS:
-        if group not in GROUPS_OF.get(strategy, (group,)):
+        if group not in GROUPS_OF.get(strategy, (group,)) or (groups and group not in groups):
             continue
-        study = f"{strategy.replace('_', '-')}-{label}-20d-2000-{transform.replace('_', '-')}{variant}-{scoring}"
+        study = f"{strategy.replace('_', '-')}-{label}-{DIMS}d-2000-{transform.replace('_', '-')}{variant}-{scoring}"
         entry = _study_entry(strategy, group)
         enqueue = [a for c in entry[warm_key] for a in ("--enqueue", json.dumps(c))]
         extras = [a for k, v in entry["extras"].items() for a in ("--extra", f"{k}={json.dumps(v)}")]
         step(study, ["--strategy", hpo_strategy, "--search-space", space, *budget(scoring), "--functions", *functions,
-                     "--function-transform", transform, "--runs-per-problem", str(runs), "--startup-trials", str(startup), *enqueue],
-             trials, extras, VALIDATE_TOP.get(strategy, 3))
+                     "--function-transform", transform, "--runs-per-problem", str(runs * runs_x), "--startup-trials", str(startup), *enqueue],
+             trials, extras, top, validation_runs)
     suffix = "_area" if scoring == "area" else ""
     if not DRY_RUN:
-        (ROOT / f"results_20d_2000_{strategy}{variant.replace('-', '_')}{suffix}.done").write_text("done\n")
+        part = "" if not groups else "_" + "_".join(groups)
+        (ROOT / f"results_{DIMS}d_2000_{strategy}{variant.replace('-', '_')}{suffix}{part}.done").write_text("done\n")
 
 
 def diversity(spaces: list[str]) -> None:
@@ -254,6 +264,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("strategies", nargs="+", choices=sorted(STRATEGIES))
     p.add_argument("--scoring", choices=["area", "target"], default="area")
     p.add_argument("--blend", action="store_true", help="PyGAD: allow the experiments' blend crossover")
+    p.add_argument("--dimensions", type=int, default=20, help="number of variables (default 20); campaign_<N>d_2000.json")
+    p.add_argument("--groups", nargs="+", choices=["separable", "nonseparable", "rotated"], help="only these groups")
     p = sub.add_parser("diversity", parents=[common], help="the GAdapt diversity studies")
     p.add_argument("spaces", nargs="*", default=DEFAULT_SPACES)
     p = sub.add_parser("hpo", help="python -m gadapt_hpo ARGS with the campaign's environment")
@@ -262,7 +274,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("args", nargs=argparse.REMAINDER)
     args = parser.parse_args(argv)
 
+    global DIMS
     DRY_RUN = args.dry_run
+    DIMS = getattr(args, "dimensions", 20)
     signal.signal(signal.SIGINT, _stop)
     signal.signal(signal.SIGTERM, _stop)
     if not DRY_RUN and not args.no_keep_awake:
@@ -273,7 +287,7 @@ def main(argv: list[str] | None = None) -> int:
             time.sleep(60)
     if args.command == "tune":
         for strategy in args.strategies:
-            tune(strategy, args.scoring, args.blend)
+            tune(strategy, args.scoring, args.blend, args.groups)
     else:
         diversity(args.spaces)
     return 0

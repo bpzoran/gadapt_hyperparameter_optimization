@@ -204,6 +204,39 @@ parent_diversity; columnar_selection = candidate_solution_mutation_selection wit
 - "Opposite" (columnar and parent diversity instead of cost diversity): -8.77, 50/50 solved, but reaches 1e-8 at 22 % of the budget
   against 14 % (p = 1e-10).
 
+## 2-variable campaign (2,000 evaluations per variable = 4,000 evaluations; started 2026-12-21)
+
+The user's rules: tune GAdapt (at least one diversity rule, no adaptive_step: space `full6-noas`, strategy `gadapt_noas`, gadapt
+0.6.7), CMA-ES, SciPy DE, PyGAD random and adaptive (blend allowed, as at 20 variables) for 2 variables; separable first and commit, then
+non-separable and commit, then rotated and commit. Depth as at 20 variables (the user chose it over a 4x deeper variant that would have
+taken 12-18 h): the same trials, runs per function (8/8/4), top 3 validated with 10 runs. Run:
+`campaign.py tune gadapt_noas cmaes scipy_de --dimensions 2 --groups G` then `campaign.py tune pygad_random pygad_adaptive --blend
+--dimensions 2 --groups G`. Warm starts (campaign_2d_2000.json, built from the 20-variable validation files): the validated 20-variable
+top 3 (GAdapt: the best five without adaptive_step from all 20-variable GAdapt studies) plus what auto chose for 2 variables before.
+Extras: the applied 20-variable config, the config auto chose for 2 variables before (for non-separable and rotated: the exact
+experiments file; for CMA-ES there auto uses the common settings, which are the baseline), library defaults (CMA-ES, DE). The
+`_2d` files are written by `.claude/skills/apply-tuned-config/scripts/write_2d_config.py` from a spec of hand-written readings.
+A group takes about 30 min for all five algorithms.
+
+| Group | Status | gadapt_experiments |
+|---|---|---|
+| Separable | done 2026-12-21 | commit 72bdc78 |
+| Non-separable | running | - |
+| Rotated | not started | - |
+
+Separable (validated mean log10 area gap; auto before / 20-variable config -> new):
+
+| Algorithm | Winner | Result |
+|---|---|---|
+| GAdapt | trial 206 (pop 22; pmr cost, pms parent_diversity, dv columnar+cost) | -9.17 / -9.26 -> -9.36 |
+| CMA-ES | trial 56 (pop 10, sigma 0.29) | -7.54 / -8.58 -> -8.92; library default (pop 12, 0.3) -9.09: no evidence |
+| SciPy DE | trial 133 (popsize 3, currenttobest1bin) | -1.85 / -1.62 -> -9.20 (popsize 1 fails at 2 variables) |
+| PyGAD random | trial 179 (pop 30, blend 0.72) | -8.66 / -8.49 -> -9.00 |
+| PyGAD adaptive | trial 167 (pop 24, blend 0.90) | -8.26 / -8.07 -> -8.48, weak |
+
+Note: the separable "auto before" extra of SciPy DE is the earlier 50-variable winner, not exactly separable_functions.py (same
+popsize 1 and strategy); the non-separable and rotated extras were rebuilt from the experiments files before those studies validated.
+
 ## Left to do
 
 1. Cross-comparison: each diversity space's winner against tuned PyGAD random (blend) and both GAdapt controls, on fresh seeds, 25-30

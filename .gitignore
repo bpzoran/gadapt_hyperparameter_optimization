@@ -7,8 +7,9 @@ __pycache__/
 .DS_Store
 .idea/
 .qodo/
-# results: every validation file and the study databases of the 20d-2000 campaign (commit a database only when its study is not
+# results: every validation file and the study databases of the 20d-2000 and 2d-2000 campaigns (commit a database only when its study is not
 # running: one being written is not a consistent snapshot)
 results/*
 !results/*_validation.json
 !results/*20d-2000*.db
+!results/*-2d-2000*.db

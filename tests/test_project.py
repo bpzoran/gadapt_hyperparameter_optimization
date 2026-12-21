@@ -155,7 +155,7 @@ def test_comparison_variants_are_parsed_and_checked():
 def test_columnar_search_space_extends_the_standard_one_and_contains_the_baseline():
     from gadapt_hpo.search_space import PARAMETERS_COLUMNAR, SEARCH_SPACES
     from gadapt_hpo.search_space import DIVERSITY_SPACES
-    assert set(SEARCH_SPACES) == {"standard", "columnar", "full", "full2", "full3", "full4", "full5", "full6", "full7", "full8", "dvdiv-pd", *DIVERSITY_SPACES}
+    assert set(SEARCH_SPACES) == {"standard", "columnar", "full", "full2", "full3", "full4", "full5", "full6", "full7", "full8", "dvdiv-pd", "full6-noas", *DIVERSITY_SPACES}
     standard = {p.name: p for p in PARAMETERS}
     for p in PARAMETERS_COLUMNAR:
         if p.kind == "categorical":
@@ -715,3 +715,20 @@ def test_dvdiv_pd_space_requires_its_three_diversity_rules_and_no_adaptive_step(
         study.tell(trial, 0.0)
         assert config["dv_adaptive_step"] is False and "parent_diversity" in config["population_mutation_selection"]
         assert set(config) == {p.name for p in sp.active_parameters(sp.complete_v5(config), "dvdiv-pd")}
+
+
+def test_full6_noas_space_rejects_adaptive_step_and_configurations_without_a_diversity_rule():
+    import optuna
+    from gadapt_hpo import search_space as sp
+    from gadapt_hpo.strategies import STRATEGIES
+    baseline = STRATEGIES["gadapt"].baseline_for("full6-noas")
+    assert sp.space_violation(baseline, "full6-noas") is None
+    assert sp.space_violation({**baseline, "dv_adaptive_step": True, "dv_columnar": False, "dv_cost_diversity": False,
+                               "dv_random": False, "adaptive_step_random_probability": 0.1}, "full6-noas")
+    study = optuna.create_study(sampler=optuna.samplers.RandomSampler(seed=3))
+    for _ in range(100):
+        trial = study.ask()
+        config = sp.suggest(trial, "full6-noas")
+        assert not sp.complete_v5(config)["dv_adaptive_step"]
+        assert set(config) == {p.name for p in sp.active_parameters(sp.complete_v5(config), "full6-noas")}
+        study.tell(trial, 0.0)

@@ -649,15 +649,30 @@ def dvdiv_pd_violation(config: dict[str, Any]) -> Optional[str]:
     return None
 
 
+# ---------------------------------------------------------------------------------------------------------------------------------------
+# The "full6-noas" space (the user's rules of 21.12.2026 for the 2-variable campaign): full6 without adaptive_step. Every configuration
+# must still use at least one diversity mutation rule (full6_noas_violation), now without adaptive_step counting as one.
+# ---------------------------------------------------------------------------------------------------------------------------------------
+PARAMETERS_FULL6_NOAS: tuple[Parameter, ...] = _restricted(dict(dv_adaptive_step=(False,)))
+
+
+def full6_noas_violation(config: dict[str, Any]) -> Optional[str]:
+    """Why the configuration breaks a rule of the full6-noas space (adaptive_step, or no diversity rule), or None."""
+    if complete_v5(config)["dv_adaptive_step"]:
+        return "rejected: adaptive_step is not allowed"
+    return diversity_violation(config)
+
+
 def is_v6_space(space: str) -> bool:
-    """Whether the space is full6, full7, full8 or one of the diversity spaces derived from full6."""
-    return space in ("full6", "full7", "full8", "dvdiv-pd") or space in DIVERSITY_SPACES
+    """Whether the space is full6, full7, full8 or one of the spaces derived from full6 (the diversity spaces, ...)."""
+    return space in ("full6", "full7", "full8", "dvdiv-pd", "full6-noas") or space in DIVERSITY_SPACES
 
 
 # rules of a search space that a trial must keep, beyond what GAdapt accepts (infeasibility); a trial that breaks one gets the penalty score
 SPACE_CONSTRAINTS: dict[str, Callable[[dict[str, Any]], Optional[str]]] = {"full6": diversity_violation, "full7": diversity_violation,
                                                                        "full8": diversity_violation,
-                                                                       "dvdiv-pd": dvdiv_pd_violation}
+                                                                       "dvdiv-pd": dvdiv_pd_violation,
+                                                                       "full6-noas": full6_noas_violation}
 
 
 def space_violation(config: dict[str, Any], space: str) -> Optional[str]:
@@ -674,6 +689,7 @@ SEARCH_SPACES: dict[str, tuple[Parameter, ...]] = {"standard": PARAMETERS, "colu
                                                    "full7": PARAMETERS_FULL7,
                                                    "full8": PARAMETERS_FULL8,
                                                    "dvdiv-pd": PARAMETERS_DVDIV_PD,
+                                                   "full6-noas": PARAMETERS_FULL6_NOAS,
                                                    **DIVERSITY_SPACES}
 
 
