@@ -118,6 +118,30 @@ Be careful with search scores: rotated studies use only 4 runs per function, and
 winner that does not use the new options is still a result (a better configuration found by re-tuning), but say plainly that the options
 did not help; that is also an answer for the research (a diversity-driven option that does not help is a negative result).
 
+## Improvements to adopt next time (from the 0.6.7 study, not yet applied to the steps above)
+
+1. **Ablation first, search only if needed.** The question is whether the options help, and a paired ablation answers it directly at
+   about 10-20% of the search's cost. Take each group's top 3 and the best trial with the prerequisite operator, each with and without
+   each option (2-3 values for a number), on validation seeds, with a paired Wilcoxon test per function. Run the 100-trial search only
+   if an option helps somewhere or its value needs tuning. In 0.6.7 both applied gains came from configurations without the new options:
+   that was re-tuning, so report it apart from "the option helps".
+2. **Only validation counts, also for the variants.** The 0.6.7 conclusion "the target made it worse in every group" rested on search
+   scores (4-8 runs per function). Put the with/without variants into `extras`, so they are compared on the validation seeds.
+3. **Compare with gadapt's own benchmark, and diagnose a contradiction before recording a negative result.** In step 1, note under which
+   conditions each option was measured in gadapt (population, number of mutated variables, metric: final gap or area, budget). The 0.6.7
+   diversity target helped in gadapt's benchmark and hurt badly here. The cause, found with paired runs (gadapt CLAUDE.md, the
+   `adaptive_step_min_success_rate` note):
+   - The tuned configurations already solved the separable functions, so the area score could only reward speed, which a lower target costs.
+   - They gave each variable about 785 width updates in a run, against 2,600 in gadapt's setup: too few for the slower shrinking.
+   - The cost diversity falls to about 0 early, so the target sits at its minimum for most of the run.
+4. **Report the denominator.** For each option, say how many of the trials had it active and on, not only how many of the best use it.
+   An option behind a prerequisite flag may be sampled rarely.
+5. **Detect behaviour changes before the long run.** In step 5, run each current `_20d` configuration with a few seeds on one function on
+   both the old and the new vendored release and compare exactly. With the new options off, gadapt promises bit-identical results, so a
+   difference means a behaviour change (as the 0.6.6 decay change), which is better known before the run than found in the extras.
+6. **Send the result back to gadapt.** When an option is found worse in tuned configurations, add the conditions to gadapt's CLAUDE.md and,
+   if the README presents the option as helpful, to the README (this was done for 0.6.7).
+
 ## 8. Apply and record
 
 If a group's validated winner beats its current `_20d` configuration, ask the user whether to apply it, then follow the
