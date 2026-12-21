@@ -568,13 +568,40 @@ def _v7_parameters():
 PARAMETERS_FULL7: tuple[Parameter, ...] = _v7_parameters()
 
 
+# ---------------------------------------------------------------------------------------------------------------------------------------
+# The "dvdiv-pd" space (the user's rules of 21.12.2026, separable functions): full6 without adaptive_step, and with three diversity rules
+# that every configuration must use (dvdiv_pd_violation; a trial without them gets the penalty score and is not run):
+# - decision_variable_mutation: variable_columnar_diversity or cost_diversity, or both (random and normal_distribution optional);
+# - population_mutation_selection: parent_diversity, alone or with random;
+# - population_mutation_rate: cost_diversity or variable_columnar_diversity, or both (random and strict optional).
+# Every other parameter (the candidate solution rate and selection, the crossover and its probability methods, ...) is tuned as in full6.
+# ---------------------------------------------------------------------------------------------------------------------------------------
+PARAMETERS_DVDIV_PD: tuple[Parameter, ...] = _restricted(dict(
+    dv_adaptive_step=(False,), population_mutation_selection=("parent_diversity", "parent_diversity, random")))
+
+
+def dvdiv_pd_violation(config: dict[str, Any]) -> Optional[str]:
+    """Why the configuration breaks a rule of the dvdiv-pd space, or None."""
+    c = complete_v5(config)
+    if c["dv_adaptive_step"]:
+        return "rejected: adaptive_step is not allowed"
+    if not (c["dv_columnar"] or c["dv_cost_diversity"]):
+        return "rejected: decision_variable_mutation needs variable_columnar_diversity or cost_diversity"
+    if not _has(c, "population_mutation_selection", "parent_diversity"):
+        return "rejected: population_mutation_selection needs parent_diversity"
+    if not (c["pmr_cost_diversity"] or c["pmr_columnar"]):
+        return "rejected: population_mutation_rate needs cost_diversity or variable_columnar_diversity"
+    return None
+
+
 def is_v6_space(space: str) -> bool:
     """Whether the space is full6, full7 or one of the diversity spaces derived from full6."""
-    return space in ("full6", "full7") or space in DIVERSITY_SPACES
+    return space in ("full6", "full7", "dvdiv-pd") or space in DIVERSITY_SPACES
 
 
 # rules of a search space that a trial must keep, beyond what GAdapt accepts (infeasibility); a trial that breaks one gets the penalty score
-SPACE_CONSTRAINTS: dict[str, Callable[[dict[str, Any]], Optional[str]]] = {"full6": diversity_violation, "full7": diversity_violation}
+SPACE_CONSTRAINTS: dict[str, Callable[[dict[str, Any]], Optional[str]]] = {"full6": diversity_violation, "full7": diversity_violation,
+                                                                       "dvdiv-pd": dvdiv_pd_violation}
 
 
 def space_violation(config: dict[str, Any], space: str) -> Optional[str]:
@@ -589,6 +616,7 @@ SEARCH_SPACES: dict[str, tuple[Parameter, ...]] = {"standard": PARAMETERS, "colu
                                                    "full5": PARAMETERS_FULL5,
                                                    "full6": PARAMETERS_FULL6,
                                                    "full7": PARAMETERS_FULL7,
+                                                   "dvdiv-pd": PARAMETERS_DVDIV_PD,
                                                    **DIVERSITY_SPACES}
 
 

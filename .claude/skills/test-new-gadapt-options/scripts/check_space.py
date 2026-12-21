@@ -7,7 +7,8 @@ Run from the repository root, with the vendored release first on the path (campa
 
 Checks:
 1. baseline_for(SPACE) has every parameter of the space (without it the validation crashes in its report, after all its runs);
-2. every warm start and extra of the campaign entry KEY keeps the space's rule, is feasible, and runs a tiny GAdapt run;
+2. every warm start of the campaign entry KEY keeps the space's rule, and every warm start and extra is feasible and runs a tiny GAdapt
+   run (an extra, the current configuration it is compared with, may break the space's rule);
 3. random configurations of the space suggest exactly their active parameters, and the feasible ones that set a parameter the previous
    space does not have run a tiny GAdapt run too (the release accepts the options as they are passed).
 Exits with status 1 on the first failure.
@@ -56,11 +57,12 @@ def main() -> int:
 
     entry = json.load(open("campaign_20d_2000.json"))[args.key]
     for group, e in entry.items():
-        configs = list(e.get("warm_starts", [])) + list(e.get("extras", {}).values())
+        warm, extras = list(e.get("warm_starts", [])), list(e.get("extras", {}).values())
+        configs = warm + extras
         for i, c in enumerate(configs):
-            problem = sp.space_violation(c, args.space) or sp.infeasibility(c)
+            problem = (sp.space_violation(c, args.space) if i < len(warm) else None) or sp.infeasibility(c)
             if problem:
-                print(f"FAIL: {group} configuration {i}: {problem}")
+                print(f"FAIL: {group} {'warm start' if i < len(warm) else 'extra'} {i}: {problem}")
                 return 1
             tiny_run(sp.gadapt_options(c))
         print(f"{group}: {len(configs)} warm starts and extras run")
@@ -83,7 +85,7 @@ def main() -> int:
             with_new += 1
             tiny_run(sp.gadapt_options(config))
     print(f"random: {feasible} of {args.random} feasible, {with_new} set a new parameter and ran")
-    if args.previous and with_new == 0:
+    if new and with_new == 0:
         print("FAIL: no random configuration sets a new parameter (check their active_if)")
         return 1
     print("ok")

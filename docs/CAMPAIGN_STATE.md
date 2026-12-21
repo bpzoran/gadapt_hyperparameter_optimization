@@ -49,6 +49,7 @@ a failed configuration gets the penalty log10 = 6. Code: `gadapt_hpo/evaluation.
 | SciPy DE | 150 (30) | standard |
 | GAdapt diversity spaces | 120 (25), no warm starts | div-* |
 | GAdapt 0.6.7 retune (`gadapt_067`) | 100 (20), warm start from the full6 2000/variable studies | full7 |
+| GAdapt separable, three diversity rules (`gadapt_dvdiv`) | 400 (40), 10 warm starts, separable only, top 5 validated, gadapt 0.6.7 | dvdiv-pd |
 
 Runs per function and trial: separable and non-separable 8, rotated (all ten functions, shifted and rotated) 4; 4 instances.
 Validation: the top 3 trials with 10 fresh-seed runs per function, plus the baseline and the extras of `campaign_20d_2000.json` (the
@@ -73,15 +74,16 @@ Study names: `<strategy>-<separable|nonseparable|all>-20d-2000-<shifted|shifted-
 | SciPy DE | done | commit abcd317 (trials 3, 116, 118; non-separable `_20d` is new) |
 | PyGAD random, blend | done 2026-12-20 | commit 835a579 (trials 35, 167, 141) |
 | PyGAD adaptive, blend | done 2026-12-20 | commit 2c87c0d (trials 172, 132, 148); README and run comments updated |
-| GAdapt 0.6.7 retune (full7, `gadapt_067`) | done 2026-12-20 | commit f3938d2 (non-separable trial 78, rotated 91; separable unchanged), **not pushed** |
+| GAdapt 0.6.7 retune (full7, `gadapt_067`) | done 2026-12-20 | commit f3938d2 (non-separable trial 78, rotated 91; separable unchanged), pushed |
+| GAdapt separable dvdiv-pd (`gadapt_dvdiv`) | done 2026-12-21 | commit f31c086 (separable trial 303), **not pushed** |
 | Cross-comparison | not started | - |
 
 The five gadapt_experiments commits above (3897eb3, b77b002, abcd317, 835a579, 2c87c0d) are pushed to GitHub (2026-12-20). Every `_20d`
-configuration of every algorithm is tuned for 2,000 evaluations per variable: the retune is complete. The later commit f3938d2 (GAdapt
-non-separable and rotated from the 0.6.7 retune) is not pushed yet.
+configuration of every algorithm is tuned for 2,000 evaluations per variable: the retune is complete. f3938d2 (GAdapt non-separable and rotated
+from the 0.6.7 retune) is pushed too; f31c086 (GAdapt separable trial 303) is not pushed yet.
 
 Rough durations on a 14-core Mac: GAdapt group 1.5-2 h; diversity space ~1.5 h (all three groups); PyGAD ~9 h per variant (rotated is
-6 h of it); CMA-ES ~40 min; SciPy DE ~40 min; gadapt_067 (100 trials) ~1 h separable, ~1.3 h non-separable, ~45 min rotated.
+6 h of it); CMA-ES ~40 min; SciPy DE ~40 min; gadapt_067 (100 trials) ~1 h separable, ~1.3 h non-separable, ~45 min rotated; gadapt_dvdiv (400 trials, separable) ~4.5 h plus ~30 min of validation.
 
 ## Results (validated, mean log10 area gap, 10 runs per function; lower is better)
 
@@ -117,6 +119,28 @@ Adding the diversity target (0.05) to a good adaptive_step configuration made it
 -5.02 -> -4.23, -2.23 -> -1.39); no top trial uses it. The selection was neutral on separable and non-separable; on rotated it looked
 better in the search (-2.23 -> -2.48, 5 of the 6 best trials) but its two validated configurations (-2.06, -2.33) lost to the current one.
 For the research: a negative result for the diversity-driven target of adaptive_step.
+
+### GAdapt separable with three diversity rules (space dvdiv-pd; study `gadapt-dvdiv-separable-20d-2000-shifted-area`)
+
+Asked by the user: separable only, no adaptive_step; decision_variable_mutation must contain cost_diversity and/or
+variable_columnar_diversity (random, normal_distribution optional); population_mutation_selection "parent_diversity" or
+"parent_diversity, random"; population_mutation_rate must contain cost_diversity and/or variable_columnar_diversity (random, strict
+optional). Rule check: `dvdiv_pd_violation` in search_space.py. 400 trials (40 random), 8 runs per function, gadapt 0.6.7; 10 warm starts
+(the five best full6 trials that meet the rules, gadapt-067 trial 80, div-all trial 106, trial 196 with parent_diversity alone and with
+random, trial 208 with random); top 5 validated plus trial 196 unchanged. 348 of the 400 finished trials were feasible (one trial was interrupted by a pause).
+
+| Candidate | Validated | Sphere | Rastrigin | Styblinski-Tang | Elliptic | Levy |
+|---|---|---|---|---|---|---|
+| **trial 303 (applied)** | **-9.007** | -9.34 | -8.74 | -9.21 | -8.51 | -9.22 |
+| trial 245 | -9.003 | -9.38 | -8.66 | -9.19 | -8.56 | -9.22 |
+| trial 196 (current `_20d`, no parent_diversity) | -8.991 | -9.32 | -8.71 | -9.19 | -8.55 | -9.19 |
+| trials 345 / 385 / 372 | -8.988 / -8.982 / -8.954 | | | | | |
+
+Weak evidence: 303 beats 196 by 0.016 (4 of 5 functions, worse on the elliptic), less than the spread of the top 5; every candidate
+solves every function. Applied because it is as good and uses three diversity rules (pmr cost_diversity, pms parent_diversity, dv
+cost_diversity). In the search "parent_diversity, random" beat parent_diversity alone (27 of the 30 best trials), and all 30 best mutate
+the decision variables by "cost_diversity, random" (none by columnar diversity); pmr stayed "cost_diversity, random, strict". Adding
+parent_diversity to 196 directly scored -8.94 (alone) and -8.99 (with random) in the search, against -9.04 for the best trial.
 
 ### Diversity studies (best validated configuration of each space)
 
