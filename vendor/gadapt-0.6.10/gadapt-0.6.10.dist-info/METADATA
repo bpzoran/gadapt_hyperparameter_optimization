@@ -1,0 +1,617 @@
+Metadata-Version: 2.1
+Name: gadapt
+Version: 0.6.10
+Summary: GAdapt: A Python Library for        Self-Adaptive Genetic Algorithm.
+Home-page: https://github.com/bpzoran/gadapt
+Author: Zoran Jankovic
+Author-email: bpzoran@yahoo.com
+Description-Content-Type: text/markdown
+License-File: LICENSE
+Requires-Dist: numpy==1.26.4
+
+# GAdapt: Self-Adaptive Genetic Algorithm
+
+A comprehensive and customizable genetic algorithm library.
+
+## Table of Contents
+- [Introduction](#introduction)
+  - [What Innovations Does GAdapt Bring?](#what-innovations-does-gadapt-bring)
+- [Installation](#installation)
+- [Releases](#releases)
+- [Source code](#source-code)
+- [API Documentation](#api-documentation)
+- [Usage](#usage)
+  - [Parameter Settings](#parameter-settings)
+  - [Parameters Description](#parameters-description)
+  - [Previous Parameter Names](#previous-parameter-names)
+  - [Adding Variables](#adding-variables)
+  - [GA Execution and Optimisation Results](#ga-execution-and-optimisation-results)
+  - [Limiting the Number of Evaluations](#limiting-the-number-of-evaluations)
+  - [Settings for Continuous Problems](#settings-for-continuous-problems)
+- [GA Customisation](#ga-customisation)
+
+## Introduction
+
+[GAdapt](https://gadapt.com) is an open-source Python library for Genetic Algorithm optimization. Its distinguishing feature is **diversity-guided mutation**: instead of a fixed or time-based mutation rate, it measures how diverse the population is in every generation, and uses that to decide how much, where and how to mutate.
+
+### What Innovations Does GAdapt Bring?
+
+Evolutionary search is a trade-off between *exploration* (visiting new areas of the search space) and *exploitation* (fine-tuning existing solutions). Mutation influences both, and the best balance changes during a run. Fixed or time-dependent mutation rates, and schemes driven only by fitness, assume that convergence follows a predictable, often linear, path. That rarely holds for multimodal and high-dimensional problems, so mutation pressure ends up mismatched to the real state of the population: either wasted on redundant exploration, or too weak to avoid premature convergence.
+
+Population diversity is a more direct signal of the convergence state. GAdapt tracks it at every generation and lets it regulate the whole mutation process: high diversity keeps mutation exploratory, and falling diversity shifts it towards exploitation.
+
+#### Three complementary diversity measures
+
+A single measure can be misleading. Candidate solutions with different decision variable values can have similar costs, and the variable values can converge while the costs still look diverse. GAdapt therefore combines three measures:
+
+| Measure | What it measures | What it drives |
+|---------|------------------|----------------|
+| **Cost diversity** | Spread of the cost values in the population, relative to the initial population | The number of candidate solutions to mutate |
+| **Parent diversity** | The distance between the two parents of a candidate solution: *structural* (difference of their variable values) or *cost* (difference of their costs). By default, one of the two is chosen at random in each generation | Which candidate solutions to mutate |
+| **Variable columnar diversity** | Dispersion of the values of each decision variable (a column of the population) across the candidate solutions | The number of candidate solutions to mutate (using the average over all decision variables), how many and which decision variables to mutate, and how their values are altered |
+
+Each measure is a coefficient between 0 and 1, where 0 means complete convergence and higher values mean more diversity. Cost diversity and variable columnar diversity are calculated on a logarithmic scale relative to the initial population, so they stay sensitive during the late, fine-tuning phase of the search.
+
+#### Five mutation decisions, each guided by diversity
+
+| Decision | Guided by | How | Parameter |
+|----------|-----------|-----|-----------|
+| How many candidate solutions to mutate | Cost diversity or variable columnar diversity | The lower the diversity, the more candidate solutions are mutated: none in the first generation, up to the user-defined maximum when the population has fully converged | *population_mutation_rate* |
+| Which candidate solutions to mutate | Parent diversity | Offspring of the most similar parents are preferred, since they bring the least new information | *population_mutation_selection* |
+| How many decision variables to mutate in each candidate solution | Variable columnar diversity | A random number up to a limit that shrinks as the population converges, or up to the user-defined maximum | *candidate_solution_mutation_rate* |
+| Which decision variables to mutate | Variable columnar diversity | The most converged decision variables (lowest diversity) are prioritized, probabilistically; plain random selection is mixed in | *candidate_solution_mutation_selection* |
+| How the value of a decision variable is altered | Variable columnar diversity | A normally distributed change around the current value: its standard deviation follows the diversity, so it is practically unbiased while diversity is high, and a small, fine-tuning step as the variable converges. By default, each alteration is either this or a plain random draw, with equal probability | *decision_variable_mutation* |
+
+#### How mutation changes during a run
+
+- **Early in the run**, diversity is high, so few candidate solutions are mutated, but each one may change in many decision variables with unbiased values. This introduces substantial variation, with limited mutation pressure.
+- **Later in the run**, as diversity falls, more candidate solutions are mutated, each in fewer decision variables (the most converged ones), with finer changes. Mutation becomes broad across the population, but gentle within each candidate solution.
+- Optionally, while the best cost stagnates, the lower bound of the size of the changes shrinks (see *normal_distribution_mutation_min_std_dev_decay_generations*), so the mutation makes finer and finer adjustments exactly when the progress stalls.
+- A constant share of plain random alterations is kept throughout the run, which preserves the ability to escape local optima even at deep convergence.
+
+#### Choosing and combining the measures
+
+- *How many* to mutate (the *..._rate* parameters) and *which ones* (the *..._selection* parameters) are set separately. Both, and *decision_variable_mutation*, accept comma-separated combinations of these methods, see [Parameters Description](#parameters-description).
+- Cost diversity works best when the convergence of costs is a reliable indicator of the convergence of decision variable values. For cost functions with many local minima of similar cost, parent diversity and variable columnar diversity are more informative. Variable columnar diversity has the most to offer with several decision variables, and with very few of them the other two measures carry more of the work.
+- Every step (determining the rate, selecting candidate solutions and decision variables, altering values) is a separate component, so the diversity-guided components can be combined with other mutation approaches, see [GA Customisation](#ga-customisation).
+
+#### Beyond mutation
+
+GAdapt is a complete genetic algorithm library, and the diversity signals are not limited to mutation. The crossover probability can also be adaptive, following cost diversity or variable columnar diversity. Other supported features include elitism, "Random Immigrants", guaranteed uniqueness of candidate solutions, and optimization of both discrete and continuous variables. See [Parameters Description](#parameters-description) and [Adding Variables](#adding-variables).
+
+## Installation
+
+To install **GAdapt**, use **pip** with the following command:
+
+```bash
+pip install gadapt
+```
+
+GAdapt requires Python 3.10 or newer. [NumPy](https://numpy.org/) is installed automatically as a dependency.
+
+## Releases
+The latest releases of GAdapt can be found at the PyPI repository: [GAdapt on PyPI](https://pypi.org/project/gadapt/)
+
+## Source Code
+The source code is available on GitHub: [GAdapt on GitHub](https://github.com/bpzoran/gadapt/)
+
+## API Documentation
+For detailed API documentation, refer to: [GAdapt API Documentation](https://www.gadapt.com/api/)
+
+## Usage
+Below is an example optimizing variable values for a complex trigonometric function:
+```python
+from gadapt.ga import GA
+import math
+
+#trigonometric function definition
+def trig_func(args):    
+    return math.sqrt(abs(math.cos(args[0]))) + math.pow(math.cos(args[1]), 2) + math.sin(args[2]) + math.pow(args[3], 2) + math.sqrt(args[4]) + math.cos(args[5]) - (args[6]*math.sin(pow(args[6], 3)) + 1) + math.sin(args[0]) / (math.sqrt(args[0])/3 + (args[6]*math.sin(pow(args[6], 3)) + 1) ) / math.sqrt(args[4]) + math.cos(args[5])
+
+#Instantiation of genetic algorithm for desired function
+ga = GA(cost_function=trig_func)
+
+#Adding variables (minimal value, maximal value and an optional step)
+ga.add(1.0, 4.0, 0.01)
+ga.add(37.0, 40.0, 0.01)
+ga.add(78.0, 88.0, 0.1)
+ga.add(-5.0, 4.0, 0.1)
+ga.add(1.0, 100.0, 1)
+ga.add(1.0, 4.0, 0.01)
+ga.add(-1, -0.01, 0.005)
+
+#Execution of the genetic algorithm
+results = ga.execute()
+
+#Printing results
+print(results)
+```
+
+The possible output:
+```
+Min cost: -3.370583074871819
+Number of iterations: 286
+Number of evaluations: 4592
+Parameter values:
+0: 1.57
+1: 39.27
+2: 86.4
+3: 0.0
+4: 1.0
+5: 3.14
+6: -1.0
+```
+
+In this example, the genetic algorithm searches for the combination of seven parameters, bringing the lowest value for the passed function. The only mandatory attribute to the genetic algorithm is *cost_function*, and other attributes in this example took default values. Parameters to be optimized are added by the "add" method. There are seven parameters to be optimized in this example.
+### Parameter Settings
+GAdapt genetic algorithm can receive parameters through constructor, properties, or a combination of both. Below are the supported parameters:
+
+Passing parameters through the class constructor:
+```python
+ga = GA(cost_function=trig_func,
+    population_size=32,
+    population_mutation_rate="cost_diversity",
+    population_mutation_selection="parent_diversity",
+    number_of_mutation_candidate_solutions=6,
+    number_of_mutation_decision_variables=2,
+    exit_check="min_cost",
+    max_attempt_no=20,
+    logging=True,
+    timeout=3600)
+```
+Passing parameters through the class properties:
+```python
+ga = GA()
+ga.cost_function = trig_func
+ga.population_size=32
+ga.population_mutation_rate="cost_diversity"
+ga.population_mutation_selection="parent_diversity"
+ga.number_of_mutation_candidate_solutions=6
+ga.number_of_mutation_decision_variables=2
+ga.exit_check="min_cost"
+ga.max_attempt_no=20
+ga.logging=True
+ga.timeout=3600
+```
+Passing parameters through the class constructor and properties:
+```python
+ga = GA(cost_function=trig_func, population_size=32)
+ga.population_mutation_rate="cost_diversity"
+ga.population_mutation_selection="parent_diversity"
+ga.number_of_mutation_candidate_solutions=6
+ga.number_of_mutation_decision_variables=2
+ga.exit_check="min_cost"
+ga.max_attempt_no=20
+ga.logging=True
+ga.timeout=3600
+```
+### Parameters Description
+**cost_function**=*None* - Custom function for the cost calculation (fitness). The optimisation goal is minimising the output of the cost function. *cost_function* must be the function with one argument - a list of values, where the index is the ordinal of adding parameters and the item is the parameter's value to be optimised. When adding parameters, there should be as many parameters as the function uses. The *cost_function* is the only mandatory parameter.
+
+**population_size**=*32* - Number of candidate solutions in the population.
+
+**keep_elitism_percentage**=*50* - The percentage of the best candidate solutions (by cost value) that are kept in the population from one generation to the next. The remaining candidate solutions are replaced by the offspring of the kept ones. For example, with *population_size* of 32 and *keep_elitism_percentage* of 50, the 16 best candidate solutions are kept and 16 new ones are created in each generation.
+
+**number_of_crossover_parents**=*-1* - The number of candidate solutions in the mating pool, i.e. the number of parents selected for crossover in each generation. If its value is lower than 2, all kept candidate solutions (see *keep_elitism_percentage*) are used as parents.
+
+**exit_check**=*"avg_cost"* - A criteria for the exit for the genetic algorithm.  
+Supported values:
+- *"avg_cost"* - The optimisation exit is triggered when the average cost of the kept part of the population (see *keep_elitism_percentage*) is not improved in the specified number of generations  
+- *"min_cost"* - The optimisation exit is triggered when the minimal cost in the population is not improved in the specified number of generations  
+- *"requested"* - The optimisation exit is triggered when the requested value reached
+- *"generations"* - The optimisation exit requested number of generations defined by "number_of_generations" parameter is reached
+- *"evaluations"* - The optimisation exits when the evaluation budget defined by the *max_evaluations* parameter is used up. It requires *max_evaluations* greater than 0.
+    
+**max_attempt_no**=*2* - This parameter only takes place when *exit_check* has value *"avg_cost"* or *"min_cost"*. It determines the number of generations in which there is no improvement in the average/minimal cost.
+
+**requested_cost**=*sys.float_info.max* - This parameter only takes place when *exit_check* has value *"requested"*. It determines the requested value which causes the exit from the genetic algorithm
+
+**number_of_generations**=*-1* - The maximal number of generations. The value *-1* means that the number of generations is not limited. When *exit_check* has value *"generations"*, it is the exit criterion: the genetic algorithm exits after this number of generations. When *exit_check* has value *"avg_cost"* or *"min_cost"*, it is an additional upper limit: the genetic algorithm exits when there is no improvement in *max_attempt_no* generations, or when this number of generations is reached, whichever comes first. The limit takes effect only if it is not lower than *max_attempt_no*. It does not apply when *exit_check* has value *"requested"*.
+
+**timeout**=*600* - A number of seconds after which the genetic algorithm optimisation will exit, regardless of whether *exit_check* criteria is reached. When the timeout expires, *messages* in the results contain a warning. The default is 600 seconds, and the timeout also stops runs limited by *max_evaluations*, so long runs need a larger *timeout*.
+
+**max_evaluations**=*-1* - The maximal number of cost function evaluations. The value *-1* (or any value <= 0) means that the number of evaluations is not limited. The budget is exact: a run with a budget of B evaluations calls the cost function exactly B times, never more. It applies regardless of *exit_check*: the genetic algorithm exits when the budget is used up or when the *exit_check* criterion is met, whichever comes first. With *exit_check* of *"evaluations"* it exits only when the budget is used up (or on *timeout* / *exit_function*). A value lower than *population_size* raises a *ValueError*, because the initial population alone would exceed the budget. When the budget is set, the two probe calls of the cost function that otherwise validate it before the optimisation (at the lower and upper bounds of the variables) are skipped, because they would not be counted. An example is given in the section "GA Execution and Optimisation Results".
+
+**exit_function**=*None* - A function without arguments that is called in each generation. If it returns True, the genetic algorithm exits, regardless of the *exit_check* criteria. It can be used, for example, to stop the optimisation from the outside.
+
+**parent_selection**=*"roulette_wheel"* - The algorithm for parent selection.  
+Supported values:
+- *"roulette_wheel"* - Roulette Wheel selection algorithm (also known as "Weighted Random Pairing"). The probabilities assigned to the candidate solutions in the mating pool are inversely proportional to their cost. A candidate solution with the lowest cost has the greatest probability of mating, while the candidate solution with the highest cost has the lowest probability of mating.  
+- *"tournament"* - Tournament selection algorithm. It randomly picks small subsets (groups) of candidate solutions from the mating pool, and candidate solutions with the lowest cost in subsets become a parent. *"tournament"* can have an additional parameter separated from the *"tournament"* keyword by the comma. The other value represents a group size. For example, *"tournament,8"* means that the tournament parent selection algorithm is chosen, and each group contains up to 8 members. The default group size is 4.  
+- *"from_top_to_bottom"* - From Top To Bottom selection algorithm starts at the top of the list and pairs the candidate solutions two at a time until the top kept candidate solutions are selected for mating. Thus, the algorithm pairs odd rows with even rows.  
+- *"random"* - Random selection algorithm uses a uniform random number generator to select candidate solutions.  
+
+**parent_pool**=*"survivors"* - The candidate solutions that the parents are selected from (*parent_selection* chooses how).  
+Supported values:
+- *"survivors"* - The candidate solutions that were kept after the costs were found (the best *keep_elitism_percentage* of the population). The offspring that were not kept never become parents.  
+- *"evaluated"* - All candidate solutions that were evaluated in the generation: the kept ones and the offspring that were not kept. Parents can then be worse than the kept candidate solutions, so the selection pressure is lower and the population stays diverse for longer, which can prevent the population from converging to a local optimum too early. The kept candidate solutions are still the best *keep_elitism_percentage* of the population.  
+
+**crossover**=*"blending"* - The crossover algorithm.  
+Supported values:
+- *"blending"* - Blending crossover combines variable values from the two parents into new variable values in offsprings. One value of the offspring variable comes from a combination of the two corresponding values of the parental decision variables  
+- *"blx"* - BLX-alpha (blend) crossover. Each of the two offspring values is drawn uniformly from the interval of the two parental values, extended by *crossover_blx_alpha* times their distance on both sides, and clipped to the bounds of the decision variable (to the grid, for a variable with a step). Unlike *"blending"*, which is a convex combination of the parental values and so can never leave the interval of the parents (the diversity of the population shrinks in every generation), *"blx"* can produce values outside it, which keeps the search exploring. The two offspring values are drawn independently.  
+- *"uniform"* - Uniform crossover combines candidate solutions in a uniform way.
+- *"arithmetic"* - Whole arithmetic crossover. It combines the values like *"blending"*, but one random number is drawn for a pair of parents and used for all decision variables (*"blending"* draws one for every decision variable), so both offspring lie on the straight line between the parents. All decision variables are combined, so *crossover_probability* and *crossover_probability_method* do not apply. In our benchmarks (ten shifted and rotated functions) it was not significantly better than *"blending"* on any function, and worse on several. The values of a variable with a step are rounded to the grid.
+
+**crossover_probability_method**=*"fixed"* - How the crossover probability (the probability that the values of a decision variable are crossed between the two parents) is determined.
+Supported values:
+- *"fixed"* - The probability is defined by the *crossover_probability* parameter.  
+- *"cost_diversity"* - The probability is adaptive. It lies between *crossover_min_probability* and *crossover_max_probability*, and it is higher when the diversity of costs in the population is higher.  
+- *"variable_columnar_diversity"* - The probability is adaptive. It lies between *crossover_min_probability* and *crossover_max_probability*, and it is higher when the diversity of variable values in the population is higher.  
+
+For example, *crossover="blending"* with *crossover_probability_method="cost_diversity"* means that blending crossover is used, with the probability determined by the cost diversity. If more methods are specified, separated by a comma, one of them is randomly chosen for each pair of parents.
+
+**crossover_probability**=*0.5* - The probability for crossing the values of a decision variable between the two parents. It applies when the probability is determined by the *"fixed"* method (the default).
+
+**crossover_blx_alpha**=*0.5* - The extension of the interval of the parental values in the *"blx"* crossover, as a fraction of the distance between the two values (0 or more). With *0* the offspring values lie between the parental values, like in *"blending"*; with *0.5* the interval is twice as wide as that of the parents. It applies only when *crossover* is *"blx"*.
+
+**crossover_min_probability**=*0.5* and **crossover_max_probability**=*1.0* - The lower and the upper bound for the adaptive crossover probability. They apply when the probability is determined by the *"cost_diversity"* or the *"variable_columnar_diversity"* method.
+    
+**percentage_of_mutation_candidate_solutions**=*50.0* - The percentage of mutated candidate solutions in the population. This value is applied to **half** of the *population_size* value and rounded to an integer value, giving the number of mutation candidate solutions. For example, if *population_size* has a value of 32, a *percentage_of_mutation_candidate_solutions* of 10 gives 2 mutation candidate solutions, and 50 gives 8. The result is also kept lower than the number of kept candidate solutions (see *keep_elitism_percentage*) minus *immigration_number*, so with the default *keep_elitism_percentage* of 50 and no immigration, 100 gives 15, not 16. The calculated value is an upper bound - how the actual number is determined is set by *population_mutation_rate* (see also *must_mutate_for_same_parents*, which can exceed it). *percentage_of_mutation_candidate_solutions* only applies if *number_of_mutation_candidate_solutions* does not have a valid integer value equal to or higher than 0.
+
+**number_of_mutation_candidate_solutions**=*-1* - The number of mutation candidate solutions in the population. In case it's value is equal to or higher than 0, it overrides *percentage_of_mutation_candidate_solutions*. This value is the upper bound - the actual number of mutated candidate solutions can vary from 1 to *number_of_mutation_candidate_solutions*.
+
+**percentage_of_mutation_decision_variables**=*20* - The percentage of mutated decision variables in each candidate solution. It applies to the candidate solution size (number of decision variables in each candidate solution), and the calculated value rounds to an integer value. The calculated value is the upper bound - the actual number of mutated decision variables can vary from 1 to the calculated value. *percentage_of_mutation_decision_variables* only applies if *number_of_mutation_decision_variables* does not have a valid integer value equal to or higher than 0.
+
+**number_of_mutation_decision_variables**=*-1* - The number of mutated decision variables in each candidate solution. In case it's value is equal to or higher than 0, it overrides *percentage_of_mutation_decision_variables*. How the number of mutated decision variables relates to this value is set by *candidate_solution_mutation_rate*: with *"random"* it is the upper bound, with *"strict"* it is the exact number, and *"variable_columnar_diversity"* calculates its own limit.
+
+**population_mutation_rate**=*"cost_diversity,variable_columnar_diversity"* - How the number of mutated candidate solutions is determined. The upper bound of that number is *number_of_mutation_candidate_solutions* (or the value determined by *percentage_of_mutation_candidate_solutions*).
+Supported values:
+- *"cost_diversity"* - The number is adaptive: lower diversity of costs in the population means more mutated candidate solutions, from 0 to the upper bound.
+- *"variable_columnar_diversity"* - The number is adaptive: lower dispersion of variable values means more mutated candidate solutions, from 0 to the upper bound.
+- *"random"* - A random number from 1 to the upper bound.
+- *"strict"* - Exactly the upper bound.
+
+If more values are specified, separated by a comma, one of them is randomly chosen in each generation.
+
+**population_mutation_selection**=*"parent_diversity"* - How the candidate solutions to be mutated are selected.
+Supported values:
+- *"parent_diversity"* - Candidate solutions are selected using the diversity of their parents: more similar parents (lower parent diversity) mean a higher probability of mutation for the child. The selection method is determined by the *parent_diversity_mutation_candidate_solution_sampling* parameter.
+- *"random"* - Candidate solutions are selected randomly.
+
+Both values can be specified, separated by a comma, in which case they are applied in a random order. For example, *population_mutation_rate="cost_diversity"* with *population_mutation_selection="random"* means that the cost diversity determines how many candidate solutions are mutated, and they are chosen randomly.
+
+**parent_diversity_mutation_candidate_solution_sampling**=*"roulette_wheel"* - The selection algorithm for mutating candidate solutions when *population_mutation_selection* contains value *"parent_diversity"*. It only applies when *population_mutation_selection* has value *"parent_diversity"*. It determines the way how candidate solutions are to be selected based on the diversity of their parents.  
+Supported values:
+- *"roulette_wheel"* - The Roulette Wheel selection algorithm (also known as "Weighted Random Pairing"). The probabilities assigned to the candidate solutions to be mutated are proportional to the similarity of their parents (inversely proportional to the parent diversity). A candidate solution with the lowest parent diversity has the greatest probability of mutation, while the candidate solution with the highest parent diversity has the lowest probability of mutation.  
+- *"tournament"* - The Tournament selection algorithm. It randomly picks small subsets (groups) of candidate solutions, and candidate solutions with the lowest parent diversity (highest parent similarity) in subsets are chosen to be mutated. *"tournament"* can have an additional parameter separated from the *"tournament"* keyword by the comma. The other value represents a group size. For example, *"tournament,8"* means that the tournament mutation selection algorithm is chosen, and each group contains up to 8 members. The default group size is 4.  
+- *"from_top_to_bottom"* - From Top To Bottom selection algorithm starts at the top of the list and selects candidate solutions for mutation.  
+- *"random"* - Random selection algorithm uses a uniform random number generator to select candidate solutions for mutation. In this case, selection for mutation will not depend on parent diversity.  
+    
+**must_mutate_for_same_parents**=*True* - Indicates if completely the same parents must influence mutation for their children. In other words, each child will be mutated if it has parents with a diversity of value of 0. If *must_mutate_for_same_parents* has the value True, the number of mutated candidate solutions can outreach value determined by *number_of_mutation_candidate_solutions* or *percentage_of_mutation_candidate_solutions*
+
+**candidate_solution_mutation_rate**=*"variable_columnar_diversity,random"* - How the number of mutated decision variables in a candidate solution is determined. At least one decision variable is mutated.
+Supported values:
+- *"random"* - A random number from 1 to *number_of_mutation_decision_variables* (or to the value determined by *percentage_of_mutation_decision_variables*).
+- *"variable_columnar_diversity"* - A random number from 1 to a limit calculated from the diversity of the variable values: the limit shrinks as the population converges (it is not lower than a fifth of the number of decision variables). It does not depend on *number_of_mutation_decision_variables*.
+- *"strict"* - Exactly *number_of_mutation_decision_variables* (or the value determined by *percentage_of_mutation_decision_variables*).
+- *"adaptive_step"* - Repeats the number that was successful before. When a mutated candidate solution is better than both of its parents, it remembers how many of its decision variables were mutated, and its offspring mutate exactly that many. After 5 failures in a row, random numbers from 1 to twice the remembered number are tried, until one succeeds. Without a success yet, the number is random, from 1 to *number_of_mutation_decision_variables* (or to the value determined by *percentage_of_mutation_decision_variables*), which is also the upper limit later. These random numbers favour small ones: the chance of a number k is proportional to 1/k^2. So the result depends little on the upper limit. It does not require *"adaptive_step"* in *decision_variable_mutation*.
+
+If more values are specified, separated by a comma, one of them is randomly chosen for each mutated candidate solution.
+
+**candidate_solution_mutation_selection**=*"variable_columnar_diversity,random"* - How the decision variables to be mutated are selected. It does not change their number.
+Supported values:
+- *"variable_columnar_diversity"* - Considers the diversity of decision variables of the same type in the population. Lower diversity can mean that this decision variable approaches some local minimums, and therefore such decision variables increase the chance for mutation. Based on the calculated variable-columnar-diversity, decision variables are selected by one of the selection methods, which is determined by the value of the *variable_columnar_diversity_mutation_decision_variable_sampling* parameter.
+- *"random"* - Decision variables are selected randomly.
+- *"adaptive_step"* - Prefers the decision variables whose *"adaptive_step"* changes have the widest learned standard deviation, i.e. those whose changes keep succeeding (by rank, with roulette wheel sampling). It requires *"adaptive_step"* in *decision_variable_mutation*. Combine it with *"random"*, so that decision variables with a narrow standard deviation are still mutated sometimes.
+
+If more values are specified, the number of mutated decision variables is randomly split between them.
+
+**decision_variable_mutation**=*"variable_columnar_diversity,random"* - The type of assigning mutated values to decision variables
+Supported values:
+- *"normal_distribution"* - assigns normally distributed random number to the variable selected for mutation
+- *"variable_columnar_diversity"* - assigns normally distributed random number to the variable selected for mutation, with standard deviation based on the variable-columnar-diversity coefficient
+- *"cost_diversity"* - assigns normally distributed random number to the variable selected for mutation, with standard deviation based on the diversity of costs in the population. Higher cost diversity means a higher standard deviation.
+- *"random"* - Random values are assigned to decision variables
+- *"adaptive_step"* - assigns a normally distributed change to the variable selected for mutation, with a standard deviation that is learned for every decision variable: it grows when an offspring with such a change is better than the better of its parents, and shrinks otherwise (it is stable where one change in five is successful). With the probability *adaptive_step_random_probability*, a random value is assigned instead. The standard deviation starts at *normal_distribution_mutation_max_std_dev* and never exceeds it; *normal_distribution_mutation_min_std_dev* does not apply. *"adaptive_step"* is meant to be used on its own, because it already includes the random values (and *mutation_focus_generations* does not make them rarer). It can help when the decision variables depend on each other and the progress is slow, and it can be worse on functions with many local minima, so compare it with the default on your problem.
+
+**adaptive_step_random_probability**=*0.25* - A probability between 0 and 1. The share of the mutated values that *"adaptive_step"* draws anywhere in the range of the decision variable, instead of changing the current value. More of them keep the ability to leave a local minimum; fewer of them mean more fine-tuning.
+
+**adaptive_step_min_success_rate**=*None* - Off by default. *"adaptive_step"* widens its changes when they succeed and narrows them when they fail, and their width is stable where one change in five (0.2) succeeds. With a number greater than 0 and at most 0.2, this target success rate follows the cost diversity of the population instead: 0.2 while the costs are as diverse as in the first population, falling to the given value as they converge. A lower target keeps wider changes, which makes it harder to get stuck in one local minimum. It applies only when *decision_variable_mutation* contains *"adaptive_step"*. The cost diversity usually falls close to 0 early in a run, so for most of the run the target is the given value. A lower target also makes the convergence slower, so it helps only where the optimisation otherwise stagnates (in a local minimum, or because the changes became too narrow too early), and only if each decision variable is changed by *"adaptive_step"* often enough during the run. Measured with 20 variables and 40,000 evaluations: with *"adaptive_step"* as the only mutation and the other parameters at their defaults, 0.05 lowered the median gap to the global minimum of the shifted Rastrigin function from 5e-3 to 2e-12 (better in 7 of 8 runs). With a configuration that already found the global minimum of every test function, and that mutated about one decision variable per candidate solution, 0.05 made every function worse, and some much worse. *adaptive_step_diversity_lookback* (below) avoids most of this loss.
+
+**adaptive_step_diversity_lookback**=*None* - Off by default. It applies only together with *adaptive_step_min_success_rate*. With an integer of 1 or more, the cost diversity that sets the target success rate is compared with the cost diversity this many generations ago, instead of the first population. The target is then 0.2 while the diversity is not lower than it was then, and falls towards *adaptive_step_min_success_rate* only while the diversity collapses, which was 10-40% of the generations in the measured runs. So it explores mainly when the population is converging fast, and keeps the faster convergence of the target 0.2 for the rest of the run. Measured with 20 variables, 40,000 evaluations and *adaptive_step_min_success_rate=0.05*, 8 runs each: with *"adaptive_step"* as the only mutation, a lookback of 5 or 50 was better on the shifted Rastrigin function in all 8 runs (median gap 5e-3 without the target, 1e-11 to 1e-13 with it), without the slower convergence on the Sphere function. With the configuration above that already found every global minimum, the loss shrank to less than a tenth of an order of magnitude.
+
+**learned_coordinates_probability**=*0.0* - Off by default. A probability between 0 and 1. When a candidate solution is chosen for mutation, it is the probability that its values come from the learned-coordinate operator, **instead of** the usual result of the crossover and the mutation of decision variables. All other operators change one decision variable at a time, so they make little progress when a good move needs several of them together (non-separable functions, e.g. rotated ones). This operator learns the covariance of the successful changes (from the better parent to an offspring that is better than it), and performs the crossover and the mutation along its principal axes, so it can change several decision variables together. It also learns the size of the changes. Measured on ten shifted and rotated functions with 20 variables and 40,000 evaluations, with a configuration tuned for such functions, a probability of *0.5* was much better on Schwefel 1.2, Rosenbrock and Levy, and worse on Griewank (3 of 8 runs missed the optimum) and slightly worse on Rastrigin, so compare it with *0* on your own cost function. It requires at least 2 decision variables, all of them continuous (without a step); otherwise a *ValueError* is raised. The candidate solutions that it creates do not influence what the *"adaptive_step"* options learn. *mutation_focus_generations* and the options that select the mutated decision variables do not apply to them.  
+The idea is not new. It is based on CMA-ES (Hansen & Ostermeier, 2001) with the success-based step size of the (1+1)-CMA-ES (Igel, Suttorp & Hansen, 2006), on Adaptive Encoding (Hansen, 2008) and on the eigenvector-based crossover (Guo & Yang, 2015).
+
+**normal_distribution_mutation_min_std_dev**=*0.001* and **normal_distribution_mutation_max_std_dev**=*0.6* - The lower and the upper bound of the standard deviation of normally distributed mutated values. They apply when *decision_variable_mutation* contains *"variable_columnar_diversity"* or *"cost_diversity"* (the upper bound also applies to *"adaptive_step"*). The values are relative to the range of the variable (between 0 and 1), so 0.6 means 60% of the difference between the maximal and the minimal value of the variable. The maximum must be higher than the minimum. Otherwise, the default values are used. The lower bound limits how fine the adjustments of a converged decision variable can be, and for continuous variables, lowering it (for example to *0.0001*) often improves the final result. For discrete variables (with a step), the lower bound should not be below one step divided by the range of the variable, since a smaller standard deviation only rounds to the same value. See also *normal_distribution_mutation_min_std_dev_decay_generations*.
+
+**normal_distribution_mutation_min_std_dev_decay_generations**=*None* - A number of generations, or *None*. By default (*None*), the lower bound of the standard deviation (*normal_distribution_mutation_min_std_dev*) is constant. If a number is set, the lower bound is divided by 10 for every such number of consecutive generations in which the minimal cost does not improve (down to *1e-15*, about the precision of a double), and it is restored as soon as the minimal cost improves. If the minimal cost still does not improve, the lower bound stays at *1e-15* for one more such period and then starts again from *normal_distribution_mutation_min_std_dev* (and so on, in cycles), so a cost function that is computed with limited precision, whose value cannot show an improvement made by a very small change, still gets larger changes from time to time. This way, the mutation makes finer and finer adjustments exactly when the progress stalls, and keeps larger steps as long as the optimization progresses. For discrete variables, the lower bound never goes below one step. A good starting point is *2.5*, together with *normal_distribution_mutation_min_std_dev* of *0.0001*. The optimization may then keep improving for longer, so it can use more cost function evaluations.
+
+**mutation_focus_generations**=*None* and **mutation_focus_exploration_probability**=*0.1* - A number of generations, or *None*, and a probability. By default (*None*), the mutation does not depend on the stagnation of the minimal cost. If a number is set, then for every such number of consecutive generations in which the minimal cost does not improve, the number of mutated decision variables in a candidate solution is halved (at least one is mutated), and the random decision variable mutator (a new value anywhere in the range, one of the mutators of *decision_variable_mutation*) is chosen half as often. Both are restored as soon as the minimal cost improves. A converged population is then refined by a few small changes, instead of many large ones: with several decision variables, a candidate solution that mutates a few of them almost never keeps the ones that are already right. To keep the randomness, a candidate solution is mutated without the focus with the probability *mutation_focus_exploration_probability*. It is useful together with *normal_distribution_mutation_min_std_dev_decay_generations*, which shrinks the size of the changes.
+
+**saturation_to_reset**=*None* - A number of generations, or *None*. By default (*None*), the minimal and the maximal values of the decision variables never change. Otherwise, when the minimal cost does not improve in this number of consecutive generations (the search is saturated), the minimal and the maximal value of every continuous decision variable become the minimal and the maximal value of that variable in the kept (surviving) part of the population (see *keep_elitism_percentage*), widened by twice that span on each side (never beyond the original values), so the search continues around the survivors. The columnar diversity and the cost diversity are measured again, relative to the narrowed population, so the standard deviation of the normal distribution mutations (which is calculated from them) starts again from its upper bound. After the next *saturation_to_reset* generations, whether the minimal cost improves in them or not, the original minimal and maximal values and the diversities are restored, and the cycle repeats. The step is never changed, and discrete decision variables (those with a *step*) are not affected.
+
+**variable_columnar_diversity_mutation_decision_variable_sampling**=*"roulette_wheel"* - the selection algorithm for mutating decision variables when *candidate_solution_mutation_selection* has value *"variable_columnar_diversity"*. It only applies when *candidate_solution_mutation_selection* has value *"variable_columnar_diversity"*. It determines the way how decision variables are to be selected based on the variable-columnar-diversity.  
+Supported values:
+- *"roulette_wheel"* - The Roulette Wheel selection algorithm (also known as "Weighted Random Pairing"). The probabilities assigned to the decision variables to be mutated are inversely proportional to their variable-columnar-diversity. A variable value with the lowest variable-columnar-diversity has the greatest probability of mutation, while the decision variable with the highest variable-columnar-diversity has the lowest probability of mutation.  
+- *"tournament"* - The Tournament selection algorithm. It randomly picks small subsets (groups) of decision variables, and decision variables with the lowest variable-columnar-diversity in subsets are chosen to be mutated. *"tournament"* can have an additional parameter separated from the *"tournament"* keyword by the comma. The other value represents a group size. For example, *"tournament,3"* means that the tournament mutation selection algorithm is chosen, and each group contains up to 3 members. The default group size is 4.  
+- *"from_top_to_bottom"* - From Top To Bottom selection algorithm starts at the top of the list and selects decision variables for mutation.  
+- *"random"* - Random selection algorithm uses a uniform random number generator to select decision variables for mutation. In this case, selection for the mutation will not depend on the variable-columnar-diversity of the decision variable.  
+    
+**immigration_number**=*0* - Refers to the "Random Immigrants" concepts. This strategy introduces a certain number of individuals into the population during the evolution process. These new individuals are generated randomly and injected into the population.
+
+**ensure_unique_individuals**=*None* - If this parameter has a True value, the genetic algorithm ensures that no two individuals have the same variable values: offspring and mutated candidate solutions that repeat values already seen during the optimisation are regenerated, so the cost function is not evaluated twice for the same values. Duplicates are only likely when the variables take values from a grid defined by the step, so the default (*None*) means *True* when all variables have a step, and *False* when any variable is continuous (added without a step). Set it explicitly to *True* or *False* to override this. Ensuring uniqueness adds some computation per generation, especially late in the optimisation, which is usually negligible compared to the cost function execution time.
+
+**logging**=*False* - If this parameter has a True value, the log file will be created in the current working directory. The log file contains the flow of genetic algorithm execution, along with values of candidate solutions, decision variables and cost functions in each generation
+
+### Previous Parameter Names
+In earlier versions, the terms *chromosome*, *gene*, *allele* and *cross diversity* were used. They are now called *candidate solution*, *decision variable*, *variable value* and *variable columnar diversity*. The previous *GA* parameter names are still accepted, both in the constructor and as properties, but they are deprecated: using them emits a *DeprecationWarning*, and they will be removed in a future release.
+
+| Previous name | Current name |
+|---|---|
+| *number_of_mutation_chromosomes* | *number_of_mutation_candidate_solutions* |
+| *percentage_of_mutation_chromosomes* | *percentage_of_mutation_candidate_solutions* |
+| *parent_diversity_mutation_chromosome_sampling* | *parent_diversity_mutation_candidate_solution_sampling* |
+| *chromosome_mutation* | *candidate_solution_mutation* (also deprecated, see below) |
+| *gene_mutation* | *decision_variable_mutation* |
+| *number_of_mutation_genes* | *number_of_mutation_decision_variables* |
+| *percentage_of_mutation_genes* | *percentage_of_mutation_decision_variables* |
+| *cross_diversity_mutation_gene_sampling*, *cross_diversity_mutation_decision_variable_sampling* | *variable_columnar_diversity_mutation_decision_variable_sampling* |
+
+The same applies to the value *"cross_diversity"* of the mutation and crossover parameters, which is now *"variable_columnar_diversity"*. The previous value is replaced by the current one and a *DeprecationWarning* is emitted.
+
+```python
+ga = GA(cost_function=trig_func, chromosome_mutation="cross_diversity,random")  # works, but emits DeprecationWarnings
+ga.number_of_mutation_genes = 2                                                    # works, but emits a DeprecationWarning
+```
+Passing both a previous name and its replacement with different values raises a *TypeError*. Only the *GA* parameters and their option values have aliases: the module paths and class names used by custom factories (see *GA Customisation*) and the *value* property of a variable value (previously *variable_value*) changed without aliases.
+
+#### Combined mutation and crossover parameters
+
+*population_mutation* and *candidate_solution_mutation* set both how many to mutate and which ones, and *crossover* could set both the algorithm and the probability method. They are now separate parameters. The previous forms are still accepted, but deprecated: they emit a *DeprecationWarning*.
+
+| Previous form | Current form |
+|---|---|
+| *population_mutation="cost_diversity,parent_diversity"* | *population_mutation_rate="cost_diversity"*, *population_mutation_selection="parent_diversity"* |
+| *population_mutation="random"* | *population_mutation_rate="random"*, *population_mutation_selection="random"* |
+| *candidate_solution_mutation="random"* | *candidate_solution_mutation_rate="random"*, *candidate_solution_mutation_selection="random"* |
+| *candidate_solution_mutation="variable_columnar_diversity"* | *candidate_solution_mutation_rate="variable_columnar_diversity"*, *candidate_solution_mutation_selection="variable_columnar_diversity"* |
+| *candidate_solution_mutation="strict"* | *candidate_solution_mutation_rate="strict"*, *candidate_solution_mutation_selection="variable_columnar_diversity"* |
+| *crossover="blending,cost_diversity"* | *crossover="blending"*, *crossover_probability_method="cost_diversity"* |
+
+A previous value is divided by its tokens: those which determine a number go to the rate, and those which determine a choice go to the selection. If it names no rate, *population_mutation* uses *"cost_diversity"*. If it names no selection, *population_mutation* uses *"parent_diversity"* and *candidate_solution_mutation* uses *"variable_columnar_diversity"*. Setting a previous parameter together with one of its replacements is a validation error.
+
+The results of a previous form are not necessarily the same as in earlier versions: the number of mutated decision variables is now decided by the rate alone. Before, the selection drew another random number up to it, so fewer decision variables were mutated, and *"strict"* was not strict.
+
+### Adding Variables
+Variables to be optimized are added by calling the *add* method of the *GA* object:
+```
+ga.add(min_value, max_value, step=None)
+```
+The minimum and maximum value determine the range of possible variable values, and both should always be given. The *step* is **optional**, and it determines what kind of variable is optimized:
+
+| Call | Kind of variable | Possible values |
+|------|------------------|-----------------|
+| `ga.add(1.0, 4.0, 0.01)` | discrete (with a step) | 1.0, 1.01, 1.02, ..., 4.0 |
+| `ga.add(1.0, 4.0)` | continuous (no step) | any real number between 1.0 and 4.0 |
+
+**If the step is not defined, continuous optimization is performed for that variable.** Its values are not restricted to a grid, and they are not rounded: random values, crossover and mutation can produce any real number in the range, so the optimized value may look like `1.3701139890548797`. With a step, the values are taken from the grid defined by the minimum value and the step (`min_value + k * step`, never above the maximum), rounded to the number of decimal places of the step.
+
+Some details:
+- Leaving the step out is the same as passing `step=None`.
+- The step must be positive. A step of `0` or a negative step is not a way to say "no step": it fails the validation with the message *Step must be positive float value!*. To get a continuous variable, leave the step out.
+- A step so small that the range contains more than 10<sup>9</sup> steps is treated as no step, so such a variable is also continuous.
+- Discrete and continuous variables can be mixed in the same *GA* object. The default of *ensure_unique_individuals* depends on it: it is *True* only when all variables have a step (see its description above).
+
+For example:
+```python
+ga.add(1.0, 4.0, 0.01)
+```
+means that the corresponding parameter can have values between 1.0 and 4.0, and the step for changing variable values in optimization is 0.01, whereas
+```python
+ga.add(1.0, 4.0)
+```
+means that the corresponding parameter can have any value between 1.0 and 4.0.
+
+A complete example with one discrete and one continuous variable:
+```python
+from gadapt.ga import GA
+
+def sphere(args):
+    return args[0] ** 2 + args[1] ** 2
+
+ga_mixed = GA(cost_function=sphere)
+ga_mixed.add(-5, 5, 1)    # args[0]: discrete, can be -5, -4, ..., 5
+ga_mixed.add(-5.0, 5.0)   # args[1]: no step, so continuous, can be any real number between -5.0 and 5.0
+print(ga_mixed.execute())
+```
+
+An example with all variables continuous, using the Rastrigin function, a standard multimodal benchmark function. Its global minimum is 0, at the point where all variables are 0:
+```python
+import numpy as np
+from gadapt.ga import GA
+
+def rastrigin(args):
+    x = np.asarray(args)
+    return 10 * len(x) + np.sum(x ** 2 - 10 * np.cos(2 * np.pi * x))
+
+ga_continuous = GA(cost_function=rastrigin)
+for _ in range(5):
+    ga_continuous.add(-5.12, 5.12)   # no step, so each of the five variables is continuous
+print(ga_continuous.execute())
+```
+
+The possible output:
+```
+Min cost: 1.5554049042521e-05
+Number of iterations: 231
+Parameter values:
+0: -3.6805571508315964e-08
+1: -4.036152602508579e-06
+2: 4.895884131551171e-07
+3: -0.00027987533973038896
+4: 7.337156119654347e-06
+```
+All optimized values are real numbers very close to 0. Since the variables are continuous, they are not restricted to a grid and are not rounded.
+
+The order in which the variables are added must match the indices of the variables in the cost function. For example, for the given function:
+```python
+def some_func(args):
+      return math.sqrt(abs(args[0])) + math.pow(args[1], 2)
+```
+and instantiation of the genetic algorithm object:
+```python
+ga = GA(cost_function=some_func)
+```
+, adding variables may look as it follows:
+```python
+ga.add(-25, 25, 1) # Refers to args[0]
+ga.add(-5, 5, 0.1) # Refers to args[1]
+
+```
+### GA Execution and Optimisation Results
+Genetic algorithm optimization executes by calling *execute* method, without parameters. This method returns the object of type *GAResults*, which contain following properties:
+- **success**  - Indicates if genetic algorithm optimisation executed successfully.
+- **min_cost** - The minimal cost for optimized variables
+- **number_of_iterations** - The number of generations executed before the optimisation exited
+- **number_of_evaluations** - The number of cost function evaluations executed during the optimisation (the initial population included). With *max_evaluations* set, it never exceeds the budget.
+- **number_of_evaluations_per_generation** - The list of cumulative numbers of evaluations after each generation (the initial population is the first item), aligned with *min_cost_per_generation*.
+- **result_values** - The dictionary that contains variables' optimized values. The key of this dictionary is the sequence number of variable adding, and also the argument index in the cost function. The value of this dictionary is the optimized value for the variable.
+- **messages** - Additional messages of the optimizations. This is a tuple structure where first value is a message level ("INFO", "WARNING" or "ERROR"), and the second value is the message text.
+
+For example, for the given function:
+```python
+def some_func(args):
+      return math.sqrt(abs(args[0])) + math.pow(args[1], 2)
+```
+, instantiation of the genetic algorithm object:
+```python
+ga = GA(cost_function=some_func)
+```
+, and variables adding:
+```python
+ga.add(-25, 25, 1.0) # Refers to args[0]
+ga.add(-5, 5, 0.1) # Refers to args[1]
+
+```
+, the genetic algorithm execution can return results as it follows:
+```python
+results = ga.execute()
+if results.success: # indicates if the optimisation succeeded
+    print("Minimal cost: " + str(results.min_cost))
+    print("Number of iterations: " + str(results.number_of_iterations))
+    print("Number of evaluations: " + str(results.number_of_evaluations))
+    print("Parameter values:")
+    for x in results.result_values:
+        print(str(x) + ": " + str(results.result_values[x]))               
+else:
+    print("Calculation not successful.")
+
+for m in results.messages:
+    print(m[0] + ": " + m[1])
+```
+The output may look like it follows:
+```
+Minimal cost: 0.0
+Number of iterations: 19
+Number of evaluations: 320
+Parameter values:
+0: 0.0
+1: 0.0
+```
+In the case of some inadequate setting, e.g. adding not enough parameters, the output might look like it follows:
+```
+Calculation not succesful.
+ERROR: Inadequate number of parameters for the passed function!
+```
+Casting results to string returns a readable strings containing all relevant data. For example:
+```python
+s = str(results)
+print(s)
+```
+might return the following output:
+```
+Min cost: 0.0
+Number of iterations: 21
+Number of evaluations: 352
+Parameter values:
+0: 0.0
+1: 0.0
+```
+
+### Limiting the Number of Evaluations
+To compare GAdapt with other optimisers under the same number of cost function evaluations, set *max_evaluations*. The budget is exact: the cost function is called exactly this number of times, never more. With *exit_check* of *"evaluations"*, the optimisation runs until the budget is used up:
+```python
+from gadapt.ga import GA
+
+def f(args):
+    return sum(x * x for x in args)
+
+ga = GA(cost_function=f, exit_check="evaluations", max_evaluations=20000, timeout=36000)
+for _ in range(10):
+    ga.add(-5.0, 5.0)
+results = ga.execute()
+print(results.number_of_evaluations)  # 20000
+print(results.number_of_evaluations_per_generation[-1])  # 20000
+```
+*timeout* defaults to 600 seconds and it also stops budget-based runs, so long runs need a larger *timeout* (it is 36000 seconds in the example above). The budget can also be combined with another criterion, e.g. *exit_check="min_cost"* together with *max_evaluations*: the optimisation exits at whichever comes first, and the number of evaluations never exceeds the budget. *max_evaluations* must not be lower than *population_size*, otherwise a *ValueError* is raised.
+
+### Settings for Continuous Problems
+For problems with continuous decision variables only (no step), especially with 10 or more of them, these settings often reach a lower cost with the same number of evaluations: keep 30% of the population instead of 50%, and mutate exactly one decision variable in each mutated candidate solution.
+```python
+from gadapt.ga import GA
+
+def f(args):
+    return sum(x * x for x in args)
+
+ga = GA(
+    cost_function=f,
+    keep_elitism_percentage=30,
+    candidate_solution_mutation_rate="strict",
+    number_of_mutation_decision_variables=1,
+    exit_check="evaluations",
+    max_evaluations=10000,
+)
+for _ in range(10):
+    ga.add(-5.0, 5.0)
+results = ga.execute()
+print(results.min_cost)
+```
+Measured on shifted benchmark functions (Sphere, Rastrigin, Ackley, Rosenbrock, rotated ellipsoid, Schwefel 1.2) with 5 to 50 variables and a budget of 10,000 to 100,000 evaluations, they were better than the defaults on most problems with 10 or more variables; with 5 variables there was little difference. They were worse on rotated Rastrigin with 20 and 50 variables, and on Schwefel 1.2 with 50 variables at the lower budget.
+
+They are not the defaults because they hurt discrete decision variables (with a step) under the default exit rule: the population converges faster, so the optimisation exits earlier, before the search over the value grid is finished. With a fixed budget (*exit_check="evaluations"*), discrete problems were about the same as with the defaults.
+
+## GA Customisation
+GAdapt follows clean architecture and SOLID principles, allowing easy customization. Create new implementations of abstract classes and pass them to the genetic algorithm through a factory object.
+
+The factory creates all objects used by the genetic algorithm (selectors, mutators, crossover, exit checker, etc.), based on the parameters of the *GA* object. To replace one of them, subclass *GAFactory* and override the corresponding *_get_...* method. The factory is initialized by the *GA* object when *execute* is called, so objects that depend on the *GA* parameters should be created inside the overridden method.
+
+For example, customizing the candidate solution mutation selector:
+
+```python
+import math
+from gadapt.factory.ga_factory import GAFactory
+from gadapt.ga import GA
+from gadapt.operations.mutation.population_mutation.base_candidate_solution_mutation_selector import BaseCandidateSolutionMutationSelector
+
+
+class BottomMutationSelector(BaseCandidateSolutionMutationSelector):
+    """
+    Candidate solution mutation selector which selects mutating candidate solutions from the bottom of
+    existing unallocated candidate solutions sorted by the cost function value
+    """
+
+    def _get_candidate_solutions_for_mutation(self):
+        unallocated_candidate_solutions = self._get_unallocated_candidate_solutions(
+            lambda candidate_solution: self.population.options.cost_function([g.value for g in candidate_solution])
+        )
+        return unallocated_candidate_solutions[len(unallocated_candidate_solutions) - self.number_of_mutation_candidate_solutions:]
+
+
+class BottomMutationFactory(GAFactory):
+    def _get_candidate_solution_mutation_selector(self):
+        rate_determinator, _ = self._get_candidate_solution_mutation_rate_determinators()
+        return BottomMutationSelector(rate_determinator, self.get_decision_variable_mutation_selector())
+
+
+def some_func(args):
+    return math.sqrt(abs(args[0])) + math.pow(args[1], 2)
+
+
+ga = GA(cost_function=some_func, factory=BottomMutationFactory())
+ga.add(-25, 25, 1)
+ga.add(-5, 5, 0.1)
+
+print(ga.execute())
+```

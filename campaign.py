@@ -50,13 +50,17 @@ STRATEGIES = {"gadapt": (250, 40, "full6"), "pygad_random": (200, 30, "native"),
               # GAdapt 0.6.7: the full7 space (full6 + the two new adaptive_step options), a shorter study warm-started from the
               # 2000/variable full6 winners (campaign JSON "gadapt_067")
               "gadapt_067": (100, 20, "full7"),
+              # GAdapt 0.6.10, rotated only: the full8 space (full7 + the learned coordinates, the arithmetic crossover and the
+              # adaptive_step rate), warm-started from the full7 winners (campaign JSON "gadapt_0610")
+              "gadapt_0610": (100, 20, "full8"),
               # GAdapt, separable only, without adaptive_step, with diversity rules required in the decision variable mutation and
               # the population mutation rate and parent_diversity in the selection (the dvdiv-pd space); a deeper search
               "gadapt_dvdiv": (400, 40, "dvdiv-pd")}
 # strategy -> (the strategy of gadapt_hpo, the vendored gadapt it runs with)
-VENDORS = {"gadapt_067": ("gadapt", "gadapt-0.6.7"), "gadapt_dvdiv": ("gadapt", "gadapt-0.6.7")}
+VENDORS = {"gadapt_067": ("gadapt", "gadapt-0.6.7"), "gadapt_0610": ("gadapt", "gadapt-0.6.10"),
+           "gadapt_dvdiv": ("gadapt", "gadapt-0.6.7")}
 # strategy -> the groups it tunes (default: all three) and how many of its best trials are validated (default 3)
-GROUPS_OF = {"gadapt_dvdiv": ("separable",)}
+GROUPS_OF = {"gadapt_dvdiv": ("separable",), "gadapt_0610": ("rotated",)}
 VALIDATE_TOP = {"gadapt_dvdiv": 5}
 DIVERSITY_TRIALS, DIVERSITY_STARTUP = 120, 25
 DEFAULT_SPACES = ["div-none+as", "div-only-pmr_cost+as", "div-only-pmr_columnar+as", "div-only-parent_selection+as",

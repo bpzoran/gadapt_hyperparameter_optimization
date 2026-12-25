@@ -50,6 +50,7 @@ a failed configuration gets the penalty log10 = 6. Code: `gadapt_hpo/evaluation.
 | GAdapt diversity spaces | 120 (25), no warm starts | div-* |
 | GAdapt 0.6.7 retune (`gadapt_067`) | 100 (20), warm start from the full6 2000/variable studies | full7 |
 | GAdapt separable, three diversity rules (`gadapt_dvdiv`) | 400 (40), 10 warm starts, separable only, top 5 validated, gadapt 0.6.7 | dvdiv-pd |
+| GAdapt 0.6.10 retune (`gadapt_0610`) | 100 (20), rotated only, warm start from the full7 rotated study | full8 |
 
 Runs per function and trial: separable and non-separable 8, rotated (all ten functions, shifted and rotated) 4; 4 instances.
 Validation: the top 3 trials with 10 fresh-seed runs per function, plus the baseline and the extras of `campaign_20d_2000.json` (the
@@ -76,6 +77,7 @@ Study names: `<strategy>-<separable|nonseparable|all>-20d-2000-<shifted|shifted-
 | PyGAD adaptive, blend | done 2026-12-20 | commit 2c87c0d (trials 172, 132, 148); README and run comments updated |
 | GAdapt 0.6.7 retune (full7, `gadapt_067`) | done 2026-12-20 | commit f3938d2 (non-separable trial 78, rotated 91; separable unchanged), pushed |
 | GAdapt separable dvdiv-pd (`gadapt_dvdiv`) | done 2026-12-21 | commit 09168b4 (separable trial 303; rebased from f31c086) and 9bde072 (version notes), **not pushed** |
+| GAdapt 0.6.10 retune, rotated (full8, `gadapt_0610`) | done 2026-12-25 | commit d13891d (rotated trial 90), pushed |
 | Cross-comparison | not started | - |
 
 The five gadapt_experiments commits above (3897eb3, b77b002, abcd317, 835a579, 2c87c0d) are pushed to GitHub (2026-12-20). Every `_20d`
@@ -124,6 +126,29 @@ Adding the diversity target (0.05) to a good adaptive_step configuration made it
 -5.02 -> -4.23, -2.23 -> -1.39); no top trial uses it. The selection was neutral on separable and non-separable; on rotated it looked
 better in the search (-2.23 -> -2.48, 5 of the 6 best trials) but its two validated configurations (-2.06, -2.33) lost to the current one.
 For the research: a negative result for the diversity-driven target of adaptive_step.
+
+### GAdapt 0.6.10 retune, rotated (space full8; study `gadapt-0610-all-20d-2000-shifted-rotated-area`)
+
+full8 = full7 + the learned coordinates (`learned_coordinates` + `learned_coordinates_probability`, 0.05-1), the crossover "arithmetic"
+(both gadapt 0.6.10) and the "adaptive_step" rate of the decision variables (`csr_adaptive_step`). Warm start: the three validated full7
+configurations, trial 91 with each new option, and the configuration of 40 individuals from the task of the learned coordinates. The
+current `_20d` (trial 91) gives the same seeded runs with 0.6.7 and 0.6.10. About 1 h 15 min on 16 cores, validation included.
+
+| Candidate | Validated | On the published instances (final gap, 20 paired seeds) |
+|---|---|---|
+| **trial 90 (applied)** | **-3.507** | **-3.26** (19 of 20 seeds better than trial 91, p = 0.00001) |
+| trial 94 / trial 72 | -3.141 / -2.643 | not run |
+| trial 91 + learned coordinates 0.5 | -3.027 | -2.59 (15 of 20 seeds better than trial 91, p = 0.014) |
+| trial 91 (replaced) | -2.806 | -2.13 |
+| trial 91 + "adaptive_step" rate | -2.305 | not run |
+| baseline | -0.027 | not run |
+
+Trial 90 against 91 on the published instances: Schwefel 1.2 +1.96 -> -4.13, Rosenbrock -2.86 -> -4.99, Levy -4.92 -> -7.30, elliptic
+6.24 -> 5.43; a little worse on Rastrigin (1.17 -> 1.38, 1/19) and Schaffer F6 (0.80 -> 0.84, 7/13); no evidence on Styblinski-Tang and
+Griewank. All 12 best trials use the learned coordinates (0.62-0.79), the diversity target (0.012-0.022) and BLX. The arithmetic crossover
+(5 feasible trials) and the "adaptive_step" rate (6) are in none of them. Open: `adaptive_step_diversity_lookback` (0.6.8) is not in full8,
+because the target lost in the 0.6.7 retune; now that the best trials use the target, it is worth a test. Separable and non-separable were
+not tuned with 0.6.10.
 
 ### GAdapt separable with three diversity rules (space dvdiv-pd; study `gadapt-dvdiv-separable-20d-2000-shifted-area`)
 

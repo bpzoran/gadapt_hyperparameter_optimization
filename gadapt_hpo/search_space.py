@@ -311,6 +311,8 @@ BASELINE_V4: dict[str, Any] = {
 V5_BASELINE_ONLY: dict[str, Any] = dict(dv_adaptive_step=False, adaptive_step_random_probability=0.25)
 # the parameters of the full7 space (gadapt 0.6.7), off in every other space; see the full7 section below
 V7_BASELINE_ONLY: dict[str, Any] = dict(as_diversity_target=False, adaptive_step_min_success_rate=0.05, csm_adaptive_step=False)
+# the parameters of the full8 space (gadapt 0.6.10), off in every other space; see the full8 section below
+V8_BASELINE_ONLY: dict[str, Any] = dict(learned_coordinates=False, learned_coordinates_probability=0.5, csr_adaptive_step=False)
 DV_FLAGS_WITHOUT_ADAPTIVE_STEP = ("dv_columnar", "dv_cost_diversity", "dv_random", "dv_normal_distribution")
 
 
@@ -333,16 +335,17 @@ BASELINE_V5: dict[str, Any] = {**BASELINE_V4, **V5_BASELINE_ONLY}
 
 
 def complete_v5(config: dict[str, Any]) -> dict[str, Any]:
-    return {**V5_BASELINE_ONLY, **V7_BASELINE_ONLY, **complete_v4(config)}
+    return {**V5_BASELINE_ONLY, **V7_BASELINE_ONLY, **V8_BASELINE_ONLY, **complete_v4(config)}
 
 
 def is_v4(config: dict[str, Any]) -> bool:
     """Whether the configuration uses the separate rate and selection parameters of the full4 and full5 spaces."""
-    return any(name in _V4_ONLY_NAMES or name in V5_BASELINE_ONLY or name in V7_BASELINE_ONLY for name in config)
+    return any(name in _V4_ONLY_NAMES or name in V5_BASELINE_ONLY or name in V7_BASELINE_ONLY or name in V8_BASELINE_ONLY
+               for name in config)
 
 
 def complete_v4(config: dict[str, Any]) -> dict[str, Any]:
-    unknown = set(config) - set(V4_PARAMETER_NAMES) - set(V5_BASELINE_ONLY) - set(V7_BASELINE_ONLY)
+    unknown = set(config) - set(V4_PARAMETER_NAMES) - set(V5_BASELINE_ONLY) - set(V7_BASELINE_ONLY) - set(V8_BASELINE_ONLY)
     if unknown:
         raise ValueError(f"unknown parameters: {', '.join(sorted(unknown))}")
     c = {**BASELINE_V4, **config}
@@ -378,18 +381,25 @@ def _v4_options(c: dict[str, Any]) -> dict[str, Any]:
             options["adaptive_step_min_success_rate"] = float(c["adaptive_step_min_success_rate"])
         if c.get("csm_adaptive_step"):
             options["candidate_solution_mutation_selection"] = f"{options['candidate_solution_mutation_selection']}, adaptive_step"
+    # the options of gadapt 0.6.9 and 0.6.10 (full8), passed only when they are on
+    if c.get("csr_adaptive_step"):
+        options["candidate_solution_mutation_rate"] = ", ".join(
+            filter(None, (options["candidate_solution_mutation_rate"], "adaptive_step")))
+    if c.get("learned_coordinates"):
+        options["learned_coordinates_probability"] = float(c.get("learned_coordinates_probability",
+                                                                 V8_BASELINE_ONLY["learned_coordinates_probability"]))
     return options
 
 
 def _v4_infeasibility(c: dict[str, Any]) -> Optional[str]:
     for option, operators in RATE_OPERATORS.items():
-        if not any(c[flag] for flag, _ in operators):
+        if not any(c[flag] for flag, _ in operators) and not (option == "candidate_solution_mutation_rate" and c.get("csr_adaptive_step")):
             return f"infeasible: no operator is chosen for {option}"
     if not any(c.get(flag) for flag in ("dv_columnar", "dv_cost_diversity", "dv_random", "dv_normal_distribution", "dv_adaptive_step")):
         return "infeasible: no operator is chosen for decision_variable_mutation"
     # GAdapt rejects a tournament sampling of the decision variables when their rate and selection are both only the columnar diversity
     # (and no number_of_mutation_decision_variables is set, which these spaces never do)
-    if (c["csr_columnar"] and not c["csr_random"] and not c["csr_strict"]
+    if (c["csr_columnar"] and not c["csr_random"] and not c["csr_strict"] and not c.get("csr_adaptive_step")
             and c["candidate_solution_mutation_selection"] == "variable_columnar_diversity"
             and c["columnar_diversity_sampling"] == "tournament"):
         return "infeasible: tournament sampling with only the columnar diversity as rate and selection of the decision variables"
@@ -569,6 +579,51 @@ PARAMETERS_FULL7: tuple[Parameter, ...] = _v7_parameters()
 
 
 # ---------------------------------------------------------------------------------------------------------------------------------------
+# The "full8" space, for gadapt >= 0.6.10: full7 and the options that gadapt 0.6.9 and 0.6.10 added:
+# - learned_coordinates + learned_coordinates_probability (0.05-1): the probability that a mutated candidate solution gets its values from
+#   the crossover and mutation along the learned principal axes of the successful steps (0.6.10);
+# - crossover_type "arithmetic": one random number per pair of parents (0.6.10). It does not use the crossover probability, so the
+#   parameters of the probability are not suggested with it;
+# - csr_adaptive_step: "adaptive_step" in candidate_solution_mutation_rate, the number of mutated decision variables that was successful
+#   before (0.6.9). It does not need the adaptive_step mutation, and its upper limit is percentage_of_mutation_decision_variables.
+# adaptive_step_diversity_lookback (0.6.8) is left out: it only changes the diversity target of adaptive_step, which lost in every group of the
+# 0.6.7 retune. In the gadapt_0610 study (rotated) the 12 best trials do use that target, so the lookback is an open question there.
+# None of them is a diversity rule: the rule of at least one diversity mutation is the one of full6. A configuration of full7 is the same
+# one in full8, with all of them off.
+# ---------------------------------------------------------------------------------------------------------------------------------------
+def _v8_parameters():
+    from dataclasses import replace
+
+    uses_probability = lambda c: c["crossover_type"] != "arithmetic"
+    adapts = lambda c: bool(c.get("co_cost_diversity") or c.get("co_columnar"))
+    changed = {
+        "percentage_of_mutation_decision_variables": lambda c: c["csr_random"] or c["csr_strict"] or c["csr_adaptive_step"],
+        "co_columnar": uses_probability,
+        "co_cost_diversity": uses_probability,
+        "co_fixed": lambda c: uses_probability(c) and adapts(c),
+        "crossover_probability": lambda c: uses_probability(c) and bool(c.get("co_fixed") or not adapts(c)),
+        "crossover_min_probability": lambda c: uses_probability(c) and adapts(c),
+        "crossover_max_probability": lambda c: uses_probability(c) and adapts(c),
+    }
+    out = []
+    for p in PARAMETERS_FULL7:
+        if p.name in changed:
+            p = replace(p, active_if=changed[p.name])
+        if p.name == "crossover_type":
+            p = replace(p, choices=(*p.choices, "arithmetic"))
+        if p.name == "population_size":
+            out.append(Parameter("learned_coordinates", "categorical", choices=BOOLEAN))
+            out.append(Parameter("learned_coordinates_probability", "float", 0.05, 1.0, active_if=lambda c: c["learned_coordinates"]))
+        out.append(p)
+        if p.name == "csr_strict":
+            out.append(Parameter("csr_adaptive_step", "categorical", choices=BOOLEAN))
+    return tuple(out)
+
+
+PARAMETERS_FULL8: tuple[Parameter, ...] = _v8_parameters()
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------------
 # The "dvdiv-pd" space (the user's rules of 21.12.2026, separable functions): full6 without adaptive_step, and with three diversity rules
 # that every configuration must use (dvdiv_pd_violation; a trial without them gets the penalty score and is not run):
 # - decision_variable_mutation: variable_columnar_diversity or cost_diversity, or both (random and normal_distribution optional);
@@ -595,12 +650,13 @@ def dvdiv_pd_violation(config: dict[str, Any]) -> Optional[str]:
 
 
 def is_v6_space(space: str) -> bool:
-    """Whether the space is full6, full7 or one of the diversity spaces derived from full6."""
-    return space in ("full6", "full7", "dvdiv-pd") or space in DIVERSITY_SPACES
+    """Whether the space is full6, full7, full8 or one of the diversity spaces derived from full6."""
+    return space in ("full6", "full7", "full8", "dvdiv-pd") or space in DIVERSITY_SPACES
 
 
 # rules of a search space that a trial must keep, beyond what GAdapt accepts (infeasibility); a trial that breaks one gets the penalty score
 SPACE_CONSTRAINTS: dict[str, Callable[[dict[str, Any]], Optional[str]]] = {"full6": diversity_violation, "full7": diversity_violation,
+                                                                       "full8": diversity_violation,
                                                                        "dvdiv-pd": dvdiv_pd_violation}
 
 
@@ -616,6 +672,7 @@ SEARCH_SPACES: dict[str, tuple[Parameter, ...]] = {"standard": PARAMETERS, "colu
                                                    "full5": PARAMETERS_FULL5,
                                                    "full6": PARAMETERS_FULL6,
                                                    "full7": PARAMETERS_FULL7,
+                                                   "full8": PARAMETERS_FULL8,
                                                    "dvdiv-pd": PARAMETERS_DVDIV_PD,
                                                    **DIVERSITY_SPACES}
 

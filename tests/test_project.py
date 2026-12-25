@@ -155,7 +155,7 @@ def test_comparison_variants_are_parsed_and_checked():
 def test_columnar_search_space_extends_the_standard_one_and_contains_the_baseline():
     from gadapt_hpo.search_space import PARAMETERS_COLUMNAR, SEARCH_SPACES
     from gadapt_hpo.search_space import DIVERSITY_SPACES
-    assert set(SEARCH_SPACES) == {"standard", "columnar", "full", "full2", "full3", "full4", "full5", "full6", "full7", "dvdiv-pd", *DIVERSITY_SPACES}
+    assert set(SEARCH_SPACES) == {"standard", "columnar", "full", "full2", "full3", "full4", "full5", "full6", "full7", "full8", "dvdiv-pd", *DIVERSITY_SPACES}
     standard = {p.name: p for p in PARAMETERS}
     for p in PARAMETERS_COLUMNAR:
         if p.kind == "categorical":
@@ -665,6 +665,37 @@ def test_full7_baseline_has_every_parameter_of_the_space():
     baseline = STRATEGIES["gadapt"].baseline_for("full7")
     assert {p.name for p in sp.PARAMETERS_FULL7} <= set(baseline)
     assert sp.gadapt_options(baseline) == sp.gadapt_options(sp.BASELINE_V5)
+
+
+def test_full8_space_adds_the_options_of_gadapt_0610():
+    import optuna
+    import gadapt_hpo.search_space as sp
+    from gadapt_hpo.strategies import STRATEGIES
+    strategy = STRATEGIES["gadapt"]
+    baseline = strategy.baseline_for("full8")
+    assert {p.name for p in sp.PARAMETERS_FULL8} <= set(baseline)
+    # a full7 configuration is the same one in full8: the new options are not passed
+    assert sp.gadapt_options(baseline) == sp.gadapt_options(sp.BASELINE_V5)
+    assert "learned_coordinates_probability" not in sp.gadapt_options(baseline)
+    on = sp.gadapt_options({**baseline, "learned_coordinates": True, "learned_coordinates_probability": 0.7, "csr_adaptive_step": True,
+                            "crossover_type": "arithmetic"})
+    assert on["learned_coordinates_probability"] == 0.7 and on["crossover"] == "arithmetic"
+    assert on["candidate_solution_mutation_rate"] == "variable_columnar_diversity, random, adaptive_step"
+    only = {**baseline, "csr_columnar": False, "csr_random": False, "csr_adaptive_step": True}
+    assert sp.infeasibility(only) is None and sp.gadapt_options(only)["candidate_solution_mutation_rate"] == "adaptive_step"
+    study = optuna.create_study(sampler=optuna.samplers.RandomSampler(seed=4))
+    probability = {"co_columnar", "co_cost_diversity", "co_fixed", "crossover_probability", "crossover_min_probability",
+                   "crossover_max_probability"}
+    seen = set()
+    for _ in range(200):
+        trial = study.ask()
+        config = sp.suggest(trial, "full8")
+        study.tell(trial, 0.0)
+        assert ("learned_coordinates_probability" in config) == config["learned_coordinates"]
+        assert config["crossover_type"] != "arithmetic" or not probability & set(config)
+        assert set(strategy.start_configuration(config, "full8")) == set(config)  # (the ends of the probability are put in order)
+        seen |= {config["crossover_type"], config["learned_coordinates"], config["csr_adaptive_step"]}
+    assert {"arithmetic", "blx", True, False} <= seen
 
 
 def test_dvdiv_pd_space_requires_its_three_diversity_rules_and_no_adaptive_step():
