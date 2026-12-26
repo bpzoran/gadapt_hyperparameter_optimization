@@ -272,6 +272,33 @@ every group uses at least two diversity rules, yet only dv_cost (separable) has 
 - Alternative measures (`scripts/measures.py`: columnar_linear, columnar_lookback, parent_structural_spread, parent_cost_rank) are not
   compared yet (`scripts/compare.py`; a 1-run smoke test only).
 
+### Diversity measures: rate, selection and step (2026-12-26)
+
+Can better parent / columnar / cost diversity measures, or another use of them, help convergence? `analysis/diversity_usage/` (gadapt 0.6.10,
+20 variables, 40,000 evaluations). Diff in mean log10 area gap, mean over the configurations; below 0 = better. Six configurations were used for
+screening, five others only in the confirmation (90 paired runs per rule on each set, new seeds). "Share" = mutated share of the offspring, limit 100 %.
+
+- **Two defects of parent diversity in the library** (0.6.10): (1) without a `cost_diversity` option the parent cost diversity is NaN for every offspring
+  (`_get_population_updater` does not cover `parent_diversity`); this holds for the `div-only-parent-selection+as` studies. (2) The structural diversity is
+  rounded to 8 decimals, so late in a run up to 91 % of the offspring count as "identical parents" (truly identical: ~0 % outside the default operators) and
+  `must_mutate_for_same_parents` mutates them past the limit. Fixing both changed no result measurably (three configurations, 15-30 runs each, p >= 0.09).
+- **Cost diversity is a range**: `average_difference` of sorted costs is (max - min) / (n - 1).
+- **How many are mutated**: the best constant share is 25-50 %; 0 % and 100 % are much worse. The library's rule reaches its limit early (74-89 % mutated on
+  average). Counting the cost range in decades (rate = decades lost since the first population / 16) beats it: -0.66 on the five unseen configurations
+  (p = 0.0008), -1.78 on the others. But against a constant share equal to its own average in the same runs: -0.07 (95 % -0.34 to +0.18, p = 0.2). So the gain is
+  the smaller amount of mutation, **not the timing**. Untuned, it is about as good as the tuned configurations (+0.12, -0.24 to +0.46), like a constant 50 % (+0.13).
+- **Which ones are mutated**: similar parents first, on top of the decades rate: +0.34 (+0.07 to +0.65; Wilcoxon p = 0.39), no gain. A probability per offspring from the
+  parents' distance / the population's spread against its matched constant: +0.15 (-0.16 to +0.49). In the coin-flip experiment, structurally similar parents gain more from mutation
+  in the default operators and pmrcol_as_non (+7 to +10 points), not in the other nine configurations; parents of similar *cost* gain less in all 12, so the two halves of
+  "parent_diversity" work against each other.
+- **Step**: a mutated offspring beats its better parent in 25 % of the cases early and 0.1 % late with a fixed step, 10-20 % with adaptive_step: this is why only the diversity
+  of the variable mutation pays off. The parents' distance or the population's spread as the step (ten variants) did not beat the cost diversity step (+0.29 to +1.78, screen only).
+- **In the library since (not released, 2026-12-26)**: the NaN is fixed; the rounding is replaced by an explicit tolerance of 5e-9; `population_mutation_rate_cost_decades` is a new opt-in.
+  Two corrections from its benchmark (new seeds): (1) in the *default* options the forced mutation of (nearly) identical parents helps: without it +0.47 separable (p = 0.00005), +0.08
+  non-separable (p = 0.003); with exactly identical parents only +0.37 / +0.11. This is the one positive result for parent diversity. (2) The decades rate against the tuned configurations:
+  +0.51 (+0.16 to +0.88), so not "about as good"; against the usual rate with a limit of 100 %: -0.95 (-1.30 to -0.58).
+- Limits: intervals of about +-0.3 orders, so smaller effects are not excluded; every configuration was tuned for the old measures; 2-3 runs per function and configuration.
+
 ## 2-variable campaign (2,000 evaluations per variable = 4,000 evaluations; started 2026-12-21)
 
 The user's rules: tune GAdapt (at least one diversity rule, no adaptive_step: space `full6-noas`, strategy `gadapt_noas`, gadapt
