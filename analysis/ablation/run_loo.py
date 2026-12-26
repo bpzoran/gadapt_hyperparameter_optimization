@@ -7,7 +7,7 @@ evaluation at which the best gap reached each level 1e2..1e-8. Analyze with anal
 
     PYTHONPATH=vendor/gadapt-0.6.7:. .venv/bin/python analysis/ablation/run_loo.py separable WORKERS OUT.json [RUNS]
     PYTHONPATH=vendor/gadapt-0.6.7:. .venv/bin/python analysis/ablation/run_loo.py nonseparable WORKERS OUT.json [RUNS]
-    PYTHONPATH=vendor/gadapt-0.6.10:. python analysis/ablation/run_loo.py rotated WORKERS OUT.json [RUNS]   # needs the full8 code
+    PYTHONPATH=vendor/gadapt-0.6.10:. .venv/bin/python analysis/ablation/run_loo.py rotated WORKERS OUT.json [RUNS]
 
 Run from the repository root (it reads results/<study>.db and the study's validation settings).
 """

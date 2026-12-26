@@ -36,8 +36,10 @@ kept for comparability).
   blend crossover, as decided on 2026-12-20) is the cross-library baseline the user intended, for fairness. PyGAD differs from GAdapt
   in more than diversity, so a win over PyGAD alone does not prove the rules help: say so whenever results are reported.
 - The winners of the `+as` spaces all use adaptive_step, so "rule+as vs control 1" measures the rule on top of adaptive_step, and
-  "dv rule / div-all vs control 2" the rule without it. The five single-rule spaces without adaptive_step exist in the code but were
-  declined for now; offer them again only if the analysis needs them.
+  "dv rule / div-all vs control 2" the rule without it.
+- **Decision of 2026-12-26:** the claim is argued from the tuned `_20d` winners, which combine diversity rules: the influence of each
+  rule on the final result (leave-one-out ablation, `analysis/ablation/run_loo.py`) and its usage among the best trials of the studies
+  where it was optional. One tuned study per rule is not needed; the single-rule studies without adaptive_step were stopped.
 
 ## Ablations (paired runs on common seeds)
 

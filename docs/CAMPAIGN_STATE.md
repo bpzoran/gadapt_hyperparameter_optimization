@@ -204,6 +204,62 @@ parent_diversity; columnar_selection = candidate_solution_mutation_selection wit
 - "Opposite" (columnar and parent diversity instead of cost diversity): -8.77, 50/50 solved, but reaches 1e-8 at 22 % of the budget
   against 14 % (p = 1e-10).
 
+### Influence of each diversity rule in the current `_20d` winners (leave-one-out; 2026-12-26)
+
+The user's decision (2026-12-26): the claim is argued from the tuned winners, which combine diversity rules, not from one tuned study
+per rule. The single-rule studies without adaptive_step were stopped (div-only-pmr_cost done in all three groups: -6.71 / -3.38 / -2.20
+against control 2's -7.19 / -3.26 / -2.02; div-only-pmr_columnar separable paused at 84 of 120 trials; the other three not started).
+
+Ablation (`analysis/ablation/run_loo.py`, `analyze_loo.py`; `results/loo_<group>_20d-2000.json`): each diversity rule of the winner
+switched back to random, nothing tuned again; also all of them, and adaptive_step replaced by random mutation as a reference (it is not a
+diversity rule). 30 paired runs per function (seed offset 777777, the study's shifts), 20 variables, 2,000 evaluations per variable.
+Diff = variant minus winner in mean log10 area gap (above 0: the rule helps); p = paired Wilcoxon over all runs, Holm over the variants.
+Separable and non-separable with gadapt 0.6.7, rotated with 0.6.10.
+
+| Winner | Variant | Diff | p | Runs reaching 1e-8 |
+|---|---|---|---|---|
+| Separable trial 303 (-9.00) | - dv cost diversity | **+7.37** | 9e-26 | 0 / 150 (winner 150) |
+| | - pmr cost diversity | +0.02 | 0.15 | 150 |
+| | - parent diversity selection | +0.00 | 0.87 | 150 |
+| | - all three | +7.39 | 9e-26 | 0 |
+| Non-separable trial 78 (-4.82) | - pmr cost diversity | -0.16 | 1 | 68 (winner 66) |
+| | - parent diversity selection | +0.01 | 1 | 65 |
+| | - columnar selection | +0.08 | 0.97 | 65 |
+| | - crossover columnar diversity (its range is 0.319-0.319) | -0.01 | 1 | 66 |
+| | - all four | +0.20 | 0.97 | 62 |
+| | - adaptive_step (reference) | **+4.49** | 4e-20 | 0 |
+| Rotated trial 90 (-3.60) | - pmr columnar diversity | +0.33 | 0.061 | 114 (winner 124) |
+| | - crossover columnar diversity | -0.09 | 0.0036 | 126 |
+| | - diversity target of adaptive_step | -0.01 | 0.075 | 124 |
+| | - all three | +0.05 | 0.0067 | 122 |
+| | - adaptive_step and its target (reference) | +0.14 | 0.0076 | 121 |
+
+- Separable: the cost diversity of the variable mutation is essential (as in the trial 196 ablation); the other two rules are neutral.
+- Non-separable: no diversity rule of trial 78 has a measurable effect, alone or together; its strength is adaptive_step.
+- Rotated: a trade-off, no net effect. Without the diversity rules the easy functions are reached a little faster (Sphere, Ackley about
+  -0.05, significant on every pair), Griewank is solved 30 of 30 times instead of 27, but Styblinski-Tang only 5 of 30 instead of 12 (raw
+  p 0.046). Without pmr_columnar alone: Styblinski-Tang 7 and Griewank 23 solved (+0.33 overall, p 0.061): suggestive, not significant.
+  The overall p of the rows with a small mean comes from the small, consistent gains on the easy functions. Even adaptive_step matters
+  little here (+0.14): the learned coordinates of gadapt 0.6.10 carry this configuration.
+
+Usage of each rule among the studies where it was optional (share of trials: top 10 / all completed / random start):
+
+| Rule | Separable (full6, 250 trials) | Non-separable (full7, 100) | Rotated (full8, 100) |
+|---|---|---|---|
+| pmr_cost | 100 / 93 / 64 % | 100 / 93 / 54 % | 0 / 21 / 70 % |
+| pmr_columnar | 0 / 13 / 58 % | 0 / 10 / 62 % | 100 / 62 / 50 % |
+| parent_selection | 0 / 48 / 64 % | 100 / 93 / 62 % | 0 / 12 / 70 % |
+| csr_columnar | 0 / 10 / 50 % | 0 / 11 / 15 % | 0 / 9 / 60 % |
+| columnar_selection | 100 / 80 / 69 % | 100 / 93 / 77 % | 0 / 12 / 60 % |
+| dv_cost | 100 / 84 / 25 % | 0 / 4 / 0 % | 0 / 5 / 20 % |
+| crossover by columnar diversity | 0 / 17 / 44 % | 90 / 82 / 46 % | 90 / 55 / 20 % |
+| crossover by cost diversity | 0 / 10 / 47 % | 0 / 9 / 31 % | 10 / 39 / 40 % |
+| diversity target of adaptive_step | (not in full6) | 0 / 12 / 31 % | 100 / 46 / 30 % |
+| adaptive_step (not a diversity rule) | 0 / 9 / 47 % | 100 / 91 / 77 % | 100 / 90 / 50 % |
+
+The usage shows what the search prefers (TPE concentrates on what worked), not cause; the ablation is the test. Every top-10 trial of
+every group uses at least two diversity rules, yet only dv_cost (separable) has a clear effect when switched off.
+
 ## 2-variable campaign (2,000 evaluations per variable = 4,000 evaluations; started 2026-12-21)
 
 The user's rules: tune GAdapt (at least one diversity rule, no adaptive_step: space `full6-noas`, strategy `gadapt_noas`, gadapt
@@ -377,6 +433,6 @@ configuration (gadapt-067 trial 91), the same with only the winner's target (0.0
 
 1. Cross-comparison: each diversity space's winner against tuned PyGAD random (blend) and both GAdapt controls, on fresh seeds, 25-30
    runs per function, paired Wilcoxon with Holm correction, plus ECDF / convergence plots.
-2. Offered, not yet asked for: leave-one-out ablations of the non-separable and rotated winners; studies of the crossover diversity
-   rules (co_columnar, co_cost_diversity; about +7 h); the five single-rule spaces without adaptive_step.
+2. Offered, not yet asked for: studies of the crossover diversity rules (co_columnar, co_cost_diversity; about +7 h). The leave-one-out
+   ablations of the three `_20d` winners are done (above); the single-rule studies without adaptive_step were stopped by the user.
 3. At the end, suggest making 2,000 the default `--evaluations_per_variable` in gadapt_experiments' run files (ask the user).

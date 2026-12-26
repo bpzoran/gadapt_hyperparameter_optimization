@@ -19,3 +19,5 @@ results/*
 !results/bbob_rotated_as3_20d-2000_holdout.json
 !results/bbob_rotated_as3_20d-2000_ablation.json
 !results/rotated_20d-2000_target_in_current.json
+# the leave-one-out ablations of the _20d winners
+!results/loo_*_20d-2000.json
