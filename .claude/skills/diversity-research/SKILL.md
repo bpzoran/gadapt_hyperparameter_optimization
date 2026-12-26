@@ -41,6 +41,9 @@ kept for comparability).
   rule on the final result (leave-one-out ablation, `analysis/ablation/run_loo.py`) and its usage among the best trials of the studies
   where it was optional. One tuned study per rule is not needed; the single-rule studies without adaptive_step were stopped.
 
+- **Why parent and columnar diversity look neutral**, and how to test better measures of them: the improve-diversity-measures skill
+  (traces of the measures during a run, alternative measures as patches, paired comparisons).
+
 ## Ablations (paired runs on common seeds)
 
 `analysis/ablation/` holds the scripts used so far: `run_div.py` (leave-one-out of the rules of a trial), `run_div2.py`/`run_div3.py`

@@ -260,6 +260,18 @@ Usage of each rule among the studies where it was optional (share of trials: top
 The usage shows what the search prefers (TPE concentrates on what worked), not cause; the ablation is the test. Every top-10 trial of
 every group uses at least two diversity rules, yet only dv_cost (separable) has a clear effect when switched off.
 
+### Traces of the parent and columnar diversity measures (2026-12-26; skill improve-diversity-measures)
+
+`.claude/skills/improve-diversity-measures/scripts/trace.py`, 1-2 runs per function, seed offset 555555:
+- Non-separable trial 78 (population 11) and separable trial 303 (population 14): all three measures (columnar, parent structural, parent
+  cost) fall below 0.01 within the first 1 % of the budget; parent structural diversity is exactly 0 for every candidate solution after
+  10 % (Griewank) or 50 % (Rastrigin). Both make 1-2 offspring per generation and mutate 94-100 % of them, so the parent diversity selection
+  has no choice to make: this explains its neutral ablations.
+- Rotated trial 90 (population 185, about 60 offspring per generation, 75-78 % mutated): columnar diversity falls below 0.01 at about 20 %
+  of the budget; the saturation resets make it jump back.
+- Alternative measures (`scripts/measures.py`: columnar_linear, columnar_lookback, parent_structural_spread, parent_cost_rank) are not
+  compared yet (`scripts/compare.py`; a 1-run smoke test only).
+
 ## 2-variable campaign (2,000 evaluations per variable = 4,000 evaluations; started 2026-12-21)
 
 The user's rules: tune GAdapt (at least one diversity rule, no adaptive_step: space `full6-noas`, strategy `gadapt_noas`, gadapt
