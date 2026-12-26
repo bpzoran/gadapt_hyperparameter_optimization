@@ -91,6 +91,8 @@ class Strategy:
         if space in search_space.DIVERSITY_SPACES:
             return search_space.diversity_baseline(space)
         if space in ("full4", "full5") or search_space.is_v6_space(space):
+            if space == "as3":
+                return search_space.BASELINE_AS3
             if space == "full7":  # with the options of gadapt 0.6.7 off
                 return {**search_space.BASELINE_V5, **search_space.V7_BASELINE_ONLY}
             if space == "full8":  # and with the ones of gadapt 0.6.9 and 0.6.10 off

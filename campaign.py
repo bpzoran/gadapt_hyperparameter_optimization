@@ -46,6 +46,11 @@ NONSEPARABLE = ["rosenbrock", "ackley", "griewank", "schwefel_1_2", "expanded_sc
 GROUPS = [("separable", "separable", SEPARABLE, "shifted", 8),
           ("nonseparable", "nonseparable", NONSEPARABLE, "shifted", 8),
           ("rotated", "all", SEPARABLE + NONSEPARABLE, "shifted_rotated", 4)]
+# The rotated functions of BBOB (COCO; gadapt_hpo/benchmarks/bbob.py). Not one of the campaign's three groups: only for the strategies of
+# GROUPS_OF that name it. The functions bring their own shifts and rotations (transform "none")
+BBOB_GROUP = ("bbob_rotated", "rotated", [f"bbob_f{i}" for i in (6, 7, *range(9, 20), *range(21, 25))], "none", 4)
+# group -> instances (default 4). BBOB: the 4 (8) runs of a trial use the instances 101-104 (101-108), the 10 runs of a validation 101-110
+INSTANCES = {"bbob_rotated": 10}
 # strategy -> trials, random start trials, search space
 STRATEGIES = {"gadapt": (250, 40, "full6"), "pygad_random": (200, 30, "native"), "pygad_adaptive": (200, 30, "native"),
               "cmaes": (100, 20, "standard"), "scipy_de": (150, 30, "standard"),
@@ -59,13 +64,21 @@ STRATEGIES = {"gadapt": (250, 40, "full6"), "pygad_random": (200, 30, "native"),
               # the population mutation rate and parent_diversity in the selection (the dvdiv-pd space); a deeper search
               "gadapt_dvdiv": (400, 40, "dvdiv-pd"),
               # GAdapt without adaptive_step, at least one diversity rule (the 2-variable campaign)
-              "gadapt_noas": (250, 40, "full6-noas")}
+              "gadapt_noas": (250, 40, "full6-noas"),
+              # GAdapt on the rotated BBOB functions
+              "gadapt_bbob": (250, 40, "full6"),
+              # the same with adaptive_step required in the rate, the selection and the mutator of the decision variables (gadapt 0.6.9)
+              "gadapt_bbob_as3": (250, 40, "as3")}
 # strategy -> (the strategy of gadapt_hpo, the vendored gadapt it runs with)
 VENDORS = {"gadapt_067": ("gadapt", "gadapt-0.6.7"), "gadapt_0610": ("gadapt", "gadapt-0.6.10"),
-           "gadapt_dvdiv": ("gadapt", "gadapt-0.6.7"), "gadapt_noas": ("gadapt", "gadapt-0.6.7")}
+           "gadapt_dvdiv": ("gadapt", "gadapt-0.6.7"), "gadapt_noas": ("gadapt", "gadapt-0.6.7"),
+           "gadapt_bbob": ("gadapt", "gadapt-0.6.7"), "gadapt_bbob_as3": ("gadapt", "gadapt-0.6.9")}
 # strategy -> the groups it tunes (default: all three) and how many of its best trials are validated (default 3)
-GROUPS_OF = {"gadapt_dvdiv": ("separable",), "gadapt_0610": ("rotated",)}
-VALIDATE_TOP = {"gadapt_dvdiv": 5}
+GROUPS_OF = {"gadapt_dvdiv": ("separable",), "gadapt_0610": ("rotated",), "gadapt_bbob": ("bbob_rotated",),
+             "gadapt_bbob_as3": ("bbob_rotated",)}
+VALIDATE_TOP = {"gadapt_dvdiv": 5, "gadapt_bbob": 5, "gadapt_bbob_as3": 5}
+# strategy -> runs per function and trial, when not the ones of its group (4 were noisy on BBOB, above all f21)
+RUNS_OF = {"gadapt_bbob_as3": 8}
 # number of variables -> (runs per function and trial x, trials and random start trials x, validation runs, validated top trials), for a
 # deeper campaign; none now (the 2-variable campaign uses the 20-variable depth: the user's choice of 21.12.2026)
 DEPTH: dict[int, tuple[int, int, int, int]] = {}
@@ -94,8 +107,8 @@ def say(text: str) -> None:
     print(f"{datetime.now():%d.%m %H:%M} {text}", flush=True)
 
 
-def budget(scoring: str) -> list[str]:
-    return ["--evaluations-per-variable", "2000", "--dimensions", str(DIMS), "--instances", "4", "--scoring", scoring]
+def budget(scoring: str, instances: int = 4) -> list[str]:
+    return ["--evaluations-per-variable", "2000", "--dimensions", str(DIMS), "--instances", str(instances), "--scoring", scoring]
 
 
 def remaining(study: str, target: int) -> int:
@@ -196,14 +209,15 @@ def tune(strategy: str, scoring: str, blend: bool, groups: list[str] | None = No
         if not strategy.startswith("pygad_"):
             sys.exit("--blend is for pygad_random and pygad_adaptive only")
         space, variant, warm_key = "standard", "-blend", "warm_starts_blend"
-    for group, label, functions, transform, runs in GROUPS:
-        if group not in GROUPS_OF.get(strategy, (group,)) or (groups and group not in groups):
+    for group, label, functions, transform, runs in [*GROUPS, BBOB_GROUP]:
+        if group not in GROUPS_OF.get(strategy, tuple(g[0] for g in GROUPS)) or (groups and group not in groups):
             continue
+        runs = RUNS_OF.get(strategy, runs)
         study = f"{strategy.replace('_', '-')}-{label}-{DIMS}d-2000-{transform.replace('_', '-')}{variant}-{scoring}"
         entry = _study_entry(strategy, group)
         enqueue = [a for c in entry[warm_key] for a in ("--enqueue", json.dumps(c))]
         extras = [a for k, v in entry["extras"].items() for a in ("--extra", f"{k}={json.dumps(v)}")]
-        step(study, ["--strategy", hpo_strategy, "--search-space", space, *budget(scoring), "--functions", *functions,
+        step(study, ["--strategy", hpo_strategy, "--search-space", space, *budget(scoring, INSTANCES.get(group, 4)), "--functions", *functions,
                      "--function-transform", transform, "--runs-per-problem", str(runs * runs_x), "--startup-trials", str(startup), *enqueue],
              trials, extras, top, validation_runs)
     suffix = "_area" if scoring == "area" else ""

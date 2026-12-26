@@ -135,13 +135,14 @@ def _task(args) -> tuple[str, Optional[float], Optional[str]]:
     problem = get_problem(problem_name)
     try:
         cost_function = problem.cost_function(settings.function_transform, run_index % settings.instances)
+        optimum = problem.optimum_of(cost_function)
         budget = settings.budget(problem.number_of_variables)
         scoring = getattr(settings, "scoring", "gap")
         if scoring in ("target", "area"):
-            cost_function = TargetRecorder(cost_function, problem.optimum)
+            cost_function = TargetRecorder(cost_function, optimum)
         best = get_strategy(settings.strategy).run(config, cost_function, problem.bounds, budget,
                                                    run_seed(settings, seed_offset, problem_index, run_index))
-        gap = best - problem.optimum
+        gap = best - optimum
         if scoring == "target":
             gap = target_gap(gap, cost_function.hit, budget)
         elif scoring == "area":

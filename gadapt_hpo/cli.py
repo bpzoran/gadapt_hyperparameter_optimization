@@ -25,7 +25,8 @@ def add_settings_arguments(parser: argparse.ArgumentParser) -> None:
     group.add_argument("--dimensions", type=int, nargs="+", default=list(d.dimensions),
                        help=f"numbers of variables of the scalable functions, at most {MAX_DIMENSION} (default {' '.join(map(str, d.dimensions))})")
     group.add_argument("--functions", nargs="+", default=None, metavar="KEY",
-                       help="only these benchmark functions (default: all; see 'problems')")
+                       help="only these benchmark functions (default: all but the BBOB ones; see 'problems'); bbob_f1 ... bbob_f24: the "
+                            "functions of COCO, which have their own instances (--function-transform does not apply)")
     group.add_argument("--function-transform", choices=FUNCTION_TRANSFORMS, default=d.function_transform,
                        help=f"transformation of the scalable functions (default {d.function_transform})")
     group.add_argument("--runs-per-problem", type=int, default=d.runs_per_problem,
@@ -75,7 +76,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--search-space", choices=sorted([*SEARCH_SPACES, "native"]), default="standard",
                    help="standard (default), columnar (more ways to use variable_columnar_diversity), full (every GAdapt option that can change the "
                         "result, with every operator of the option strings on or off), or full2 (full for gadapt 0.5.7: with "
-                        "saturation_to_reset, and some ranges widened), or full3 (full2 for gadapt 0.5.8: with the blx crossover and its alpha), or full4 (gadapt 0.6.0: separate rate and selection parameters of the mutation), or full5 (full4 for gadapt 0.6.2: with the adaptive_step mutation of the decision variables), or full6 (full5 with at least one diversity mutation rule, adaptive_step on its own, and only the parameters that matter), or full7 (full6 for gadapt 0.6.7: with adaptive_step_min_success_rate and the adaptive_step selection of the decision variables), or full8 (full7 for gadapt 0.6.10: with learned_coordinates_probability, the arithmetic crossover and the adaptive_step rate of the decision variables), or dvdiv-pd (full6 without adaptive_step, with a diversity rule required in decision_variable_mutation and population_mutation_rate and parent_diversity in population_mutation_selection), or full6-noas (full6 without adaptive_step), or a diversity space derived from full6 (div-none, div-only-RULE, div-all; the suffix +as also tunes adaptive_step), or native (PyGAD: only the crossovers of PyGAD itself); chosen when the study is created")
+                        "saturation_to_reset, and some ranges widened), or full3 (full2 for gadapt 0.5.8: with the blx crossover and its alpha), or full4 (gadapt 0.6.0: separate rate and selection parameters of the mutation), or full5 (full4 for gadapt 0.6.2: with the adaptive_step mutation of the decision variables), or full6 (full5 with at least one diversity mutation rule, adaptive_step on its own, and only the parameters that matter), or full7 (full6 for gadapt 0.6.7: with adaptive_step_min_success_rate and the adaptive_step selection of the decision variables), or full8 (full7 for gadapt 0.6.10: with learned_coordinates_probability, the arithmetic crossover and the adaptive_step rate of the decision variables), or dvdiv-pd (full6 without adaptive_step, with a diversity rule required in decision_variable_mutation and population_mutation_rate and parent_diversity in population_mutation_selection), or full6-noas (full6 without adaptive_step), or as3 (gadapt 0.6.9: adaptive_step required in the rate and the selection of the decision variables and in their mutation, no diversity rule required), or a diversity space derived from full6 (div-none, div-only-RULE, div-all; the suffix +as also tunes adaptive_step), or native (PyGAD: only the crossovers of PyGAD itself); chosen when the study is created")
     p.add_argument("--enqueue", action="append", default=[], metavar="JSON",
                    help="a configuration (JSON, the parameters it changes from the baseline) that the new study tries right after the "
                         "baseline; repeatable. Only when the study is created")
@@ -145,7 +146,8 @@ def main(argv: list[str] | None = None) -> int:
         settings = settings_from(args)
         print(f"{'problem':<42s} {'variables':>9s} {'budget':>9s} {'f*':>14s}")
         for problem in problems_for(settings):
-            print(f"{problem.name:<42s} {problem.number_of_variables:9d} {settings.budget(problem.number_of_variables):9d} {problem.optimum:14.6g}")
+            optimum = "per instance" if problem.benchmark.bbob_function is not None else f"{problem.optimum:.6g}"
+            print(f"{problem.name:<42s} {problem.number_of_variables:9d} {settings.budget(problem.number_of_variables):9d} {optimum:>14s}")
         return 0
 
     from gadapt_hpo import optimizer, reporting

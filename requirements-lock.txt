@@ -1,6 +1,7 @@
 alembic==1.20.1
 cloudpickle==3.1.3
 cmaes==0.13.1
+coco-experiment==2.8.4
 colorlog==6.12.0
 gadapt @ file:///private/tmp/claude-501/-Users-zoranjankovic-Dev-my-projects-gadapt-experiments-project-gadapt-experiments/99ff72cc-1272-4e1a-ac48-0263295d8ac0/scratchpad/g058/gadapt-0.5.8.tar.gz#sha256=4a281e9488eaf7b82adcafff68dbcad5baf7dc41d24d414f7b07fd165911b06d
 iniconfig==2.3.1

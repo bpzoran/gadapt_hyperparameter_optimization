@@ -14,6 +14,7 @@ dependencies = [
     "scipy",
     "optuna>=4.0",
     "cmaes",           # CMA-ES, the second strategy whose hyperparameters can be optimized (--strategy cmaes)
+    "coco-experiment==2.8.4",  # the BBOB functions of COCO (functions bbob_f1 ... bbob_f24), the version of gadapt_experiments
     "pygad==3.5.0",    # PyGAD with random or adaptive mutation (--strategy pygad_random, pygad_adaptive), as in gadapt_experiments
 ]
 

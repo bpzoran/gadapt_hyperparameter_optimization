@@ -1,6 +1,6 @@
 # State of the 20-variable, 2,000-evaluations-per-variable tuning campaign
 
-Last updated 2026-12-20. This file is the hand-off between computers: what was decided, what has run, what the results are and what is
+Last updated 2026-12-25. This file is the hand-off between computers: what was decided, what has run, what the results are and what is
 left. The skills in `.claude/skills/` describe how to do the work; this file says where it stands. Update it whenever a step finishes.
 
 ## The two goals
@@ -261,6 +261,117 @@ evaluations (a RuntimeError of the budget check, not a fault of the configuratio
 
 Note: the separable "auto before" extra of SciPy DE is the earlier 50-variable winner, not exactly separable_functions.py (same
 popsize 1 and strategy); the non-separable and rotated extras were rebuilt from the experiments files before those studies validated.
+
+## GAdapt on the rotated BBOB functions (20 variables, 2,000 evaluations per variable; started 2026-12-23)
+
+Asked by the user: optimize GAdapt for the rotated functions at 20 variables with the BBOB library (coco-experiment 2.8.4, as in
+gadapt_experiments). Run: `campaign.py tune gadapt_bbob`; study `gadapt-bbob-rotated-20d-2000-none-area`. GAdapt only, gadapt 0.6.7,
+space full6, area scoring, 250 trials (40 random), top 5 validated.
+
+- Functions: the 17 BBOB functions whose variables are all coupled by a rotation: f6, f7, f9-f19, f21-f24. f1-f5 are separable; f8
+  Rosenbrock and f20 Schwefel are not rotated (only neighbouring variables interact; checked numerically, a test covers it).
+- Instances: a trial makes 4 runs per function (BBOB instances 101-104), the validation 10 (101-110). The instances 1-15, which
+  bbob_experiment.py reports, stay unseen: `analysis/bbob/holdout.py` tests the validated winner on them against the current files.
+- Raw BBOB costs: f_opt differs per instance and is not subtracted, since the cost diversity rules may react to the scale of the costs.
+- Warm starts: gadapt-067 rotated trials 91, 119, 72; gadapt-067 non-separable 78, 245; the 10,000/variable rotated trial 71; div-all 115.
+  Extras: the current rotated and non-separable `_20d` files (trials 91 and 78).
+- full6 counts adaptive_step as a diversity rule: check that the winner has another one before applying it.
+- Scores are not comparable with the other rotated group (other functions).
+
+Status: finished 2026-12-23 (250 trials, validated, held-out test). Not applied to gadapt_experiments: no difference from the current
+rotated `_20d` file was found. Mean log10 area gap over the 17 functions, lower is better:
+
+| Configuration | Validation (101-110) | Held out (1-15) | Winner better / worse, held out | Holm p, held out |
+|---|---|---|---|---|
+| Winner (trial 149) | 0.311 | 0.433 | | |
+| Current rotated `_20d` (gadapt-067 trial 91) | 0.337 | 0.471 | 8 / 9 | 1.00 |
+| Current non-separable `_20d` (gadapt-067 trial 78) | 0.603 | 0.588 | 11 / 6 | 0.57 |
+| Baseline | 0.777 | not run | | |
+
+- Winner minus current rotated, held out: -0.038, 95% bootstrap interval over the instances -0.18 to +0.10. Its search score was 0.188.
+- The winner has a genuine diversity rule (pmr_columnar), like trial 91, and is close to it otherwise: population 82 instead of 111,
+  1.8% of the variables mutated instead of 5%, saturation reset at 50 instead of 2,078.
+- In both the validation and the held-out test the non-separable file is better than the two rotated configurations on f6, f9, f10 and
+  f14 and worse on f7, f11, f13, f15, f17, f18, f19 and f24. One configuration for all 17 functions is a compromise between the two kinds.
+
+## GAdapt 0.6.9 with three mandatory adaptive steps on the rotated BBOB functions (space as3; started 2026-12-25)
+
+gadapt 0.6.9 (vendored; also in gadapt_experiments' requirements.txt) adds "adaptive_step" to candidate_solution_mutation_rate: a candidate
+solution that beat its better parent remembers how many of its decision variables were mutated and its offspring mutate as many; after 5
+failures in a row, or without a success yet, the number is random, with a chance proportional to 1/k^2. It learns from success, so it is not a
+diversity rule, and it does not need the adaptive_step mutator. Without it seeded runs of trial 149, trial 91 and trial 78 are identical on
+0.6.7 and 0.6.9 (one function, 10,000 evaluations).
+
+Asked by the user: retune with adaptive_step mandatory in candidate_solution_mutation_rate, candidate_solution_mutation_selection and
+decision_variable_mutation; other values may be combined with it; diversity rules allowed, not required; one configuration for the 17
+functions; 8 runs per function and trial; the diversity-driven target of adaptive_step (min_success_rate, lookback of 0.6.8) in the search.
+Run: `campaign.py tune gadapt_bbob_as3`; study `gadapt-bbob-as3-rotated-20d-2000-none-area`; 250 trials (40 random), top 5 validated.
+
+- percentage_of_mutation_decision_variables is 10-100% here: the best trials of the full6 BBOB study use a limit of 1 of 20 variables, with
+  which the adaptive_step rate can only mutate exactly 1. The space can therefore not contain those configurations.
+- Trials use the BBOB instances 101-108, the validation 101-110. Held-out test on 201-230 (1-15 were used for the full6 study):
+  `PYTHONPATH=vendor/gadapt-0.6.9:. .venv/bin/python analysis/bbob/holdout.py as3`.
+- Warm starts: trials 91, 149, 188, 50 and 78 with the three adaptive steps; trial 149 also with the selection on its own, with random in the
+  rate, with the diversity target 0.05, and with the target and a lookback of 50. The baseline (trial 0) is the gadapt default with the three
+  adaptive steps. Extras: trials 91 and 78 (the current `_20d` files) and 149, unchanged.
+- Screening before the study (4 runs per function): the options switched on in trials 91 and 149 changed the score by -0.42 to +0.18, nearly
+  all of it from f21; without f21 by -0.02 to +0.07. No evidence that they help or hurt.
+- Search scores are not comparable with the full6 BBOB study (8 runs instead of 4).
+
+Status: finished 2026-12-25 (250 trials, validated, held-out test, ablation, test in the current file). Not applied to
+gadapt_experiments; recommendation: keep the current rotated `_20d` file (see the last test).
+Later (2026-12-25, on another computer) the rotated `_20d` file was replaced by trial 90 of the full8 study (gadapt 0.6.10, see the
+full8 section above); the comparisons in this section and the previous one are with trial 91, the file before it.
+Mean log10 area gap over the 17 functions, lower is better; differences are winner minus the other, with a 95% bootstrap interval over the
+30 instances:
+
+| Configuration | Validation (101-110) | Held out (201-230) | Winner's difference, held out | Better / worse | Holm p |
+|---|---|---|---|---|---|
+| Winner (trial 236; the best of the top 5 in the validation) | 0.125 | 0.192 | | | |
+| Previous BBOB winner (gadapt-bbob trial 149) | 0.311 | 0.336 | -0.143 (-0.267 to -0.021) | 9 / 8 | 0.26 |
+| Current rotated `_20d` (gadapt-067 trial 91) | 0.337 | 0.354 | -0.162 (-0.279 to -0.042) | 9 / 8 | 0.49 |
+| Current non-separable `_20d` (gadapt-067 trial 78) | 0.603 | 0.734 | -0.542 (-0.653 to -0.438) | 13 / 4 | 0.05 |
+| Baseline | 0.777 | not run | | | |
+
+- Against the current rotated file two functions dominate: f6 (-4.39) and f21 (+2.82; gap below 1e-4 in 2 of 30 runs instead of 12).
+  Without f6 the difference is +0.103 (-0.015 to +0.224), without f6 and f21 -0.078 (-0.142 to -0.016). Per function (Wilcoxon over the
+  instances, Holm over the 17) the winner is better on f6, f10, f14, f16, f19 and f23, worse on f11 and f15.
+- The 10 best trials all use the adaptive_step rate alone (limit about 50-80%), the selection "random, adaptive_step", the diversity-driven
+  target (min_success_rate about 0.013-0.018), the lookback, and pmr_columnar.
+
+Ablation of the winner (`analysis/bbob/ablation_as3.py`, `results/bbob_rotated_as3_20d-2000_ablation.json`): one option changed, the same
+instances and seeds, nothing tuned again. Difference = variant minus winner; above 0 the option helps:
+
+| Change | Difference (95% interval) | f6 | Without f6 and f21 | Worse / better | Holm p |
+|---|---|---|---|---|---|
+| Rate: random, same limit (65.8%) | +0.462 (+0.353 to +0.573) | +5.55 | +0.174 | 15 / 2 | 0.016 |
+| Rate: always 1 variable (random, limit 5%) | +0.055 (-0.041 to +0.162) | +0.16 | +0.030 | 10 / 7 | 0.58 |
+| Selection: random only | -0.028 (-0.103 to +0.045) | -0.42 | +0.017 | 5 / 12 | 0.57 |
+| Mutator and selection: random | +0.637 (+0.550 to +0.726) | +5.31 | +0.348 | 14 / 3 | 0.009 |
+| No diversity target (and no lookback) | +0.327 (+0.230 to +0.417) | +4.17 | +0.159 | 15 / 2 | 0.023 |
+| Target without lookback | +0.333 (+0.296 to +0.370) | +4.22 | +0.091 | 14 / 3 | 0.027 |
+| No columnar mutation rate (pmr_columnar) | +0.031 (-0.077 to +0.130) | +0.14 | +0.024 | 10 / 7 | 0.57 |
+
+- The adaptive_step rate is much better than a random number of variables with the same wide limit, but no difference was found from always
+  mutating 1 variable. The adaptive_step selection shows no effect here.
+- What helps is the adaptive_step mutator with the diversity-driven target and its lookback together, mostly on f6. That target follows the
+  cost diversity, so it is evidence for a diversity-driven option. The genuine diversity rule pmr_columnar shows no clear effect here.
+- No single option explains the loss on f21.
+
+Test in the current rotated file (`analysis/bbob/target_in_current.py`, `results/rotated_20d-2000_target_in_current.json`): the current
+configuration (gadapt-067 trial 91), the same with only the winner's target (0.0137) and lookback (117) added, and the winner; gadapt 0.6.9,
+30 paired runs per function on new instances. "Added against current" was the comparison chosen before the run:
+
+| Functions | Current | Current + target + lookback | Winner | Added - current | Winner - current |
+|---|---|---|---|---|---|
+| 17 rotated BBOB (301-330) | 0.358 | 0.349 | 0.139 | -0.010 (-0.059 to +0.042), 12 / 5 | -0.220 (-0.316 to -0.121), 10 / 7 |
+| 10 of gadapt_experiments, shifted and rotated | -2.114 | -1.336 | -1.328 | +0.778 (+0.621 to +0.941), 6 / 4 | +0.786 (+0.631 to +0.937), 4 / 6 |
+
+- The two options do not improve the current configuration on BBOB (f6 gets a little worse: +0.25) and make it worse on the project's own
+  functions: Sphere, Ackley and Griewank reach 1e-8 in 0 of 30 runs instead of 30, 11 and 23. Their benefit in the ablation belongs to the
+  winner's configuration, it does not carry over.
+- The winner keeps its better BBOB mean, again mostly f6 (-4.69), but on the project's own functions it is much worse on Levy (+4.29),
+  Griewank (+2.79) and Styblinski-Tang (+2.31), and better on Schwefel 1.2 (-1.92) and slightly on Ackley and Sphere.
 
 ## Left to do
 

@@ -11,7 +11,7 @@ from scipy.stats import wilcoxon
 
 from gadapt_hpo.evaluation import Evaluator
 from gadapt_hpo.optimizer import load_settings, strategy_library
-from gadapt_hpo.search_space import is_full_space
+from gadapt_hpo.search_space import complete_v5, is_full_space, is_v6_space
 from gadapt_hpo.strategies import get_strategy
 
 # the seeds of a validation are far from the ones of the trials (the seed offset of a trial is its number)
@@ -49,7 +49,8 @@ def format_config(config: dict[str, Any], strategy: str = "gadapt", space: str =
     strategy = get_strategy(strategy)
     if space not in strategy.spaces:
         space = "standard"
-    config = strategy.complete(config) if is_full_space(space) else config
+    # complete_v5: with the options that a configuration of an earlier space (a validated extra) does not name, at their off values
+    config = complete_v5(config) if is_v6_space(space) else strategy.complete(config) if is_full_space(space) else config
     baseline = strategy.baseline_for(space)
     parameters = [p for p in strategy.parameters(space) if p.active_if is None or p.active_if(config)]
     width = max(len(p.name) for p in parameters)

@@ -13,3 +13,9 @@ results/*
 !results/*_validation.json
 !results/*20d-2000*.db
 !results/*-2d-2000*.db
+
+# the held-out tests of the BBOB studies
+!results/bbob_rotated_20d-2000_holdout.json
+!results/bbob_rotated_as3_20d-2000_holdout.json
+!results/bbob_rotated_as3_20d-2000_ablation.json
+!results/rotated_20d-2000_target_in_current.json

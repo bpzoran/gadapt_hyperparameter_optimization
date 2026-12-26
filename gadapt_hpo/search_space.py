@@ -311,6 +311,8 @@ BASELINE_V4: dict[str, Any] = {
 V5_BASELINE_ONLY: dict[str, Any] = dict(dv_adaptive_step=False, adaptive_step_random_probability=0.25)
 # the parameters of the full7 space (gadapt 0.6.7), off in every other space; see the full7 section below
 V7_BASELINE_ONLY: dict[str, Any] = dict(as_diversity_target=False, adaptive_step_min_success_rate=0.05, csm_adaptive_step=False)
+# the parameters of the as3 space (gadapt 0.6.8 and 0.6.9), off in every other space; see the as3 section below
+AS3_BASELINE_ONLY: dict[str, Any] = dict(csr_adaptive_step=False, as_diversity_lookback=False, adaptive_step_diversity_lookback=50)
 # the parameters of the full8 space (gadapt 0.6.10), off in every other space; see the full8 section below
 V8_BASELINE_ONLY: dict[str, Any] = dict(learned_coordinates=False, learned_coordinates_probability=0.5, csr_adaptive_step=False)
 DV_FLAGS_WITHOUT_ADAPTIVE_STEP = ("dv_columnar", "dv_cost_diversity", "dv_random", "dv_normal_distribution")
@@ -335,17 +337,18 @@ BASELINE_V5: dict[str, Any] = {**BASELINE_V4, **V5_BASELINE_ONLY}
 
 
 def complete_v5(config: dict[str, Any]) -> dict[str, Any]:
-    return {**V5_BASELINE_ONLY, **V7_BASELINE_ONLY, **V8_BASELINE_ONLY, **complete_v4(config)}
+    return {**V5_BASELINE_ONLY, **V7_BASELINE_ONLY, **AS3_BASELINE_ONLY, **V8_BASELINE_ONLY, **complete_v4(config)}
 
 
 def is_v4(config: dict[str, Any]) -> bool:
     """Whether the configuration uses the separate rate and selection parameters of the full4 and full5 spaces."""
-    return any(name in _V4_ONLY_NAMES or name in V5_BASELINE_ONLY or name in V7_BASELINE_ONLY or name in V8_BASELINE_ONLY
+    return any(name in _V4_ONLY_NAMES or name in V5_BASELINE_ONLY or name in V7_BASELINE_ONLY or name in AS3_BASELINE_ONLY
+               or name in V8_BASELINE_ONLY
                for name in config)
 
 
 def complete_v4(config: dict[str, Any]) -> dict[str, Any]:
-    unknown = set(config) - set(V4_PARAMETER_NAMES) - set(V5_BASELINE_ONLY) - set(V7_BASELINE_ONLY) - set(V8_BASELINE_ONLY)
+    unknown = set(config) - set(V4_PARAMETER_NAMES) - set(V5_BASELINE_ONLY) - set(V7_BASELINE_ONLY) - set(AS3_BASELINE_ONLY) - set(V8_BASELINE_ONLY)
     if unknown:
         raise ValueError(f"unknown parameters: {', '.join(sorted(unknown))}")
     c = {**BASELINE_V4, **config}
@@ -372,6 +375,9 @@ def _v4_options(c: dict[str, Any]) -> dict[str, Any]:
     options["crossover_probability_method"] = ", ".join(token for flag, token in OPERATORS["crossover"] if c[flag]) or "fixed"
     if c["parent_pool"] != "survivors":
         options["parent_pool"] = c["parent_pool"]
+    if c.get("csr_adaptive_step"):  # gadapt 0.6.9; it does not need the adaptive_step mutation of the decision variables
+        rate = options["candidate_solution_mutation_rate"]
+        options["candidate_solution_mutation_rate"] = ", ".join(filter(None, (rate, "adaptive_step")))
     if c.get("dv_adaptive_step"):
         options["decision_variable_mutation"] = ", ".join(filter(None, (options["decision_variable_mutation"], "adaptive_step")))
         options["adaptive_step_random_probability"] = float(c.get("adaptive_step_random_probability",
@@ -379,12 +385,11 @@ def _v4_options(c: dict[str, Any]) -> dict[str, Any]:
         # the options of gadapt 0.6.7 (full7), passed only when they are on, so that the other configurations run with earlier releases
         if c.get("as_diversity_target"):
             options["adaptive_step_min_success_rate"] = float(c["adaptive_step_min_success_rate"])
+            if c.get("as_diversity_lookback"):  # gadapt 0.6.8
+                options["adaptive_step_diversity_lookback"] = int(c["adaptive_step_diversity_lookback"])
         if c.get("csm_adaptive_step"):
             options["candidate_solution_mutation_selection"] = f"{options['candidate_solution_mutation_selection']}, adaptive_step"
-    # the options of gadapt 0.6.9 and 0.6.10 (full8), passed only when they are on
-    if c.get("csr_adaptive_step"):
-        options["candidate_solution_mutation_rate"] = ", ".join(
-            filter(None, (options["candidate_solution_mutation_rate"], "adaptive_step")))
+    # the option of gadapt 0.6.10 (full8), passed only when it is on (csr_adaptive_step, of 0.6.9, is above)
     if c.get("learned_coordinates"):
         options["learned_coordinates_probability"] = float(c.get("learned_coordinates_probability",
                                                                  V8_BASELINE_ONLY["learned_coordinates_probability"]))
@@ -663,16 +668,83 @@ def full6_noas_violation(config: dict[str, Any]) -> Optional[str]:
     return diversity_violation(config)
 
 
+# ---------------------------------------------------------------------------------------------------------------------------------------
+# The "as3" space, for gadapt >= 0.6.9 (the user's rules of 25.12.2026, rotated BBOB functions): adaptive_step is mandatory in
+# candidate_solution_mutation_rate (new in 0.6.9), candidate_solution_mutation_selection and decision_variable_mutation, and every other
+# value of these options may be combined with it. Everything else is full6, except:
+# - no diversity rule is required (as3_violation checks only the three adaptive steps);
+# - the other mutators of the decision variables are suggested with adaptive_step (full6 uses it on its own);
+# - candidate_solution_mutation_selection is one categorical whose choices all contain adaptive_step (csm_adaptive_step of full7 is not used);
+# - percentage_of_mutation_decision_variables, the upper limit of the adaptive_step rate too, starts at 10%, 2 of 20 variables: with a
+#   limit of 1 variable the adaptive_step rate can only ever mutate exactly 1, so it would do nothing;
+# - the diversity-driven target of adaptive_step (as_diversity_target of full7) also with adaptive_step_diversity_lookback (gadapt 0.6.8):
+#   the target follows the cost diversity relative to that many generations ago instead of the first population.
+# ---------------------------------------------------------------------------------------------------------------------------------------
+AS3_SELECTIONS = ("adaptive_step", "random, adaptive_step", "variable_columnar_diversity, adaptive_step",
+                  "variable_columnar_diversity, random, adaptive_step")
+AS3_MIN_PERCENTAGE = 10.0
+
+
+def _as3_parameters():
+    from dataclasses import replace
+
+    target = lambda c: bool(c.get("as_diversity_target"))
+    out = []
+    for p in PARAMETERS_FULL6:
+        if p.name == "candidate_solution_mutation_selection":  # the rate flags come right before it
+            out.append(Parameter("csr_adaptive_step", "categorical", choices=(True,)))
+            p = replace(p, choices=AS3_SELECTIONS)
+        elif p.name == "percentage_of_mutation_decision_variables":
+            p = replace(p, low=AS3_MIN_PERCENTAGE, active_if=None)
+        elif p.name == "dv_adaptive_step":
+            p = replace(p, choices=(True,))
+        elif p.name in ("dv_columnar", "dv_cost_diversity", "dv_random"):
+            p = replace(p, active_if=None)
+        elif p.name == "dv_normal_distribution":
+            p = replace(p, active_if=lambda c: not c["dv_cost_diversity"])
+        out.append(p)
+        if p.name == "adaptive_step_random_probability":
+            out += [Parameter("as_diversity_target", "categorical", choices=BOOLEAN),
+                    Parameter("adaptive_step_min_success_rate", "float", 0.01, 0.2, log=True, active_if=target),
+                    Parameter("as_diversity_lookback", "categorical", choices=BOOLEAN, active_if=target),
+                    Parameter("adaptive_step_diversity_lookback", "int", 1, 1000, log=True,
+                              active_if=lambda c: target(c) and bool(c.get("as_diversity_lookback")))]
+    return tuple(out)
+
+
+PARAMETERS_AS3: tuple[Parameter, ...] = _as3_parameters()
+# the defaults of full6 with the three adaptive steps: the rate and the mutator on their own, the selection with random (README)
+BASELINE_AS3: dict[str, Any] = {
+    **BASELINE_V5, **V7_BASELINE_ONLY, **AS3_BASELINE_ONLY,
+    **dict(csr_adaptive_step=True, csr_columnar=False, csr_random=False, csr_strict=False,
+           candidate_solution_mutation_selection="random, adaptive_step",
+           dv_adaptive_step=True, **{flag: False for flag in DV_FLAGS_WITHOUT_ADAPTIVE_STEP}),
+}
+
+
+def as3_violation(config: dict[str, Any]) -> Optional[str]:
+    """Why the configuration breaks a rule of the as3 space, or None."""
+    c = complete_v5(config)
+    if not c["csr_adaptive_step"]:
+        return "rejected: candidate_solution_mutation_rate needs adaptive_step"
+    if not (_has(c, "candidate_solution_mutation_selection", "adaptive_step") or c["csm_adaptive_step"]):
+        return "rejected: candidate_solution_mutation_selection needs adaptive_step"
+    if not c["dv_adaptive_step"]:
+        return "rejected: decision_variable_mutation needs adaptive_step"
+    if float(c["percentage_of_mutation_decision_variables"]) < AS3_MIN_PERCENTAGE:
+        return f"rejected: percentage_of_mutation_decision_variables is below {AS3_MIN_PERCENTAGE:g}, the adaptive_step rate could not vary"
+    return None
+
+
 def is_v6_space(space: str) -> bool:
-    """Whether the space is full6, full7, full8 or one of the spaces derived from full6 (the diversity spaces, ...)."""
-    return space in ("full6", "full7", "full8", "dvdiv-pd", "full6-noas") or space in DIVERSITY_SPACES
+    """Whether the space is full6 or one of the spaces derived from it (full7, full8, as3, the diversity spaces, ...)."""
+    return space in ("full6", "full7", "full8", "dvdiv-pd", "full6-noas", "as3") or space in DIVERSITY_SPACES
 
 
 # rules of a search space that a trial must keep, beyond what GAdapt accepts (infeasibility); a trial that breaks one gets the penalty score
 SPACE_CONSTRAINTS: dict[str, Callable[[dict[str, Any]], Optional[str]]] = {"full6": diversity_violation, "full7": diversity_violation,
-                                                                       "full8": diversity_violation,
-                                                                       "dvdiv-pd": dvdiv_pd_violation,
-                                                                       "full6-noas": full6_noas_violation}
+                                                                       "full8": diversity_violation, "dvdiv-pd": dvdiv_pd_violation,
+                                                                       "full6-noas": full6_noas_violation, "as3": as3_violation}
 
 
 def space_violation(config: dict[str, Any], space: str) -> Optional[str]:
@@ -690,6 +762,7 @@ SEARCH_SPACES: dict[str, tuple[Parameter, ...]] = {"standard": PARAMETERS, "colu
                                                    "full8": PARAMETERS_FULL8,
                                                    "dvdiv-pd": PARAMETERS_DVDIV_PD,
                                                    "full6-noas": PARAMETERS_FULL6_NOAS,
+                                                   "as3": PARAMETERS_AS3,
                                                    **DIVERSITY_SPACES}
 
 

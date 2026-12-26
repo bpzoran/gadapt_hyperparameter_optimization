@@ -155,7 +155,7 @@ def test_comparison_variants_are_parsed_and_checked():
 def test_columnar_search_space_extends_the_standard_one_and_contains_the_baseline():
     from gadapt_hpo.search_space import PARAMETERS_COLUMNAR, SEARCH_SPACES
     from gadapt_hpo.search_space import DIVERSITY_SPACES
-    assert set(SEARCH_SPACES) == {"standard", "columnar", "full", "full2", "full3", "full4", "full5", "full6", "full7", "full8", "dvdiv-pd", "full6-noas", *DIVERSITY_SPACES}
+    assert set(SEARCH_SPACES) == {"standard", "columnar", "full", "full2", "full3", "full4", "full5", "full6", "full7", "full8", "dvdiv-pd", "full6-noas", "as3", *DIVERSITY_SPACES}
     standard = {p.name: p for p in PARAMETERS}
     for p in PARAMETERS_COLUMNAR:
         if p.kind == "categorical":
@@ -667,6 +667,46 @@ def test_full7_baseline_has_every_parameter_of_the_space():
     assert sp.gadapt_options(baseline) == sp.gadapt_options(sp.BASELINE_V5)
 
 
+def test_as3_space_requires_the_three_adaptive_steps_and_no_diversity_rule():
+    import optuna
+    import gadapt_hpo.search_space as sp
+    from gadapt_hpo.reporting import format_config
+    from gadapt_hpo.strategies import STRATEGIES
+    names = {p.name for p in sp.PARAMETERS_AS3}
+    baseline = STRATEGIES["gadapt"].baseline_for("as3")
+    assert names <= set(baseline) and sp.space_violation(baseline, "as3") is None and sp.infeasibility(baseline) is None
+    options = sp.gadapt_options(baseline)
+    assert options["candidate_solution_mutation_rate"] == options["decision_variable_mutation"] == "adaptive_step"
+    assert options["candidate_solution_mutation_selection"] == "random, adaptive_step"
+    # each of the three is required, and a limit the rate can vary under; a configuration without any diversity rule is allowed
+    for change in (dict(csr_adaptive_step=False, csr_random=True), dict(candidate_solution_mutation_selection="random"),
+                   dict(dv_adaptive_step=False, dv_random=True), dict(percentage_of_mutation_decision_variables=5.0)):
+        assert sp.space_violation({**baseline, **change}, "as3")
+    no_diversity = dict(pmr_cost_diversity=False, pmr_columnar=False, pmr_random=True, population_mutation_selection="random")
+    assert sp.space_violation({**baseline, **no_diversity}, "as3") is None
+    # the new options are passed only when they are on, so the configurations of the other spaces run with earlier releases
+    old = {**sp.BASELINE_V5, "dv_columnar": False, "dv_random": False, "dv_adaptive_step": True}
+    assert sp.gadapt_options(old) == sp.gadapt_options({**old, **sp.AS3_BASELINE_ONLY})
+    assert "adaptive_step" not in sp.gadapt_options(old)["candidate_solution_mutation_rate"]
+    target = {**baseline, "as_diversity_target": True}
+    assert "adaptive_step_diversity_lookback" not in sp.gadapt_options(target)
+    assert sp.gadapt_options({**target, "as_diversity_lookback": True})["adaptive_step_diversity_lookback"] == 50
+    assert "csr_adaptive_step" in format_config(old, "gadapt", "as3")  # an extra of an earlier space can be the best validated one
+    study = optuna.create_study(sampler=optuna.samplers.RandomSampler(seed=7))
+    seen = set()
+    for _ in range(300):
+        trial = study.ask()
+        config = sp.suggest(trial, "as3")
+        study.tell(trial, 0.0)
+        seen |= set(config)
+        assert sp.space_violation(config, "as3") is None
+        assert set(config) == {p.name for p in sp.active_parameters(sp.complete_v5(config), "as3")}
+        options = sp.gadapt_options(config)
+        for option in ("candidate_solution_mutation_rate", "candidate_solution_mutation_selection", "decision_variable_mutation"):
+            assert options[option].split(", ").count("adaptive_step") == 1
+    assert seen == names
+
+
 def test_full8_space_adds_the_options_of_gadapt_0610():
     import optuna
     import gadapt_hpo.search_space as sp
@@ -732,3 +772,75 @@ def test_full6_noas_space_rejects_adaptive_step_and_configurations_without_a_div
         assert not sp.complete_v5(config)["dv_adaptive_step"]
         assert set(config) == {p.name for p in sp.active_parameters(sp.complete_v5(config), "full6-noas")}
         study.tell(trial, 0.0)
+
+
+def test_bbob_functions_have_the_optimum_of_their_instance_and_are_scored_with_it(tmp_path, monkeypatch):
+    pytest.importorskip("cocoex")
+    from gadapt_hpo.benchmarks import bbob
+    from gadapt_hpo.evaluation import _task
+
+    monkeypatch.chdir(tmp_path)
+    problem = get_problem("bbob_f10-20")
+    first, second = problem.cost_function("none", 0), problem.cost_function("none", 1)
+    assert first.optimum != second.optimum and problem.optimum_of(first) == first.optimum
+    for f in (first, second):
+        f._problem._best_parameter("print")  # writes the optimum to ._bbob_problem_best_parameter.txt in the working directory
+        x = np.loadtxt("._bbob_problem_best_parameter.txt")
+        assert f(x) == pytest.approx(f.optimum, abs=1e-8)
+    assert "bbob_f10" not in {p.benchmark.key for p in problems_for(Settings())}
+    settings = Settings(functions=("bbob_f10",), dimensions=(5,), evaluations_per_variable=100, function_transform="none", scoring="area")
+    for run in range(2):
+        name, gap, error = _task((BASELINE, settings, "bbob_f10-5", 0, run, 0))
+        assert error is None and gap > 0
+    with pytest.raises(ValueError):
+        problems_for(Settings(functions=("bbob_f10",), dimensions=(7,)))
+    assert set(bbob.ROTATED) < set(range(6, 25))
+
+
+def test_the_rotated_bbob_functions_are_the_ones_whose_variables_all_interact():
+    pytest.importorskip("cocoex")
+    from gadapt_hpo.benchmarks import bbob
+    n, rng = 5, np.random.default_rng(0)
+    for function in bbob.NAMES:
+        f = bbob.make_bbob_function(function, n, 0)
+        hit = set()
+        for _ in range(30):
+            x, d = rng.uniform(-3.5, 3.5, n), rng.uniform(0.5, 1.2, n)
+            f0, single = f(x), [f(x + d * (np.arange(n) == i)) for i in range(n)]
+            for i in range(n):
+                for j in range(i):
+                    both = f(x + d * ((np.arange(n) == i) | (np.arange(n) == j)))
+                    if abs(both - single[i] - single[j] + f0) > 1e-7 * max(1.0, abs(f0), abs(single[i]), abs(single[j])):
+                        hit.add((i, j))
+        assert (len(hit) == n * (n - 1) // 2) == (function in bbob.ROTATED), function
+
+
+def test_the_bbob_study_of_the_runner_uses_the_rotated_functions():
+    import json
+    import campaign
+    from gadapt_hpo.benchmarks import bbob
+    from gadapt_hpo.strategies import get_strategy
+    assert campaign.BBOB_GROUP[2] == [f"bbob_f{i}" for i in bbob.ROTATED]
+    assert all(g[0] != "bbob_rotated" for g in campaign.GROUPS)
+    entry = json.loads((campaign.ROOT / "campaign_20d_2000.json").read_text())["gadapt_bbob"]["bbob_rotated"]
+    for config in [*entry["warm_starts"], *entry["extras"].values()]:
+        start = get_strategy("gadapt").start_configuration(config, "full6")
+        assert set(start) <= set(config) and infeasibility(start) is None  # (inactive parameters are dropped)
+
+
+def test_the_as3_bbob_study_warm_starts_have_the_three_adaptive_steps():
+    import json
+    import campaign
+    import gadapt_hpo.search_space as sp
+    from gadapt_hpo.strategies import get_strategy
+    assert campaign.STRATEGIES["gadapt_bbob_as3"][2] == "as3" and campaign.VENDORS["gadapt_bbob_as3"][1] == "gadapt-0.6.9"
+    entry = json.loads((campaign.ROOT / "campaign_20d_2000.json").read_text())["gadapt_bbob_as3"]["bbob_rotated"]
+    ranges = {p.name: p for p in sp.PARAMETERS_AS3}
+    for config in entry["warm_starts"]:
+        start = get_strategy("gadapt").start_configuration(config, "as3")
+        assert sp.space_violation(start, "as3") is None and infeasibility(start) is None
+        for name, value in start.items():
+            p = ranges[name]
+            assert value in p.choices if p.kind == "categorical" else p.low <= value <= p.high, name
+    for config in entry["extras"].values():
+        assert infeasibility(config) is None

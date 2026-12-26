@@ -23,6 +23,8 @@ their use cases, and the problems (function + number of variables) the optimizat
 
 The trigonometric functions have no known optimum; their f* is the best value found by gadapt_hpo.benchmarks.reference (many runs
 of SciPy differential evolution), so their gap is a gap to the best known value.
+
+The BBOB functions of COCO (keys bbob_f1 ... bbob_f24, see bbob.py) are in BBOB_BENCHMARKS: available by name, not among the defaults.
 """
 from __future__ import annotations
 
@@ -32,6 +34,7 @@ import os
 from dataclasses import dataclass
 from typing import Callable, Optional
 
+from gadapt_hpo.benchmarks import bbob
 from gadapt_hpo.benchmarks.functions.ackley import ackley_func
 from gadapt_hpo.benchmarks.functions.beale import beale_func
 from gadapt_hpo.benchmarks.functions.booth import booth_func
@@ -68,6 +71,8 @@ class Benchmark:
     x_base: Optional[float] = None
     # f* as a function of the number of variables, None: from reference_optima.json
     optimum: Optional[Callable[[int], float]] = None
+    # the number of a BBOB function (its cost function and its optimum depend on the instance), None for the other functions
+    bbob_function: Optional[int] = None
 
     @property
     def scalable(self) -> bool:
@@ -85,6 +90,8 @@ class Benchmark:
         return list(self.fixed_bounds)
 
     def known_optimum(self, number_of_variables: int) -> float:
+        if self.bbob_function is not None:
+            raise ValueError(f"the optimum of {self.key} depends on the instance (Problem.optimum_of)")
         if self.optimum is not None:
             return float(self.optimum(number_of_variables))
         references = load_reference_optima()
@@ -120,6 +127,10 @@ BENCHMARKS: dict[str, Benchmark] = {b.key: b for b in (
               fixed_bounds=((0.0, _PI), (0.0, _PI), (0.0, 200.0), (0.0, _PI), (0.0, _PI), (0.0, 200.0), (0.0, _PI), (0.0, 200.0))),
 )}
 
+BBOB_BENCHMARKS: dict[str, Benchmark] = {f"bbob_f{i}": Benchmark(f"bbob_f{i}", f"BBOB f{i} {name}", None, scalable_bounds=bbob.BOUNDS,
+                                                                bbob_function=i) for i, name in bbob.NAMES.items()}
+ALL_BENCHMARKS: dict[str, Benchmark] = {**BENCHMARKS, **BBOB_BENCHMARKS}
+
 
 def load_reference_optima() -> dict[str, float]:
     if not os.path.exists(REFERENCE_OPTIMA_PATH):
@@ -146,8 +157,14 @@ class Problem:
     def optimum(self) -> float:
         return self.benchmark.known_optimum(self.number_of_variables)
 
+    def optimum_of(self, cost_function: Callable) -> float:
+        """The optimum of a cost function made by cost_function(); only the BBOB functions have a different one per instance."""
+        return cost_function.optimum if self.benchmark.bbob_function is not None else self.optimum
+
     def cost_function(self, function_transform: str, instance: int) -> Callable:
         """The cost function of run number `instance`: the original function, or its transformed instance (where it can be)."""
+        if self.benchmark.bbob_function is not None:
+            return bbob.make_bbob_function(self.benchmark.bbob_function, self.number_of_variables, instance)
         if function_transform == "none" or not self.benchmark.transformable:
             return self.benchmark.function
         return make_transformed_function(self.benchmark.function, self.benchmark.key, function_transform, self.bounds,
@@ -157,12 +174,14 @@ class Problem:
 def problems_for(settings: Settings) -> list[Problem]:
     """The problems of an optimization: every selected function; the scalable ones for each of the dimensions."""
     keys = settings.functions if settings.functions is not None else tuple(BENCHMARKS)
-    unknown = [k for k in keys if k not in BENCHMARKS]
+    unknown = [k for k in keys if k not in ALL_BENCHMARKS]
     if unknown:
-        raise ValueError(f"unknown benchmark function(s) {', '.join(unknown)}; available: {', '.join(BENCHMARKS)}")
+        raise ValueError(f"unknown benchmark function(s) {', '.join(unknown)}; available: {', '.join(ALL_BENCHMARKS)}")
     problems = []
     for key in keys:
-        benchmark = BENCHMARKS[key]
+        benchmark = ALL_BENCHMARKS[key]
+        if benchmark.bbob_function is not None and (bad := set(settings.dimensions) - set(bbob.DIMENSIONS)):
+            raise ValueError(f"the BBOB functions have {bbob.DIMENSIONS} variables, not {sorted(bad)}")
         if benchmark.scalable:
             for n in settings.dimensions:
                 if n > MAX_DIMENSION:
@@ -176,4 +195,4 @@ def problems_for(settings: Settings) -> list[Problem]:
 def get_problem(name: str) -> Problem:
     """Problem from its name, e.g. "rastrigin-50"."""
     key, _, n = name.rpartition("-")
-    return Problem(BENCHMARKS[key], int(n))
+    return Problem(ALL_BENCHMARKS[key], int(n))
