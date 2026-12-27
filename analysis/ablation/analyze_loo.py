@@ -35,28 +35,29 @@ def analyze(path: str) -> None:
     for name, fn, r, gap, hits, area in d["runs"]:
         runs[name][(fn, r)] = (math.log10(max(area, 1e-300)), gap, hits.get("-8"))
     names = list(runs)
-    base = runs["as tuned"]
+    base_name = d.get("base", "as tuned")  # the configuration the others are compared with
+    base = runs[base_name]
     keys = sorted(base)
     functions = sorted({fn for fn, _ in keys})
 
     def score(v):
         return sum(sum(runs[v][(fn, r)][0] for f, r in keys if f == fn) / sum(1 for f, _ in keys if f == fn) for fn in functions) / len(functions)
 
-    others = [n for n in names if n != "as tuned"]
+    others = [n for n in names if n != base_name]
     p_all = holm([p_of([runs[n][k][0] for k in keys], [base[k][0] for k in keys]) for n in others])
     per_fn = [(n, fn, p_of([runs[n][k][0] for k in keys if k[0] == fn], [base[k][0] for k in keys if k[0] == fn])) for n in others for fn in functions]
     p_fn = dict(((n, fn), p) for (n, fn, _), p in zip(per_fn, holm([p for _, _, p in per_fn])))
-    print(f"\n{d['case']}: {d['study']} trial {d['trial']}, {len(keys) // len(functions)} runs x {len(functions)} functions, "
+    print(f"\n{d['case']}: {d.get('study', '')} trial {d.get('trial', '-')}, {len(keys) // len(functions)} runs x {len(functions)} functions, "
           f"budget {d['budget']}")
     print(f"  {'variant':38s} {'score':>7s} {'diff':>7s} {'Holm p':>8s}  {'worse / better (functions)':40s} {'1e-8':>8s} {'budget':>7s}")
     for n in names:
         s = score(n)
         solved = [v[2] for v in runs[n].values() if v[2] is not None]
         med = sorted(solved)[len(solved) // 2] / d["budget"] if solved else float("nan")
-        if n == "as tuned":
+        if n == base_name:
             print(f"  {n:38s} {s:7.3f} {'':>7s} {'':>8s}  {'':40s} {len(solved):>3d}/{len(keys):<4d} {med:6.0%}")
             continue
-        diff = s - score("as tuned")
+        diff = s - score(base_name)
         sig = [(fn, sum(runs[n][(fn, r)][0] - base[(fn, r)][0] for f, r in keys if f == fn)) for fn in functions if p_fn[(n, fn)] < 0.05]
         worse = ", ".join(fn for fn, x in sig if x > 0) or "-"
         better = ", ".join(fn for fn, x in sig if x < 0) or "-"

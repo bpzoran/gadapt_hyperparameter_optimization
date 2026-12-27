@@ -8,6 +8,7 @@ evaluation at which the best gap reached each level 1e2..1e-8. Analyze with anal
     PYTHONPATH=vendor/gadapt-0.6.7:. .venv/bin/python analysis/ablation/run_loo.py separable WORKERS OUT.json [RUNS]
     PYTHONPATH=vendor/gadapt-0.6.7:. .venv/bin/python analysis/ablation/run_loo.py nonseparable WORKERS OUT.json [RUNS]
     PYTHONPATH=vendor/gadapt-0.6.10:. .venv/bin/python analysis/ablation/run_loo.py rotated WORKERS OUT.json [RUNS]
+    PYTHONPATH=vendor/gadapt-0.6.7:. .venv/bin/python analysis/ablation/run_loo.py nonseparable-noas|rotated-noas WORKERS OUT.json [RUNS]
 
 Run from the repository root (it reads results/<study>.db and the study's validation settings).
 """
@@ -46,7 +47,17 @@ def cases() -> dict:
     rot = {"- pmr columnar diversity": {"pmr_columnar": False},
            "- crossover columnar diversity": {"co_columnar": False},
            "- diversity target of adaptive_step": {"as_diversity_target": False}}
+    # the winners without adaptive_step (full6-noas, 2026-12-26); a rule switched off leaves random in its place
+    nonsep_noas = {"- dv cost diversity": {"dv_cost_diversity": False, "dv_random": True}}
+    rot_noas = {"- pmr cost diversity": {"pmr_cost_diversity": False, "pmr_random": True},
+                "- parent diversity selection": {"population_mutation_selection": "random"},
+                "- csr columnar diversity": {"csr_columnar": False},
+                "- columnar selection": {"candidate_solution_mutation_selection": "random"},
+                "- dv columnar diversity": {"dv_columnar": False},
+                "- dv cost diversity": {"dv_cost_diversity": False}}
     out = {"separable": ("gadapt-dvdiv-separable-20d-2000-shifted-area", 303, sep, None),
+           "nonseparable-noas": ("gadapt-noas-nonseparable-20d-2000-shifted-area", 189, nonsep_noas, None),
+           "rotated-noas": ("gadapt-noas-all-20d-2000-shifted-rotated-area", 226, rot_noas, None),
            "nonseparable": ("gadapt-067-nonseparable-20d-2000-shifted-area", 78, nonsep, as_off),
            "rotated": ("gadapt-0610-all-20d-2000-shifted-rotated-area", 90, rot, {**as_off, "csm_adaptive_step": False})}
     return out

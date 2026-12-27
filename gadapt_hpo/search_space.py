@@ -655,6 +655,42 @@ def dvdiv_pd_violation(config: dict[str, Any]) -> Optional[str]:
 
 
 # ---------------------------------------------------------------------------------------------------------------------------------------
+# The "full7-pair" space (the user's request of 26.12.2026, non-separable functions): full7 with adaptive_step and cost_diversity both
+# required in decision_variable_mutation, the other mutators of the decision variables off. GAdapt then picks one of the two at random
+# for every mutated variable (its composed mutator). full6 and full7 use adaptive_step on its own (README); a plain screen of the pair in
+# the tuned winners (analysis/combine/run_combine.py) did not combine their strengths, so the rest of the configuration is tuned around
+# it here. cost_diversity counts as the diversity rule, so no other one is required. The lower bound of the standard deviation and its
+# decay are suggested (cost_diversity uses them; adaptive_step ignores the lower bound), as are the full7 options of adaptive_step.
+# ---------------------------------------------------------------------------------------------------------------------------------------
+PAIR_FIXED = dict(dv_adaptive_step=(True,), dv_cost_diversity=(True,), dv_columnar=(False,), dv_random=(False,),
+                  dv_normal_distribution=(False,))
+
+
+def _pair_parameters():
+    out = []
+    for p in PARAMETERS_FULL7:
+        if p.name in PAIR_FIXED:
+            p = Parameter(p.name, "categorical", choices=PAIR_FIXED[p.name])  # always suggested (full6 makes some depend on the others)
+        out.append(p)
+    return tuple(out)
+
+
+PARAMETERS_FULL7_PAIR: tuple[Parameter, ...] = _pair_parameters()
+# the baseline of the space (its first trial): the one of full7, with the pair in the mutation of the decision variables
+BASELINE_PAIR: dict[str, Any] = {**BASELINE_V5, **V7_BASELINE_ONLY, **{k: v[0] for k, v in PAIR_FIXED.items()}}
+
+
+def pair_violation(config: dict[str, Any]) -> Optional[str]:
+    """Why the configuration breaks a rule of the full7-pair space (not exactly adaptive_step and cost_diversity), or None."""
+    c = complete_v5(config)
+    if not (c["dv_adaptive_step"] and c["dv_cost_diversity"]):
+        return "rejected: decision_variable_mutation needs both adaptive_step and cost_diversity"
+    if any(c[flag] for flag in ("dv_columnar", "dv_random", "dv_normal_distribution")):
+        return "rejected: decision_variable_mutation has only adaptive_step and cost_diversity"
+    return None
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------------
 # The "full6-noas" space (the user's rules of 21.12.2026 for the 2-variable campaign): full6 without adaptive_step. Every configuration
 # must still use at least one diversity mutation rule (full6_noas_violation), now without adaptive_step counting as one.
 # ---------------------------------------------------------------------------------------------------------------------------------------
@@ -738,13 +774,14 @@ def as3_violation(config: dict[str, Any]) -> Optional[str]:
 
 def is_v6_space(space: str) -> bool:
     """Whether the space is full6 or one of the spaces derived from it (full7, full8, as3, the diversity spaces, ...)."""
-    return space in ("full6", "full7", "full8", "dvdiv-pd", "full6-noas", "as3") or space in DIVERSITY_SPACES
+    return space in ("full6", "full7", "full8", "dvdiv-pd", "full6-noas", "as3", "full7-pair") or space in DIVERSITY_SPACES
 
 
 # rules of a search space that a trial must keep, beyond what GAdapt accepts (infeasibility); a trial that breaks one gets the penalty score
 SPACE_CONSTRAINTS: dict[str, Callable[[dict[str, Any]], Optional[str]]] = {"full6": diversity_violation, "full7": diversity_violation,
                                                                        "full8": diversity_violation, "dvdiv-pd": dvdiv_pd_violation,
-                                                                       "full6-noas": full6_noas_violation, "as3": as3_violation}
+                                                                       "full6-noas": full6_noas_violation, "as3": as3_violation,
+                                                                       "full7-pair": pair_violation}
 
 
 def space_violation(config: dict[str, Any], space: str) -> Optional[str]:
@@ -763,6 +800,7 @@ SEARCH_SPACES: dict[str, tuple[Parameter, ...]] = {"standard": PARAMETERS, "colu
                                                    "dvdiv-pd": PARAMETERS_DVDIV_PD,
                                                    "full6-noas": PARAMETERS_FULL6_NOAS,
                                                    "as3": PARAMETERS_AS3,
+                                                   "full7-pair": PARAMETERS_FULL7_PAIR,
                                                    **DIVERSITY_SPACES}
 
 

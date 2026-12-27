@@ -155,7 +155,7 @@ def test_comparison_variants_are_parsed_and_checked():
 def test_columnar_search_space_extends_the_standard_one_and_contains_the_baseline():
     from gadapt_hpo.search_space import PARAMETERS_COLUMNAR, SEARCH_SPACES
     from gadapt_hpo.search_space import DIVERSITY_SPACES
-    assert set(SEARCH_SPACES) == {"standard", "columnar", "full", "full2", "full3", "full4", "full5", "full6", "full7", "full8", "dvdiv-pd", "full6-noas", "as3", *DIVERSITY_SPACES}
+    assert set(SEARCH_SPACES) == {"standard", "columnar", "full", "full2", "full3", "full4", "full5", "full6", "full7", "full8", "dvdiv-pd", "full6-noas", "as3", "full7-pair", *DIVERSITY_SPACES}
     standard = {p.name: p for p in PARAMETERS}
     for p in PARAMETERS_COLUMNAR:
         if p.kind == "categorical":
@@ -771,6 +771,40 @@ def test_full6_noas_space_rejects_adaptive_step_and_configurations_without_a_div
         config = sp.suggest(trial, "full6-noas")
         assert not sp.complete_v5(config)["dv_adaptive_step"]
         assert set(config) == {p.name for p in sp.active_parameters(sp.complete_v5(config), "full6-noas")}
+        study.tell(trial, 0.0)
+
+
+def test_extra_nonseparable_functions_have_their_optimum_at_x_base_and_are_not_defaults():
+    from gadapt_hpo.benchmarks.registry import EXTRA_BENCHMARKS
+    assert not set(EXTRA_BENCHMARKS) & set(BENCHMARKS)
+    rng = np.random.default_rng(0)
+    for key, b in EXTRA_BENCHMARKS.items():
+        p = get_problem(f"{key}-20")
+        assert b.function([b.x_base] * 20) == pytest.approx(p.optimum, abs=1e-12), key
+        low, high = b.scalable_bounds
+        assert all(b.function(rng.uniform(low, high, 20)) > p.optimum for _ in range(20)), key
+        shifted = p.cost_function("shifted", 1)
+        assert shifted(shifted.shift) == pytest.approx(p.optimum, abs=1e-12), key
+        assert all(low <= v <= high for v in shifted.shift), key
+
+
+def test_full7_pair_space_always_has_adaptive_step_and_cost_diversity_and_nothing_else():
+    import optuna
+    from gadapt_hpo import search_space as sp
+    from gadapt_hpo.strategies import STRATEGIES
+    from gadapt_hpo.search_space import gadapt_options
+    baseline = STRATEGIES["gadapt"].baseline_for("full7-pair")
+    assert sp.space_violation(baseline, "full7-pair") is None
+    assert sp.space_violation({**baseline, "dv_cost_diversity": False}, "full7-pair")
+    assert sp.space_violation({**baseline, "dv_random": True}, "full7-pair")
+    study = optuna.create_study(sampler=optuna.samplers.RandomSampler(seed=5))
+    for _ in range(100):
+        trial = study.ask()
+        config = sp.suggest(trial, "full7-pair")
+        assert sp.space_violation(config, "full7-pair") is None
+        assert gadapt_options(sp.complete_v5(config))["decision_variable_mutation"] == "cost_diversity, adaptive_step"
+        assert "normal_distribution_mutation_min_std_dev" in config
+        assert set(config) == {p.name for p in sp.active_parameters(sp.complete_v5(config), "full7-pair")}
         study.tell(trial, 0.0)
 
 

@@ -65,16 +65,18 @@ STRATEGIES = {"gadapt": (250, 40, "full6"), "pygad_random": (200, 30, "native"),
               "gadapt_dvdiv": (400, 40, "dvdiv-pd"),
               # GAdapt without adaptive_step, at least one diversity rule (the 2-variable campaign)
               "gadapt_noas": (250, 40, "full6-noas"),
+              # GAdapt with adaptive_step and cost_diversity together in the mutation of the decision variables (non-separable only)
+              "gadapt_pair": (200, 30, "full7-pair"),
               # GAdapt on the rotated BBOB functions
               "gadapt_bbob": (250, 40, "full6"),
               # the same with adaptive_step required in the rate, the selection and the mutator of the decision variables (gadapt 0.6.9)
               "gadapt_bbob_as3": (250, 40, "as3")}
 # strategy -> (the strategy of gadapt_hpo, the vendored gadapt it runs with)
 VENDORS = {"gadapt_067": ("gadapt", "gadapt-0.6.7"), "gadapt_0610": ("gadapt", "gadapt-0.6.10"),
-           "gadapt_dvdiv": ("gadapt", "gadapt-0.6.7"), "gadapt_noas": ("gadapt", "gadapt-0.6.7"),
+           "gadapt_dvdiv": ("gadapt", "gadapt-0.6.7"), "gadapt_noas": ("gadapt", "gadapt-0.6.7"), "gadapt_pair": ("gadapt", "gadapt-0.6.7"),
            "gadapt_bbob": ("gadapt", "gadapt-0.6.7"), "gadapt_bbob_as3": ("gadapt", "gadapt-0.6.9")}
 # strategy -> the groups it tunes (default: all three) and how many of its best trials are validated (default 3)
-GROUPS_OF = {"gadapt_dvdiv": ("separable",), "gadapt_0610": ("rotated",), "gadapt_bbob": ("bbob_rotated",),
+GROUPS_OF = {"gadapt_dvdiv": ("separable",), "gadapt_pair": ("nonseparable",), "gadapt_0610": ("rotated",), "gadapt_bbob": ("bbob_rotated",),
              "gadapt_bbob_as3": ("bbob_rotated",)}
 VALIDATE_TOP = {"gadapt_dvdiv": 5, "gadapt_bbob": 5, "gadapt_bbob_as3": 5}
 # strategy -> runs per function and trial, when not the ones of its group (4 were noisy on BBOB, above all f21)

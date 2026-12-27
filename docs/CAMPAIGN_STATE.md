@@ -1,6 +1,6 @@
 # State of the 20-variable, 2,000-evaluations-per-variable tuning campaign
 
-Last updated 2026-12-25. This file is the hand-off between computers: what was decided, what has run, what the results are and what is
+Last updated 2026-12-27. This file is the hand-off between computers: what was decided, what has run, what the results are and what is
 left. The skills in `.claude/skills/` describe how to do the work; this file says where it stands. Update it whenever a step finishes.
 
 ## The two goals
@@ -259,6 +259,108 @@ Usage of each rule among the studies where it was optional (share of trials: top
 
 The usage shows what the search prefers (TPE concentrates on what worked), not cause; the ablation is the test. Every top-10 trial of
 every group uses at least two diversity rules, yet only dv_cost (separable) has a clear effect when switched off.
+
+### GAdapt without adaptive_step at 20 variables, non-separable and rotated (full6-noas; 2026-12-26)
+
+Studies `gadapt-noas-nonseparable-20d-2000-shifted-area` and `gadapt-noas-all-20d-2000-shifted-rotated-area` (250 trials each,
+gadapt 0.6.7, at least one diversity rule, warm-started from the best validated 20D configurations without adaptive_step). Validation,
+10 runs per function (mean log10 area gap):
+
+| Group | Winner | Control 2 (random only, no adaptive_step) | With adaptive_step | GAdapt default |
+|---|---|---|---|---|
+| Non-separable | −3.55 (trial 189: dv cost_diversity only, population 208) | −3.26 (div-none trial 95) | −4.87 (trial 78) | −1.16 |
+| Rotated | −2.52 (trial 226) | −2.02 (div-none trial 97) | −2.81 (gadapt-067 trial 91) | −0.05 |
+
+Rotated trial 226 uses many rules at once: pmr cost_diversity, parent_diversity selection, csr "variable_columnar_diversity, random",
+columnar selection "variable_columnar_diversity, random", dv "variable_columnar_diversity, cost_diversity, random", blx, population 254.
+Its gain over control 2 is on Styblinski-Tang (−2.58 vs 0.51), Levy (−5.74 vs −4.43) and Griewank (−8.54 vs −7.88); it is
+worse on Ackley (−7.37 vs −8.47). Leave-one-out ablations of both winners: cases nonseparable-noas and rotated-noas of
+`analysis/ablation/run_loo.py` (30 runs per function, offset 777_777; finished 2026-12-27). Diff = variant − as tuned (negative: the
+variant is better); Holm-corrected paired Wilcoxon over all runs; per-function significant changes as "worse / better":
+
+| Winner | Variant | Score | Diff | Holm p | Worse / better |
+|---|---|---|---|---|---|
+| Non-separable 189 | as tuned | −3.33 | | | |
+| | − dv cost diversity (= all rules removed) | −3.41 | −0.08 | 0.038 | Ackley, Schwefel 1.2 / − |
+| Rotated 226 | as tuned | −2.17 | | | |
+| | − pmr cost diversity | −2.20 | −0.04 | 1 | |
+| | − parent diversity selection | −2.27 | −0.10 | 0.46 | − / Ackley |
+| | − csr columnar diversity | −2.26 | −0.09 | 0.88 | |
+| | − columnar selection | −2.26 | −0.10 | 0.2 | |
+| | − dv columnar diversity | −2.20 | −0.03 | 1 | |
+| | − dv cost diversity | −2.33 | −0.16 | 0.095 | |
+| | − all diversity rules | −2.15 | +0.02 | 1 | Schwefel 1.2 / Ackley |
+
+- 189: removing cost diversity is better overall only through Griewank (−7.53 vs −6.73), and significantly worse on Ackley and
+  Schwefel 1.2 (1.31 vs 0.92): a mixed, small effect. The large-population configuration does not depend on its diversity rule.
+- 226: no rule helps; every single removal is neutral or slightly better, and removing all of them gives the same score. With 30 runs,
+  226 scores −2.17 instead of the validated −2.52: its validated gain over control 2 came mostly from Styblinski-Tang (−2.58 in
+  validation, 0.13 here), which does not reproduce. Removing parent diversity selection improves Ackley (−8.53 vs −7.33), the function
+  where 226 lost to control 2.
+- So neither large-population winner without adaptive_step gives evidence that the diversity rules help; the only decisive rule
+  remains dv cost diversity in separable trial 303 (population 14).
+
+### Winners and baselines on 11 non-separable functions, 6 of them new (2026-12-26)
+
+The 5 functions of the non-separable group and 6 that no study was tuned on (EXTRA_BENCHMARKS of the registry: Zakharov, Powell,
+Brown, Salomon, Happy Cat, Schwefel 2.21), shifted, 20 variables, 2,000 evaluations per variable, 20 paired runs per function, seed
+offset 222_222 (`analysis/nonseparable_extra/run_extra.py`, `results/nonseparable_extra_20d-2000.json`). Mean log10 area gap:
+
+| Configuration | 5 campaign | 6 new | All 11 |
+|---|---|---|---|
+| Trial 78 (current non-separable `_20d`, adaptive_step) | −4.96 | −3.71 | −4.27 |
+| Control 1 (div-none+as trial 82) | −3.07 | −3.12 | −3.10 |
+| Trial 189 (noas non-separable, cost diversity) | −3.41 | −2.62 | −2.98 |
+| PyGAD random (blend, trial 167) | −3.37 | −2.60 | −2.95 |
+| Trial 226 (noas rotated, many diversity rules) | −3.32 | −2.32 | −2.77 |
+| Control 2 rotated (div-none trial 97) | −3.28 | −2.12 | −2.65 |
+| Control 2 non-separable (div-none trial 95) | −3.21 | −2.15 | −2.63 |
+| GAdapt default | −1.21 | −1.46 | −1.34 |
+
+- Without adaptive_step, diversity beats random only on the new functions as well: trial 189 is better than control 2 (95) on all 6
+  new functions (−0.46, paired Wilcoxon over the runs p 2e-13) and trial 226 on 5 of 6 (−0.17, p 9e-05).
+- Trial 189 ties tuned PyGAD random (−0.03 over all 11, p 0.07); trial 226 is a little worse than it.
+- Trial 226 is the best of all on Griewank (−8.68; control 2 −7.3, trial 189 −7.07, trial 78 −3.53).
+- adaptive_step still wins overall (Schwefel 1.2, Zakharov, Powell, Rosenbrock) but loses on Griewank, Happy Cat, Salomon and
+  Schwefel 2.21; control 1 reaches −7.19 on Schwefel 2.21, where every configuration without adaptive_step stays near −1.
+
+### adaptive_step together with cost diversity (non-separable, 20 variables; 2026-12-26)
+
+GAdapt's composed decision-variable mutator picks one of its mutators at random per mutated variable, so
+`"cost_diversity, adaptive_step"` uses each about half the time (full6/full7 never allow the pair: the README says adaptive_step is
+meant to be used on its own). Screen without tuning, 20 paired runs per function, seed offset 333_333
+(`analysis/combine/run_combine.py`, `results/combine_nonseparable_20d-2000.json`); diff against noas trial 189:
+
+| Configuration | Score | Diff | Holm p | Griewank (solved) | Schwefel 1.2 |
+|---|---|---|---|---|---|
+| noas trial 189 (cost diversity only) | −3.42 | | | −7.05 (15/20) | 0.87 |
+| 189 + adaptive_step | −3.45 | −0.03 | 0.82 | −7.40 (16/20) | 0.78 |
+| trial 78 (adaptive_step only) | −4.77 | −1.35 | 8e-05 | −2.87 (3/20) | −8.37 |
+| 78 + cost diversity | −4.13 | −0.71 | 0.004 | −1.53 (0/20) | −7.16 |
+
+Adding one mutator to the other configuration does not combine their strengths: 189 barely uses the mutation (10% of the offspring,
+6.5% of the variables), so adaptive_step changes nothing there, and cost diversity makes trial 78 worse on Griewank. Griewank depends
+on the rest of the configuration (189: population 208, blx crossover; 78: population 11), and control 2 (random only) also reaches
+−7.33 on it, so the Griewank gain is not a gain of the diversity rule.
+
+Tuned pair (space `full7-pair`, strategy `gadapt_pair`, gadapt 0.6.7: adaptive_step and cost diversity both on, columnar/random/normal
+off; 200 trials, warm starts from full7 trials 78/1/3 and noas trials 189/143/217 with the pair added; finished 2026-12-27 01:55).
+The tuner returned to the small-population style of trial 78 (populations 5-8, uniform crossover). Validation, 10 runs per function on
+fresh seeds (`results/gadapt-pair-nonseparable-20d-2000-shifted-area_validation.json`), mean log10 area gap:
+
+| Configuration | Population | Rosenbrock | Ackley | Griewank | Schwefel 1.2 | Exp. Schaffer F6 | Score |
+|---|---|---|---|---|---|---|---|
+| pair top1 (trial 151) | 5 | −3.31 | −8.86 | −3.31 | −8.00 | 0.03 | −4.69 |
+| pair top2 (trial 104) | 5 | −3.42 | −8.91 | −2.91 | −6.78 | −0.03 | −4.41 |
+| pair top3 (trial 101) | 8 | −3.38 | −8.88 | −3.28 | −8.08 | −0.04 | −4.73 |
+| trial 78 (adaptive_step only) | 11 | −3.54 | −9.21 | −3.05 | −8.35 | −0.19 | **−4.87** |
+| noas trial 189 (cost diversity only) | 208 | −2.06 | −8.56 | −8.08 | 0.98 | −0.05 | −3.55 |
+| control 2 (div-none trial 95) | 214 | −2.38 | −8.51 | −7.33 | 1.41 | 0.53 | −3.26 |
+| GAdapt default | 64 | −2.28 | −3.57 | −2.55 | 2.63 | −0.04 | −1.16 |
+
+The best pair (101) is 0.14 behind trial 78 and worse on 4 of 5 functions; its Griewank gain over 78 is small (−3.28 vs −3.05) and far
+from the large-population configurations (−7.3 to −8.1). Conclusion: adding cost diversity to adaptive_step does not help; the Griewank
+advantage belongs to the large population, which adaptive_step does not use. trial 78 stays the non-separable winner.
 
 ### Traces of the parent and columnar diversity measures (2026-12-26; skill improve-diversity-measures)
 

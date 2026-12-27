@@ -14,12 +14,20 @@ their use cases, and the problems (function + number of variables) the optimizat
 | expanded_schaffer_f6        | scalable           | [-100, 100]   | 0                                           |
 | high_conditioned_elliptic   | scalable           | [-100, 100]   | 0                                           |
 | levy                        | scalable           | [-10, 10]     | 0 (at x_i = 1)                              |
+| zakharov                    | scalable           | [-5, 10]      | 0                                           |
+| powell                      | multiple of 4      | [-4, 5]       | 0                                           |
+| brown                       | scalable           | [-1, 4]       | 0                                           |
+| salomon                     | scalable           | [-100, 100]   | 0                                           |
+| happy_cat                   | scalable           | [-2, 2]       | 0 (at x_i = -1)                             |
+| schwefel_2_21               | scalable           | [-100, 100]   | 0                                           |
 | beale                       | 2                  | [-4.5, 4.5]   | 0                                           |
 | himmelblau                  | 2                  | [-6, 6]       | 0                                           |
 | booth                       | 2                  | [-10, 10]     | 0                                           |
 | separated_trig_arithmetic   | 5                  | per variable  | best found (reference_optima.json)          |
 | highly_coupled_trigonometric| 7                  | per variable  | best found (reference_optima.json)          |
 | moderately_coupled_trigonometric | 8             | per variable  | best found (reference_optima.json)          |
+
+zakharov ... schwefel_2_21 are additional non-separable functions (added 26.12.2026) in EXTRA_BENCHMARKS: available by name, not among the defaults.
 
 The trigonometric functions have no known optimum; their f* is the best value found by gadapt_hpo.benchmarks.reference (many runs
 of SciPy differential evolution), so their gap is a gap to the best known value.
@@ -38,19 +46,25 @@ from gadapt_hpo.benchmarks import bbob
 from gadapt_hpo.benchmarks.functions.ackley import ackley_func
 from gadapt_hpo.benchmarks.functions.beale import beale_func
 from gadapt_hpo.benchmarks.functions.booth import booth_func
+from gadapt_hpo.benchmarks.functions.brown import brown_func
 from gadapt_hpo.benchmarks.functions.expanded_schaffer_f6 import expanded_schaffer_f6_func
 from gadapt_hpo.benchmarks.functions.griewank import griewank_func
+from gadapt_hpo.benchmarks.functions.happy_cat import happy_cat_func
 from gadapt_hpo.benchmarks.functions.high_conditioned_elliptic import high_conditioned_elliptic_func
 from gadapt_hpo.benchmarks.functions.highly_coupled_trigonometric import highly_coupled_trigonometric_func
 from gadapt_hpo.benchmarks.functions.himmelblau import himmelblau_func
 from gadapt_hpo.benchmarks.functions.levy import levy_func
 from gadapt_hpo.benchmarks.functions.moderately_coupled_trigonometric import moderately_coupled_trigonometric_func
+from gadapt_hpo.benchmarks.functions.powell import powell_func
 from gadapt_hpo.benchmarks.functions.rastrigin import rastrigin_func
 from gadapt_hpo.benchmarks.functions.rosenbrock import rosenbrock_func
+from gadapt_hpo.benchmarks.functions.salomon import salomon_func
 from gadapt_hpo.benchmarks.functions.schwefel_1_2 import schwefel_1_2_func
+from gadapt_hpo.benchmarks.functions.schwefel_2_21 import schwefel_2_21_func
 from gadapt_hpo.benchmarks.functions.separated_trig_arithmetic import separated_trig_arithmetic_func
 from gadapt_hpo.benchmarks.functions.sphere import sphere_func
 from gadapt_hpo.benchmarks.functions.styblinski_tang import styblinski_tang_func
+from gadapt_hpo.benchmarks.functions.zakharov import zakharov_func
 from gadapt_hpo.benchmarks.transforms import TransformedFunction, make_transformed_function
 from gadapt_hpo.settings import MAX_DIMENSION, Settings
 
@@ -129,7 +143,16 @@ BENCHMARKS: dict[str, Benchmark] = {b.key: b for b in (
 
 BBOB_BENCHMARKS: dict[str, Benchmark] = {f"bbob_f{i}": Benchmark(f"bbob_f{i}", f"BBOB f{i} {name}", None, scalable_bounds=bbob.BOUNDS,
                                                                 bbob_function=i) for i, name in bbob.NAMES.items()}
-ALL_BENCHMARKS: dict[str, Benchmark] = {**BENCHMARKS, **BBOB_BENCHMARKS}
+# additional non-separable functions (26.12.2026): available by name, not among the defaults, so no study changes its functions
+EXTRA_BENCHMARKS: dict[str, Benchmark] = {b.key: b for b in (
+    Benchmark("zakharov", "Zakharov", zakharov_func, scalable_bounds=(-5.0, 10.0), x_base=0.0, optimum=lambda n: 0.0),
+    Benchmark("powell", "Powell", powell_func, scalable_bounds=(-4.0, 5.0), x_base=0.0, optimum=lambda n: 0.0),
+    Benchmark("brown", "Brown", brown_func, scalable_bounds=(-1.0, 4.0), x_base=0.0, optimum=lambda n: 0.0),
+    Benchmark("salomon", "Salomon", salomon_func, scalable_bounds=(-100.0, 100.0), x_base=0.0, optimum=lambda n: 0.0),
+    Benchmark("happy_cat", "Happy Cat", happy_cat_func, scalable_bounds=(-2.0, 2.0), x_base=-1.0, optimum=lambda n: 0.0),
+    Benchmark("schwefel_2_21", "Schwefel 2.21", schwefel_2_21_func, scalable_bounds=(-100.0, 100.0), x_base=0.0, optimum=lambda n: 0.0),
+)}
+ALL_BENCHMARKS: dict[str, Benchmark] = {**BENCHMARKS, **EXTRA_BENCHMARKS, **BBOB_BENCHMARKS}
 
 
 def load_reference_optima() -> dict[str, float]:
