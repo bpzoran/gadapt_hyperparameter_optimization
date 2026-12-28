@@ -297,6 +297,82 @@ screening, five others only in the confirmation (90 paired runs per rule on each
   Two corrections from its benchmark (new seeds): (1) in the *default* options the forced mutation of (nearly) identical parents helps: without it +0.47 separable (p = 0.00005), +0.08
   non-separable (p = 0.003); with exactly identical parents only +0.37 / +0.11. This is the one positive result for parent diversity. (2) The decades rate against the tuned configurations:
   +0.51 (+0.16 to +0.88), so not "about as good"; against the usual rate with a limit of 100 %: -0.95 (-1.30 to -0.58).
+- **Type of the variable mutation chosen by its history of success (adaptive operator selection, 2026-12-26): no gain; the library is unchanged.** Prototype as a run-time patch, one type per
+  offspring, probability matching over the last 50 x K offspring, minimum share 0.2 / K. Four types (random, variable_columnar_diversity, cost_diversity, adaptive_step), 10 configurations
+  (5 of them not used in the screen), new seeds, 240 pairs, mean log10 area gap (95 % interval, negative = better), reward = improvement relative to the cost range of the survivors:
+  against the uniform choice per offspring +0.03 (-0.24 to +0.30); against a fixed mix with the same average shares per configuration and function +0.21 (-0.06 to +0.48);
+  against `adaptive_step` alone +0.22 (-0.04 to +0.52); against the library's uniform choice per value -0.21 (-0.52 to +0.10).
+  Against the uniform choice per offspring it is better on Schwefel 1.2 (-1.07) and Ackley (-0.65) and much worse on Rastrigin (+1.88: small steps succeed often, so the run stays in a local minimum).
+  Better than the library's choice from the same four types: the fixed mix -0.41 (-0.74 to -0.09) and `adaptive_step` alone -0.43 (-0.72 to -0.12); so `adaptive_step` alone is the simple choice.
+  In the screen (50 pairs) the reward (success rate, improvement, rank) made no clear difference, and with only cost_diversity + random learning did not help either (+0.34 to +0.38 against the library, not significant).
+  Not tested: another window or minimum share.
+- **The same with a reward for diversity (2026-12-26): no gain.** Reward = improvement plus the distance of the offspring to the nearest survivor (idea: Maturana & Saubion 2008, Compass). Four rules screened;
+  the best one gives diversity more weight the longer the minimal cost stagnates (`cst`). Confirmed on the 10 configurations and seeds above, which were not used to choose it (220 pairs): against its own average shares as
+  a fixed mix +0.01 (-0.20 to +0.25), the uniform choice per offspring -0.04 (-0.28 to +0.19), `adaptive_step` alone +0.16 (-0.07 to +0.41). It repairs the loss of the improvement reward on Rastrigin (-1.28), not more.
+- **Share of the learned coordinates learned from the success rate (2026-12-26): no gain over a fixed share.** Share 0.1 to 0.9, last 100 mutated offspring, 10 configurations (5 unseen), new seeds, 195 pairs:
+  against a fixed 0.75 -0.05 (-0.38 to +0.26), 0.5 +0.06 (-0.26 to +0.38), its own average share +0.05 (-0.32 to +0.41). The screen (2 seeds) had suggested a small gain.
+- **The learned coordinates themselves help configurations that do not use them, mainly the default options.** `learned_coordinates_probability` 0.5 against 0, 9 configurations, new seeds, 165 pairs:
+  -0.99 (-1.35 to -0.62); by configuration: default non-separable -5.28, default separable -1.55, the 7 tuned ones on average only -0.29 (median -0.01, p = 0.025; sep303 +0.57).
+  Default options, median final gap of 5 seeds, 0 -> 0.5: Rosenbrock 2e-2 -> 9e-9, Schwefel 1.2 5e2 -> 3e-10, Ackley 2e-4 -> 2e-13, Levy 8e-8 -> 3e-26; Rastrigin 1.8e-5 -> 3.2e-5 (better in 1 of 5).
+  0.75 is too much for the default options on Rastrigin (5.0) and the elliptic (13). Candidate for a new default; before that: other numbers of variables, small budgets, run time, and what to do with discrete variables (now an error).
+- **Candidate defaults (2026-12-27; not a diversity measure): the learned coordinates 0.5 are clearly better than the current defaults, plain `adaptive_step` is not a good default** (but with `adaptive_step_min_success_rate` 0.05 it is, see the next entry). The library is unchanged.
+  `analysis/diversity_usage/dflt.py`, 10 functions shifted and shifted + rotated, new seeds (5; 50 variables 3), 2,000 evaluations per variable, mean log10 area gap against the defaults (95 % interval):
+
+  | Variables | learned coordinates 0.5 | adaptive_step | both |
+  |---|---|---|---|
+  | 2 | -1.64 (-2.04 to -1.24) | -0.52 (-0.85 to -0.19) | -1.43 (-1.74 to -1.11) |
+  | 5 | -2.48 (-2.83 to -2.11) | -0.79 (-1.18 to -0.38) | -2.71 (-3.10 to -2.33) |
+  | 10 | -2.17 (-2.43 to -1.89) | -1.02 (-1.36 to -0.69) | -2.07 (-2.30 to -1.81) |
+  | 20 | -2.58 (-2.90 to -2.24) | -1.06 (-1.24 to -0.88) | -2.68 (-2.95 to -2.42) |
+  | 50 | -2.68 (-2.82 to -2.54) | **+1.21** (+1.10 to +1.34) | -2.34 (-2.56 to -2.11) |
+
+  Not worse on average at 5 to 25 % of the budget. Weak points of the learned coordinates (median final gap): shifted Rastrigin 50 variables 1e-3 -> 8, 20 variables 2e-5 -> 1e-4; elliptic 50 variables
+  1e1 -> 6e1; Griewank 2 variables 9e-9 -> 7e-3; the rotated multimodal functions stay about the same.
+  With the normal exit rules (5 and 20 variables, final gap, cap of 5,000 evaluations per variable): -2.5 to -3.3 for 1.4 to 1.9 times as many evaluations (median). `adaptive_step`: 50 % of the 20-variable runs
+  hit the cap instead of 15 % (tiny improvements keep resetting the exit count). Stepped variables (100 steps): `adaptive_step` makes no difference; the learned coordinates give a `ValueError` there.
+  Process time at 10,000 evaluations: +30 / 23 / 8 / 6 % with 5 / 10 / 20 / 50 variables (cheap cost functions, 4 pairs each).
+- **Spread-scaled step (2026-12-27): better than the default steps, but no advantage of the diversity; the library is unchanged.** `analysis/diversity_usage/spr.py`: width of the step = m x spread of the variable
+  (standard deviation of the survivors / range), m learned per variable with the success rule of adaptive_step (`vs`). Mean log10 area gap, 95 % interval, negative = better.
+  - 20 variables, 10 configurations (5 not used in the screen), 220 pairs: against plain adaptive_step +0.35 (+0.18 to +0.54), so worse; against cost_diversity + random -0.38 (-0.54 to -0.22).
+    Plain adaptive_step against cost_diversity + random: -0.74 (-0.91 to -0.57). A small gain in the screen (-0.23) was not confirmed.
+  - Spreads shuffled between the variables (`vp`): the same as the real ones everywhere (+0.36 instead of +0.35; at 50 variables -1.80 instead of -1.77), so which variable is spread widely does not matter.
+  - m kept within 0.05 to 3 (the spread must supply the scale): about +4 orders, much worse. Small steps make the spread small and the search collapses. One m for all variables: worse, too.
+  - Default options, 50 variables, against the default step (30 pairs per round, two rounds with different seeds): `vs` -1.77 and -2.11, plain adaptive_step +1.52 and +1.65. Random variation of the width (x 10^N(0, 1 or 2)) and
+    the mean spread do not reproduce the gain (+1.5 to +1.6). Plain adaptive_step fails there because only ~10 % of the steps succeed, below its target of 20 %, so the widths shrink to the minimum.
+  - A lower success target repairs that, without the spread: `adaptive_step_min_success_rate` 0.05 -3.59 and -3.00 at 50 variables, -2.46 at 20; against `vs` -0.89 (-1.61 to -0.17) at 50 and -0.16 (-0.67 to +0.32) at 20.
+  - **That option does not work because of diversity.** Against a constant target of 5 % (`con05`, no diversity): +0.03 (-0.05 to +0.11) at 20 variables, -0.23 (-0.60 to +0.14) at 50. The cost diversity relative to the
+    first population falls to ~0 early, so the target is practically constant. With `adaptive_step_diversity_lookback` 50 (the target really follows the diversity) it fails at 50 variables (+1.64, like plain adaptive_step); at 20 it is as good.
+  - Limits: 20 and 50 variables, shifted functions with the default options (rotated only in one of the 10 configurations); the comparisons at 50 variables were added after the 20-variable result; 5 % is the only low target tested.
+- **Diversity relative to K generations ago for the mutation rate (2026-12-27, asked by the user): no gain.** Added to the library afterwards as the opt-in `population_mutation_rate_diversity_lookback` (default off; not released yet). `analysis/diversity_usage/rt.py` (`population_mutation_rate`; ratio = diversity now /
+  K generations ago, for the cost and the columnar diversity). gadapt 0.6.10, 20 variables, 40,000 evaluations, mean log10 area gap, 95 % interval, negative = better. K = 0 is bit-identical to the library.
+  - Default options, 30 pairs, share = 1 - ratio, against the first population: K 5 +0.24 (-0.05 to +0.50), 20 +0.23 (+0.07 to +0.39), 100 +0.19 (-0.14 to +0.42), 500 +0.02, 2,000 -0.02. The ratio is close to 1 while the search is steady, so
+    a short K mutates about half as many offspring (28 % instead of 50 %). Alone, the cost diversity is worse at K 5 and 50 (+1.4, +1.3), the columnar one shows no clear difference. Reversed (share = ratio): up to +3.5.
+  - Limit raised to all offspring, new seeds, 40 pairs, against the first-population rule with the same limit: K 5 +0.30 (+0.13 to +0.49), 20 +0.21 (-0.15 to +0.53), 100 +0.10 (+0.00 to +0.20), 500 -0.05 (-0.16 to +0.04).
+    Against a constant share equal to its own average: +0.33 (-0.09 to +0.71), +0.26 (0.00 to +0.55), -0.01, -0.13 (-0.39 to +0.11). So the timing has no measurable benefit, as in the earlier test of the decades rule.
+  - Tuned configurations, 1 run per function: K 20 and 200 median difference about 0. A hint in best_rot (-0.4 to -1.0) was not confirmed with 4 new seeds (+0.07 to +0.54, all intervals include 0).
+  - **K tuned together with the upper bound `number_of_mutation_candidate_solutions` (`rt2.py`, asked by the user): still no gain over a tuned bound.** Default options, 16 offspring, 40 rules x bounds (2 to 32; the library allows 16), 30 runs each:
+    a short K needs a higher bound (best 32 for K 5, 20 and 100; 12 for the first-population rule, K 500 and the constant number), so the comparisons above at the default bound of 8 were unfair to it. Best scores: K 20 -3.29, first population -3.04,
+    constant 12 -3.40. New seeds, 80 pairs: K 20 with 32 against the first-population rule with 12: +0.09 (-0.12 to +0.32), with the default 8: -0.03 (-0.26 to +0.23), against a constant 11 (about the same share, 69 %): +0.20 (-0.04 to +0.41).
+    K 100 with 32: -0.05 / -0.17 / +0.06. 50 variables, 30 pairs, K 20 with 32: +0.24 (-0.13 to +0.64) / 0.00 (-0.46 to +0.46) / +0.06 (-0.19 to +0.27).
+  - Tuned configurations pmrcost_sep and pmrcost_non, 80 pairs, new seeds: K 20 with 4 x the tuned bound against the rule as tuned -0.12 (-0.40 to +0.11), against a constant number with the same share (16 %) -0.04 (-0.35 to +0.27).
+    **Less sensitive to a bound that is too high:** with 4 x the tuned bound the first-population rule loses 1.27 (+1.04 to +1.46), K 20 nothing; K 20 against it at that bound -1.40 (-1.66 to -1.13). Nearly all of it in pmrcost_non (-2.51, pmrcost_sep -0.28).
+    The reason is the smaller mutated share (17 % instead of 48 %): the constant number with that share is as good. Same finding as for the decades rule: it repairs a bound that is too high, it does not replace tuning it.
+  - Limits: 20 variables, 50 only for the default options; two tuned configurations in the joint tuning; only K 20 and 200 there; the other options were not tuned again.
+  - Side result (`lb.py`, 20 pairs, one screen, default options with adaptive_step alone): the same reference in the success target against a constant 5 % target: cost diversity K 5 -0.25 (-0.44 to -0.07), 20 -0.46 (-0.96 to +0.02),
+    100 and 500 about 0; one target per variable by its columnar diversity: -0.17 to +0.26. Not confirmed on new seeds, not run at 50 variables (stopped). In the step width, the variable selection and the number of mutated variables: +0.04 to +0.27, no gain.
+- **Diversity relative to K generations ago for the success target of adaptive_step (2026-12-28, asked by the user): no gain over a constant target; the level of the target is what matters.** `analysis/diversity_usage/tg.py`: adaptive_step as
+  the only mutator, default options otherwise, 2,000 evaluations per variable, mean log10 area gap, 95 % interval, negative = better. The target moves between a low rate (converging) and a high rate (steady diversity; fixed at 20 % in the library).
+  K was tuned together with both rates (K 5, 20, 100, 500; 1 or 5 % to 10 or 20 %; constant targets of 1 to 20 % tuned the same way), then the best settings were compared on new seeds (80 pairs at 20 variables, 60 at 10 and 50).
+  - 20 variables: the best in the tuning, cost diversity K 20 with 1-10 % (-0.45 against the best constant, not significant), was not confirmed: +0.13 (-0.23 to +0.53) against a constant 7 % (about its own mean). K 5 with 5-20 %: -0.08 (-0.36 to +0.18)
+    against 7 %, -0.09 against 10 %, -0.17 (-0.51 to +0.17) against 15 %. All settings lie within 0.35 orders there.
+  - 50 variables: the high rate of 20 % caused the failure of the lookback (score -0.1). With 1-10 % it works (-3.7 to -4.0), but it is still +1.48 (+0.82 to +2.07) worse than a constant 5 %, +0.44 (0.00 to +0.86) worse than 7 %. K 500 with 1-10 %: +0.41
+    (-0.12 to +0.93) against 5 %. Constant 2 / 3 / 7 % against 5 %: +0.95 / +0.56 / +1.03; 10 % collapsed in the tuning (+4.0 against 2 %).
+  - Direction: K 20 with 1-10 % inverted (high while converging) is the same at 20 variables (+0.13, -0.22 to +0.51) and 1.40 (0.74 to 2.03) better at 50, where its mean target is lower. So the level explains the difference, not the diversity.
+  - Columnar diversity, one target per variable, K 5 with 5-20 %: +0.16 (0.00 to +0.36) against 7 %; with the values shuffled between the variables -0.03, so the right variable is no advantage (real against shuffled +0.19, +0.05 to +0.37).
+  - The library's option (first population, 5-20 %) against a constant 5 %: -0.02 (-0.25 to +0.22) at 20, +0.10 (-0.54 to +0.77) at 50, -0.06 at 10 variables.
+  - Constant targets: 10 variables 15 % is best (-0.33 against 5 %), 20 variables 7 to 15 % (-0.13 to -0.23 against 5 %), 50 variables 5 %. The best target falls with the number of variables; 5 % is the safe choice of those tested.
+  - Four configurations tuned with adaptive_step (2 seeds, 60 pairs): their usual 20 % is as good as or better than every other target (+0.25 to +2.01), best_rot no significant difference. A target of 1.27 % (tuned for best_rot) is bad for the other three.
+  - Limits: shifted functions for the default options; a separate tuning per number of variables was not done for K beyond 20 and 50; K 5 was not run at 50 variables.
 - Limits: intervals of about +-0.3 orders, so smaller effects are not excluded; every configuration was tuned for the old measures; 2-3 runs per function and configuration.
 
 ## 2-variable campaign (2,000 evaluations per variable = 4,000 evaluations; started 2026-12-21)
