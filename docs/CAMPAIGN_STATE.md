@@ -1,6 +1,6 @@
 # State of the 20-variable, 2,000-evaluations-per-variable tuning campaign
 
-Last updated 2026-12-27. This file is the hand-off between computers: what was decided, what has run, what the results are and what is
+Last updated 2026-12-28. This file is the hand-off between computers: what was decided, what has run, what the results are and what is
 left. The skills in `.claude/skills/` describe how to do the work; this file says where it stands. Update it whenever a step finishes.
 
 ## The two goals
@@ -51,6 +51,7 @@ a failed configuration gets the penalty log10 = 6. Code: `gadapt_hpo/evaluation.
 | GAdapt 0.6.7 retune (`gadapt_067`) | 100 (20), warm start from the full6 2000/variable studies | full7 |
 | GAdapt separable, three diversity rules (`gadapt_dvdiv`) | 400 (40), 10 warm starts, separable only, top 5 validated, gadapt 0.6.7 | dvdiv-pd |
 | GAdapt 0.6.10 retune (`gadapt_0610`) | 100 (20), rotated only, warm start from the full7 rotated study | full8 |
+| GAdapt 0.6.11 retune (`gadapt_0611`) | 150 (25), all three groups, 23 warm starts from the current winners (see below) | full7-0611 |
 
 Runs per function and trial: separable and non-separable 8, rotated (all ten functions, shifted and rotated) 4; 4 instances.
 Validation: the top 3 trials with 10 fresh-seed runs per function, plus the baseline and the extras of `campaign_20d_2000.json` (the
@@ -78,6 +79,7 @@ Study names: `<strategy>-<separable|nonseparable|all>-20d-2000-<shifted|shifted-
 | GAdapt 0.6.7 retune (full7, `gadapt_067`) | done 2026-12-20 | commit f3938d2 (non-separable trial 78, rotated 91; separable unchanged), pushed |
 | GAdapt separable dvdiv-pd (`gadapt_dvdiv`) | done 2026-12-21 | commit 09168b4 (separable trial 303; rebased from f31c086) and 9bde072 (version notes), **not pushed** |
 | GAdapt 0.6.10 retune, rotated (full8, `gadapt_0610`) | done 2026-12-25 | commit d13891d (rotated trial 90), pushed |
+| GAdapt 0.6.11 retune (full7-0611, `gadapt_0611`) | finished 2026-12-28 04:12; no group beats its current `_20d` winner (see below) | - |
 | Cross-comparison | not started | - |
 
 The five gadapt_experiments commits above (3897eb3, b77b002, abcd317, 835a579, 2c87c0d) are pushed to GitHub (2026-12-20). Every `_20d`
@@ -373,6 +375,127 @@ advantage belongs to the large population, which adaptive_step does not use. tri
   of the budget; the saturation resets make it jump back.
 - Alternative measures (`scripts/measures.py`: columnar_linear, columnar_lookback, parent_structural_spread, parent_cost_rank) are not
   compared yet (`scripts/compare.py`; a 1-run smoke test only).
+
+### GAdapt 0.6.11 retune (full7-0611; started 2026-12-27)
+
+The user's request: retune GAdapt for the three 20-variable groups with the options of 0.6.11, including
+number_of_mutation_candidate_solutions, starting from the current winners ("happy paths"). The user's choices: the base space is full7
+(not full8), adaptive_step is allowed and at least one diversity rule is required (the rule of full6). gadapt 0.6.11 from PyPI is
+vendored in `vendor/gadapt-0.6.11` (the same code as the library repository at 19c4d2b; the wheel has CRLF line endings).
+
+The space `full7-0611` (`gadapt_hpo/search_space.py`) is full7 with:
+- number_of_mutation_candidate_solutions (int 1-128, log) instead of the percentage. A configuration of another space is converted to the
+  number GAdapt makes of its percentage (`mutation_candidates_from_percentage`, checked against GAOptions of 0.6.11 in the tests). Without
+  the lookback it must be at most the kept candidate solutions minus the immigration (`full7_0611_violation`: penalty, not run);
+- pmr_lookback + population_mutation_rate_diversity_lookback (1-100, log), only with a diversity rule in population_mutation_rate;
+- pmr_cost_decades + population_mutation_rate_cost_decades (2-64, log), only with cost_diversity in the rate and without the lookback.
+
+Warm starts (`campaign_20d_2000.json`, "gadapt_0611"): each winner as it is, with lookback 20 and the number raised to 2x its offspring
+(at most 128; README: the lookback mutates fewer, so the best bound is higher), and with 16 cost decades and the number at its limit
+(README: 16 decades with 100 %); a variant only where the rate has the rule it needs.
+
+| Group | Winners | Warm starts | Extra in the validation |
+|---|---|---|---|
+| Separable | dvdiv 303, dvdiv 245, 196 | 9 | dvdiv trial 303 (current `_20d`) |
+| Non-separable | 067 trial 78, 067 trial 1, noas 189 (189 has no diversity rule in its rate: as it is only) | 7 | 067 trial 78 (current `_20d`) |
+| Rotated | 067 trial 91, 0610 trial 90 without its learned coordinates (not in full7), noas 226 (91 and 90 have no cost_diversity in the rate: no decades variant) | 7 | 0610 trial 90 (current `_20d`, with learned coordinates) |
+
+The extras run with 0.6.11, whose parent diversity fixes change configurations with parent_diversity selection (303, 245, 78, 1, 226).
+Run: `campaign.py tune gadapt_0611` (resume: the same command).
+
+Results (finished 2026-12-28; validation: 10 fresh runs per function, lower is better; the warm starts are trials 1.. in the order of
+the table above: each winner as it is, with the lookback, with the decades):
+
+| Group | Baseline | top1 | top2 | top3 | Current `_20d` winner under 0.6.11 |
+|---|---|---|---|---|---|
+| Separable | -4.440 | trial 1 (= 303 as it is) -9.007 | trial 122 -8.803 | trial 115 -8.975 | dvdiv 303: -9.007 |
+| Non-separable | -1.183 | trial 128 -4.592 | trial 4 (= 067 trial 1 as it is) -4.673 | trial 79 -4.595 | 067 trial 78: -4.869 |
+| Rotated | -0.026 | trial 115 -1.861 | trial 76 -2.445 | trial 118 -1.775 | 0610 trial 90 (learned coordinates): -3.660 |
+
+- No new option wins a group; the `_20d` configurations stay as they are. 0.6.11's parent diversity fixes do not hurt the current
+  winners: 303 -9.007 (as before), 78 -4.869 (-4.87 before), 90 -3.660 (-3.51 before, other seeds).
+- The search uses the new options: separable top 20 (optimization scores) 17 with the lookback (top2/top3: lookback 91-95, cost
+  diversity + random, but -8.8/-9.0 vs -9.007); non-separable top 20: 15 with cost decades (4.9-5.6; trials 128 and 79, small
+  populations 5-7, 1-2 mutation candidates), but they score -5.13/-5.05 in the optimization and -4.59/-4.60 validated (optimization seeds
+  overfitted); rotated top 20: 18 with the lookback (11-85) and the columnar rate, populations 95-134 and 60-127 mutation candidates,
+  which only works with the lookback (the number may exceed the kept minus immigration).
+- Rotated is limited by full7: without learned coordinates the best is -2.45 against -3.66 for trial 90. A rotated study on full8 + the
+  0.6.11 options (trial 90 with the lookback as warm start) is the open question.
+
+Why the diversity-driven number of mutated candidate solutions does not help (analysis 2026-12-28; traces of every generation with
+gadapt 0.6.11, scratchpad scripts `trace_pmr.py`, `constant_all.py`, `sep_rules.py`, not kept in the repository):
+- GAdapt mutates only the current offspring (`_get_unallocated_candidate_solutions`), so the number in effect is min(number, offspring).
+  The winners are steady-state GAs: number_of_crossover_parents = max(2, round(elites x crossover_parents_ratio)) gives 2 offspring per
+  generation for 303 (pop 14, 20 000 generations) and 1 for 78 and 128 (40 000 generations); rotated winners have 28-60. With 1-2
+  offspring the number can only say "mutate this child or not".
+- Measured against the first population the rate is 1.0 after the first quarter of a run (cost and columnar diversity fall by orders of
+  magnitude early), and the number is at least the offspring, so the diversity rule is the constant "mutate every offspring". The
+  composed rate picks one rule per generation at random (all winners have random + strict as well), so it drives a third of them.
+- The lookback measures how fast the diversity falls, not how low it is: during steady convergence the ratio is about constant and at
+  stagnation it goes to 1, so the rate goes to 0 (303 with lookback 20: rate 0.39 -> 0.00 by the last quarter; 78 on Griewank: 0 from the
+  second quarter). It mutates less exactly when the search is stuck. Cost decades start at 0 and mutate fewer offspring early, which
+  the area score punishes. In the paired warm starts the lookback is worse in 7 of 8 pairs and the decades in 5 of 5.
+- Where the lookback ranks high (rotated top 20: 18; trial 76) it is a way past the kept-minus-immigration limit: trial 76 has number 127
+  and 28 offspring, so it mutates 26.7-27.4 of 28 per generation, the rule hardly matters.
+- Constant "mutate every offspring" (strict only), same seeds, 10 runs: 78 -4.599 -> -4.807, 128 -4.825 -> -4.570, rotated trial 1
+  -2.520 -> -2.406, trial 76 -2.070 -> -2.306: within the seed noise (about +-0.25; trial 76 validated -2.445 on other seeds), so the
+  diversity rule adds nothing there. Separable 303 is the exception: -8.980 -> -7.064, all on high-conditioned elliptic (-8.53 -> -0.95):
+  it needs some unmutated crossover children. The rule sets of 303: random only -8.962, random + strict -8.979, cost + random -8.998,
+  cost diversity only -7.614 (elliptic -1.82). The random number, not the cost diversity, leaves those children unmutated.
+
+### Controlled test of the rate rules: population size and stagnating functions (2026-12-28; `analysis/rate_rules/`)
+
+Question: with many offspring per generation, does setting the mutated share from diversity help? Only the rate rule changes. Each base fixes the
+population, elitism, parents, immigration and a random mutation selection, with the limit equal to the offspring count:
+B32 (baseline, population 32, 16 offspring), B128 (population 128, 64 offspring), T254 (rotated warm-start trial 5, population 254, 60 offspring).
+
+There are 15 arms: constants 10/25/50/75/100 %, random, cost and columnar against the first population, cost decades 8/16, cost and columnar
+lookback 5/20, and `stag` (patched, not GAdapt: s/(s+10) of the offspring, s = generations without improvement).
+
+There are 4 groups. Besides the three 20D groups, a "stagnating" group: BBOB f7, f20, f21, f22, f24. A probe showed GAdapt stuck there for
+45-100 % of a 40,000-evaluation run; f16 and f23 were left out as rugged rather than deceptive. 10 runs per function, same seeds for every arm;
+11,250 runs, 0 errors. "Matched" = the constants interpolated at the arm's own share in the same run, so it measures the timing, not the amount.
+
+- **The best amount depends on the base, not on the group.** The best constant is 75-100 % in B32 and B128, but 10-25 % in T254 (more immigrants
+  and elites). For example, rotated: B32 100 % -0.065, T254 10 % -2.199, where 100 % gives -0.224. No single constant is right everywhere:
+  the mean regret against the best constant is const50 +0.21, const75 +0.30, const25 +0.44.
+- **The timing almost never helps.** Pooled over 750 paired runs per rule, against the matched constant:
+
+  | Rule | Difference | p | Runs better |
+  |---|---|---|---|
+  | costlb5 | -0.09 | 0.0003 | 52 % |
+  | costlb20 | -0.09 | 0.0002 | 53 % |
+  | collb20 | -0.07 | 6e-6 | 53 % |
+  | cdec16 | -0.06 | 0.45 | |
+  | random | -0.11 | 0.19 | |
+  | collb5 | +0.01 | | |
+  | columnar | +0.06 | | |
+  | cdec8 | +0.08 | 2e-9 | |
+  | cost | +0.10 | 0.0007 | |
+  | stag | +0.32 | 2e-27 | 25 % |
+
+  The lookback is better by about 0.1 order, which is small next to the seed noise and to the choice of amount. Mutating more after a stall
+  (`stag`) is clearly worse.
+- **Against the best constant, one significant gain in 12 cells:** collb20, non-separable T254, -0.18 (p 0.009). costlb5 separable T254 -0.21
+  (p 0.2) and random stagnating B32 -0.31 (p 0.19) are not significant.
+- **Robustness is where the rules help.** Mean regret over the 12 cells (worst cell in brackets): random +0.10 (+0.43), collb20 +0.10 (+0.45),
+  const50 +0.21 (+0.42), collb5 +0.22, cdec16 +0.29, const75 +0.30 (+1.18), costlb20 +0.36, costlb5 +0.41, cdec8 +0.45, cost +0.60 (+1.98),
+  columnar +0.81 (+3.42), stag +1.20. collb20 (a diversity rule) and random follow the best amount across bases better than any fixed share.
+  The cost and columnar rules against the first population saturate at 90-100 % and lose badly in T254.
+- **Shares over the run (quarters):**
+  - Cost and columnar rules: reach 90-100 % from Q2.
+  - Cost decades: rise (cdec8 B32 separable 56→99 %).
+  - Cost lookback in B32: falls to zero (31→0 % separable), because the cost range stops shrinking.
+  - Columnar lookback in B32: rises (40→91 %).
+  - In B128 and T254 both lookbacks stay roughly flat (15-50 %). The larger population keeps changing relative to K generations ago, and that is
+    where the lookback comes closest to the best constant.
+- **Stagnating functions do not respond to the rate.** All constants lie within 0.25-0.3 of each other in every base (B32 0.74-0.98,
+  T254 0.33-0.63), and no rule differs significantly from the best constant except `stag` (worse). Escaping distant local minima is not
+  a matter of how many offspring are mutated.
+- **Conclusion for the research goal:** choosing the amount of mutation is what matters (up to 2.9 orders on separable B32/B128), and a
+  diversity rate does not beat a tuned constant. A larger population and more parents do not change this; the lookback gains about 0.1–0.3
+  there. The defensible claim is robustness: the columnar lookback (20) stays near the best amount without tuning, about as well as the
+  random rate and better than any fixed share. The best constant was chosen on the same runs, so its regrets are slightly optimistic for the constants.
 
 ### Diversity measures: rate, selection and step (2026-12-26)
 

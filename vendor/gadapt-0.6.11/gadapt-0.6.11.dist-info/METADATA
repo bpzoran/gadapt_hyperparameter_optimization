@@ -1,0 +1,14 @@
+Metadata-Version: 2.4
+Name: gadapt
+Version: 0.6.11
+Summary: Self-Adaptive Genetic Algorithm
+License-File: LICENSE
+Author: Zoran Jankovic
+Author-email: bpzoran@yahoo.com
+Requires-Python: >=3.12,<4.0
+Classifier: Programming Language :: Python :: 3
+Classifier: Programming Language :: Python :: 3.12
+Classifier: Programming Language :: Python :: 3.13
+Classifier: Programming Language :: Python :: 3.14
+Classifier: Programming Language :: Python :: 3.15
+Requires-Dist: numpy (==1.26.4)

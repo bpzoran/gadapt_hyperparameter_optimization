@@ -155,7 +155,7 @@ def test_comparison_variants_are_parsed_and_checked():
 def test_columnar_search_space_extends_the_standard_one_and_contains_the_baseline():
     from gadapt_hpo.search_space import PARAMETERS_COLUMNAR, SEARCH_SPACES
     from gadapt_hpo.search_space import DIVERSITY_SPACES
-    assert set(SEARCH_SPACES) == {"standard", "columnar", "full", "full2", "full3", "full4", "full5", "full6", "full7", "full8", "dvdiv-pd", "full6-noas", "as3", "full7-pair", *DIVERSITY_SPACES}
+    assert set(SEARCH_SPACES) == {"standard", "columnar", "full", "full2", "full3", "full4", "full5", "full6", "full7", "full8", "dvdiv-pd", "full6-noas", "as3", "full7-pair", "full7-0611", *DIVERSITY_SPACES}
     standard = {p.name: p for p in PARAMETERS}
     for p in PARAMETERS_COLUMNAR:
         if p.kind == "categorical":
@@ -878,3 +878,90 @@ def test_the_as3_bbob_study_warm_starts_have_the_three_adaptive_steps():
             assert value in p.choices if p.kind == "categorical" else p.low <= value <= p.high, name
     for config in entry["extras"].values():
         assert infeasibility(config) is None
+
+
+def test_full7_0611_space_uses_the_number_of_mutation_candidate_solutions_and_one_reference_of_the_rate():
+    import optuna
+    from gadapt_hpo import search_space as sp
+    from gadapt_hpo.strategies import STRATEGIES
+    baseline = STRATEGIES["gadapt"].baseline_for("full7-0611")
+    assert baseline["number_of_mutation_candidate_solutions"] == 8  # what GAdapt makes of the defaults (32, 50 %, 50 %)
+    assert sp.space_violation(baseline, "full7-0611") is None
+    # the baseline names every parameter of the space, so the report can mark the values that differ from it
+    assert {p.name for p in STRATEGIES["gadapt"].parameters("full7-0611")} <= set(baseline)
+    from gadapt_hpo.reporting import format_config
+    lookback = {**baseline, "pmr_cost_diversity": True, "pmr_lookback": True, "population_mutation_rate_diversity_lookback": 20}
+    import re
+    assert re.search(r"population_mutation_rate_diversity_lookback +=  ?20$", format_config(lookback, "gadapt", "full7-0611"), re.M)
+    # above the kept candidate solutions minus the immigration only with the lookback
+    too_many = {**baseline, "number_of_mutation_candidate_solutions": 17}
+    assert sp.space_violation(too_many, "full7-0611")
+    assert sp.space_violation({**too_many, "pmr_lookback": True}, "full7-0611") is None
+    # a configuration of another space keeps its number of mutation candidate solutions
+    old = {**sp.BASELINE_V5, "population_size": 14, "keep_elitism_percentage": 28.3, "percentage_of_mutation_candidate_solutions": 64.0}
+    start = STRATEGIES["gadapt"].start_configuration(old, "full7-0611")
+    assert "percentage_of_mutation_candidate_solutions" not in start
+    assert start["number_of_mutation_candidate_solutions"] == sp.mutation_candidates_from_percentage(old) == 3
+    study = optuna.create_study(sampler=optuna.samplers.RandomSampler(seed=11))
+    seen = set()
+    for _ in range(300):
+        trial = study.ask()
+        config = sp.suggest(trial, "full7-0611")
+        c = sp.complete_v5(config)
+        options = gadapt_options(c)
+        assert "percentage_of_mutation_candidate_solutions" not in options
+        assert options["number_of_mutation_candidate_solutions"] == config["number_of_mutation_candidate_solutions"]
+        lookback = "population_mutation_rate_diversity_lookback" in options
+        decades = "population_mutation_rate_cost_decades" in options
+        assert not (lookback and decades)
+        assert not lookback or c["pmr_cost_diversity"] or c["pmr_columnar"]
+        assert not decades or c["pmr_cost_diversity"]
+        seen.add((lookback, decades))
+        assert set(config) == {p.name for p in sp.active_parameters(c, "full7-0611")}
+        study.tell(trial, 0.0)
+    assert seen == {(False, False), (True, False), (False, True)}
+
+
+def test_full7_0611_options_are_accepted_by_gadapt_0611_with_the_number_it_makes_of_the_percentage():
+    import json
+    import subprocess
+    import sys
+    from pathlib import Path
+    import optuna
+    from gadapt_hpo import search_space as sp
+    root = Path(__file__).resolve().parent.parent
+    vendor = root / "vendor" / "gadapt-0.6.11"
+    if not vendor.exists():
+        pytest.skip("gadapt 0.6.11 is not vendored")
+    study = optuna.create_study(sampler=optuna.samplers.RandomSampler(seed=3))
+    runs, percentages = [], []
+    while len(runs) < 12:
+        trial = study.ask()
+        config = sp.suggest(trial, "full7-0611")
+        study.tell(trial, 0.0)
+        if sp.space_violation(config, "full7-0611") is None and sp.infeasibility(config) is None:
+            runs.append(gadapt_options(sp.complete_v5(config)))
+    for population_size, keep, immigration, percentage in ((14, 28.3, 0, 64.0), (11, 89.1, 0, 93.2), (254, 76.3, 3, 5.8), (32, 50.0, 0, 100.0)):
+        config = {**sp.BASELINE_V5, "population_size": population_size, "keep_elitism_percentage": keep, "immigration_number": immigration,
+                  "percentage_of_mutation_candidate_solutions": percentage}
+        percentages.append((gadapt_options(sp.complete_v5(config)), sp.mutation_candidates_from_percentage(config)))
+    script = """
+import json, sys
+from gadapt.ga import GA
+from gadapt.ga_model.ga_options import GAOptions
+runs, percentages = json.loads(sys.stdin.read())
+def ga(options):
+    g = GA(cost_function=lambda x: sum(v * v for v in x), exit_check="evaluations", max_evaluations=300, **options)
+    for _ in range(20):
+        g.add(-5.0, 5.0)
+    return g
+for options in runs:
+    r = ga(options).execute()
+    assert r.success, (r.message, options)
+print(json.dumps([GAOptions(ga(options)).number_of_mutation_candidate_solutions for options, _ in percentages]))
+"""
+    env = {**__import__("os").environ, "PYTHONPATH": str(vendor), "PYTHONWARNINGS": "ignore"}
+    out = subprocess.run([sys.executable, "-c", script], input=json.dumps([runs, percentages]), capture_output=True, text=True,
+                         env=env, cwd=root, timeout=600)
+    assert out.returncode == 0, out.stderr[-3000:]
+    assert json.loads(out.stdout.strip().splitlines()[-1]) == [number for _, number in percentages]

@@ -67,13 +67,17 @@ STRATEGIES = {"gadapt": (250, 40, "full6"), "pygad_random": (200, 30, "native"),
               "gadapt_noas": (250, 40, "full6-noas"),
               # GAdapt with adaptive_step and cost_diversity together in the mutation of the decision variables (non-separable only)
               "gadapt_pair": (200, 30, "full7-pair"),
+              # GAdapt 0.6.11: the full7-0611 space (full7 with number_of_mutation_candidate_solutions instead of the percentage and the
+              # lookback or the cost decades of the population mutation rate), warm-started from the current winners and the same with
+              # the new options on (campaign JSON "gadapt_0611")
+              "gadapt_0611": (150, 25, "full7-0611"),
               # GAdapt on the rotated BBOB functions
               "gadapt_bbob": (250, 40, "full6"),
               # the same with adaptive_step required in the rate, the selection and the mutator of the decision variables (gadapt 0.6.9)
               "gadapt_bbob_as3": (250, 40, "as3")}
 # strategy -> (the strategy of gadapt_hpo, the vendored gadapt it runs with)
 VENDORS = {"gadapt_067": ("gadapt", "gadapt-0.6.7"), "gadapt_0610": ("gadapt", "gadapt-0.6.10"),
-           "gadapt_dvdiv": ("gadapt", "gadapt-0.6.7"), "gadapt_noas": ("gadapt", "gadapt-0.6.7"), "gadapt_pair": ("gadapt", "gadapt-0.6.7"),
+           "gadapt_dvdiv": ("gadapt", "gadapt-0.6.7"), "gadapt_noas": ("gadapt", "gadapt-0.6.7"), "gadapt_pair": ("gadapt", "gadapt-0.6.7"), "gadapt_0611": ("gadapt", "gadapt-0.6.11"),
            "gadapt_bbob": ("gadapt", "gadapt-0.6.7"), "gadapt_bbob_as3": ("gadapt", "gadapt-0.6.9")}
 # strategy -> the groups it tunes (default: all three) and how many of its best trials are validated (default 3)
 GROUPS_OF = {"gadapt_dvdiv": ("separable",), "gadapt_pair": ("nonseparable",), "gadapt_0610": ("rotated",), "gadapt_bbob": ("bbob_rotated",),
