@@ -155,7 +155,7 @@ def test_comparison_variants_are_parsed_and_checked():
 def test_columnar_search_space_extends_the_standard_one_and_contains_the_baseline():
     from gadapt_hpo.search_space import PARAMETERS_COLUMNAR, SEARCH_SPACES
     from gadapt_hpo.search_space import DIVERSITY_SPACES
-    assert set(SEARCH_SPACES) == {"standard", "columnar", "full", "full2", "full3", "full4", "full5", "full6", "full7", "full8", "dvdiv-pd", "full6-noas", "as3", "full7-pair", "full7-0611", *DIVERSITY_SPACES}
+    assert set(SEARCH_SPACES) == {"standard", "columnar", "full", "full2", "full3", "full4", "full5", "full6", "full7", "full8", "dvdiv-pd", "full6-noas", "as3", "full7-pair", "full7-0611", "full7-0612", "full8-0613", *DIVERSITY_SPACES}
     standard = {p.name: p for p in PARAMETERS}
     for p in PARAMETERS_COLUMNAR:
         if p.kind == "categorical":
@@ -965,3 +965,98 @@ print(json.dumps([GAOptions(ga(options)).number_of_mutation_candidate_solutions 
                          env=env, cwd=root, timeout=600)
     assert out.returncode == 0, out.stderr[-3000:]
     assert json.loads(out.stdout.strip().splitlines()[-1]) == [number for _, number in percentages]
+
+
+def test_full7_0612_space_requires_same_parents_and_passes_the_tolerance_only_when_it_is_not_the_default():
+    import json
+    import os
+    import subprocess
+    import sys
+    from pathlib import Path
+    import optuna
+    from gadapt_hpo import search_space as sp
+    from gadapt_hpo.strategies import STRATEGIES
+    strategy = STRATEGIES["gadapt"]
+    baseline = strategy.baseline_for("full7-0612")
+    assert sp.space_violation(baseline, "full7-0612") is None
+    assert {p.name for p in strategy.parameters("full7-0612")} <= set(baseline)
+    assert sp.space_violation({**baseline, "population_mutation_selection": "random"}, "full7-0612")
+    assert "same_parents_tolerance" not in gadapt_options(sp.complete_v5(baseline))
+    assert gadapt_options(sp.complete_v5({**baseline, "same_parents_tolerance": 1e-3}))["same_parents_tolerance"] == 1e-3
+    # a configuration of an earlier space keeps the default
+    assert sp.complete_v5(sp.BASELINE_V5)["same_parents_tolerance"] == 5e-9
+    study = optuna.create_study(sampler=optuna.samplers.RandomSampler(seed=5))
+    runs = []
+    for _ in range(200):
+        trial = study.ask()
+        config = sp.suggest(trial, "full7-0612")
+        study.tell(trial, 0.0)
+        c = sp.complete_v5(config)
+        assert "same_parents" in c["population_mutation_selection"]
+        if sp.space_violation(config, "full7-0612") is None and sp.infeasibility(config) is None and len(runs) < 40:
+            runs.append(gadapt_options(c))
+    root = Path(__file__).resolve().parent.parent
+    vendor = root / "vendor" / "gadapt-0.6.12"
+    if not vendor.exists():
+        pytest.skip("gadapt 0.6.12 is not vendored")
+    script = ("import json,sys\nfrom gadapt.ga import GA\nbad=[]\n"
+              "for o in json.load(sys.stdin):\n"
+              "    try:\n"
+              "        ga = GA(cost_function=lambda a: sum(v * v for v in a), exit_check='evaluations', max_evaluations=300, **o)\n"
+              "        for i in range(20): ga.add(-5.0, 5.0)\n"
+              "        r = ga.execute()\n"
+              "        assert r.success, r.messages\n"
+              "    except Exception as e:\n"
+              "        bad.append(f'{type(e).__name__}: {e}')\n"
+              "print(json.dumps(bad[:3]))\n")
+    done = subprocess.run([sys.executable, "-c", script], input=json.dumps(runs), capture_output=True, text=True,
+                          env={**os.environ, "PYTHONPATH": str(vendor)}, timeout=600)
+    assert done.returncode == 0, done.stderr
+    assert json.loads(done.stdout.strip().splitlines()[-1]) == []
+
+
+def test_full8_0613_space_always_uses_the_directional_diversity():
+    import json
+    import os
+    import subprocess
+    import sys
+    from pathlib import Path
+    import optuna
+    from gadapt_hpo import search_space as sp
+    from gadapt_hpo.strategies import STRATEGIES
+    strategy = STRATEGIES["gadapt"]
+    baseline = strategy.baseline_for("full8-0613")
+    assert sp.space_violation(baseline, "full8-0613") is None
+    assert sp.space_violation({**baseline, "directional_diversity_probability": 0.0}, "full8-0613")
+    assert gadapt_options(sp.complete_v5(baseline))["directional_diversity_probability"] == 1.0
+    assert "directional_diversity_probability" not in gadapt_options(sp.complete_v5(sp.BASELINE_V5))
+    enqueued = strategy.start_configuration(baseline, "full8-0613")
+    assert enqueued["directional_diversity_probability"] == 1.0 and enqueued["population_size"] == 100
+    study = optuna.create_study(sampler=optuna.samplers.RandomSampler(seed=5))
+    runs = []
+    for _ in range(300):
+        trial = study.ask()
+        config = sp.suggest(trial, "full8-0613")
+        study.tell(trial, 0.0)
+        c = sp.complete_v5(config)
+        assert c["directional_diversity_probability"] > 0
+        if sp.space_violation(config, "full8-0613") is None and sp.infeasibility(config) is None and len(runs) < 60:
+            runs.append(gadapt_options(c))
+    root = Path(__file__).resolve().parent.parent
+    vendor = root / "vendor" / "gadapt-0.6.13"
+    if not vendor.exists():
+        pytest.skip("gadapt 0.6.13 is not vendored")
+    script = ("import json,sys\nfrom gadapt.ga import GA\nbad=[]\n"
+              "for o in json.load(sys.stdin):\n"
+              "    try:\n"
+              "        ga = GA(cost_function=lambda a: sum(v * v for v in a), exit_check='evaluations', max_evaluations=1500, **o)\n"
+              "        for i in range(20): ga.add(-5.0, 5.0)\n"
+              "        r = ga.execute()\n"
+              "        assert r.success, r.messages\n"
+              "    except Exception as e:\n"
+              "        bad.append(f'{type(e).__name__}: {e}')\n"
+              "print(json.dumps(bad[:3]))\n")
+    done = subprocess.run([sys.executable, "-c", script], input=json.dumps(runs), capture_output=True, text=True,
+                          env={**os.environ, "PYTHONPATH": str(vendor)}, timeout=900)
+    assert done.returncode == 0, done.stderr
+    assert json.loads(done.stdout.strip().splitlines()[-1]) == []

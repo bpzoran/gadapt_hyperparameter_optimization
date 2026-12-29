@@ -320,6 +320,10 @@ V8_BASELINE_ONLY: dict[str, Any] = dict(learned_coordinates=False, learned_coord
 V11_BASELINE_ONLY: dict[str, Any] = dict(number_of_mutation_candidate_solutions=None, pmr_lookback=False,
                                          population_mutation_rate_diversity_lookback=20, pmr_cost_decades=False,
                                          population_mutation_rate_cost_decades=16.0)
+# the parameter of the full7-0612 space (gadapt 0.6.12), at the GAdapt default in every other space; see the full7-0612 section below
+V12_BASELINE_ONLY: dict[str, Any] = dict(same_parents_tolerance=5e-9)
+# the parameter of the full8-0613 space (gadapt 0.6.13), off in every other space; see the full8-0613 section below
+V13_BASELINE_ONLY: dict[str, Any] = dict(directional_diversity_probability=0.0)
 DV_FLAGS_WITHOUT_ADAPTIVE_STEP = ("dv_columnar", "dv_cost_diversity", "dv_random", "dv_normal_distribution")
 
 
@@ -342,18 +346,18 @@ BASELINE_V5: dict[str, Any] = {**BASELINE_V4, **V5_BASELINE_ONLY}
 
 
 def complete_v5(config: dict[str, Any]) -> dict[str, Any]:
-    return {**V5_BASELINE_ONLY, **V7_BASELINE_ONLY, **AS3_BASELINE_ONLY, **V8_BASELINE_ONLY, **V11_BASELINE_ONLY, **complete_v4(config)}
+    return {**V5_BASELINE_ONLY, **V7_BASELINE_ONLY, **AS3_BASELINE_ONLY, **V8_BASELINE_ONLY, **V11_BASELINE_ONLY, **V12_BASELINE_ONLY, **V13_BASELINE_ONLY, **complete_v4(config)}
 
 
 def is_v4(config: dict[str, Any]) -> bool:
     """Whether the configuration uses the separate rate and selection parameters of the full4 and full5 spaces."""
     return any(name in _V4_ONLY_NAMES or name in V5_BASELINE_ONLY or name in V7_BASELINE_ONLY or name in AS3_BASELINE_ONLY
-               or name in V8_BASELINE_ONLY or name in V11_BASELINE_ONLY
+               or name in V8_BASELINE_ONLY or name in V11_BASELINE_ONLY or name in V12_BASELINE_ONLY or name in V13_BASELINE_ONLY
                for name in config)
 
 
 def complete_v4(config: dict[str, Any]) -> dict[str, Any]:
-    unknown = set(config) - set(V4_PARAMETER_NAMES) - set(V5_BASELINE_ONLY) - set(V7_BASELINE_ONLY) - set(AS3_BASELINE_ONLY) - set(V8_BASELINE_ONLY) - set(V11_BASELINE_ONLY)
+    unknown = set(config) - set(V4_PARAMETER_NAMES) - set(V5_BASELINE_ONLY) - set(V7_BASELINE_ONLY) - set(AS3_BASELINE_ONLY) - set(V8_BASELINE_ONLY) - set(V11_BASELINE_ONLY) - set(V12_BASELINE_ONLY) - set(V13_BASELINE_ONLY)
     if unknown:
         raise ValueError(f"unknown parameters: {', '.join(sorted(unknown))}")
     c = {**BASELINE_V4, **config}
@@ -406,6 +410,12 @@ def _v4_options(c: dict[str, Any]) -> dict[str, Any]:
         options["population_mutation_rate_diversity_lookback"] = int(c["population_mutation_rate_diversity_lookback"])
     elif c.get("pmr_cost_decades") and c.get("pmr_cost_diversity"):
         options["population_mutation_rate_cost_decades"] = float(c["population_mutation_rate_cost_decades"])
+    # the option of gadapt 0.6.12 (full7-0612), passed only when it is not the default, so that the other configurations run with earlier releases
+    if float(c.get("same_parents_tolerance", 5e-9)) != V12_BASELINE_ONLY["same_parents_tolerance"]:
+        options["same_parents_tolerance"] = float(c["same_parents_tolerance"])
+    # the option of gadapt 0.6.13 (full8-0613), passed only when it is on
+    if float(c.get("directional_diversity_probability", 0.0)) > 0:
+        options["directional_diversity_probability"] = float(c["directional_diversity_probability"])
     return options
 
 
@@ -506,8 +516,10 @@ def diversity_violation(config: dict[str, Any]) -> Optional[str]:
     c = complete_v5(config)
     if (c["pmr_cost_diversity"] or c["pmr_columnar"] or c["csr_columnar"]
             or _has(c, "population_mutation_selection", "parent_diversity")
+            or _has(c, "population_mutation_selection", "same_parents")  # gadapt 0.6.12: it uses the parent structural diversity
             or _has(c, "candidate_solution_mutation_selection", "variable_columnar_diversity")
             or c["dv_columnar"] or c["dv_cost_diversity"]
+            or float(c["directional_diversity_probability"]) > 0  # gadapt 0.6.13
             or (c["dv_adaptive_step"] and float(c["adaptive_step_random_probability"]) > 0)):
         return None
     return "rejected: the configuration uses no diversity mutation rule"
@@ -786,6 +798,97 @@ def full7_0611_violation(config: dict[str, Any]) -> Optional[str]:
 
 
 # ---------------------------------------------------------------------------------------------------------------------------------------
+# The "full7-0612" space, for gadapt >= 0.6.12: full7-0611 with the "same_parents" mutation selection, which must be used (the question is
+# whether it helps), alone or with random and/or parent_diversity, and same_parents_tolerance (1e-10 - 0.3, log): the highest mean difference
+# of the values of the parents (relative to the range of each variable) at which they count as the same. must_mutate_for_same_parents is
+# tuned with it (True: every offspring of the same parents is mutated, even above the number).
+# ---------------------------------------------------------------------------------------------------------------------------------------
+SAME_PARENTS_SELECTIONS = ("same_parents", "same_parents, random", "same_parents, parent_diversity",
+                           "same_parents, parent_diversity, random")
+
+
+def _v12_parameters():
+    from dataclasses import replace
+
+    out = []
+    for p in PARAMETERS_FULL7_0611:
+        if p.name == "population_mutation_selection":
+            p = replace(p, choices=SAME_PARENTS_SELECTIONS)
+        if p.name == "must_mutate_for_same_parents":
+            p = replace(p, active_if=None)
+            out.append(p)
+            out.append(Parameter("same_parents_tolerance", "float", 1e-10, 0.3, log=True))
+            continue
+        out.append(p)
+    return tuple(out)
+
+
+PARAMETERS_FULL7_0612: tuple[Parameter, ...] = _v12_parameters()
+BASELINE_FULL7_0612: dict[str, Any] = {**BASELINE_FULL7_0611, **V12_BASELINE_ONLY, "population_mutation_selection": "same_parents"}
+
+
+def full7_0612_violation(config: dict[str, Any]) -> Optional[str]:
+    """Why the configuration breaks a rule of the full7-0612 space: the one of full7-0611, or no same_parents in the selection."""
+    violation = full7_0611_violation(config)
+    if violation:
+        return violation
+    if not _has(complete_v5(config), "population_mutation_selection", "same_parents"):
+        return "rejected: population_mutation_selection needs same_parents"
+    return None
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------------
+# The "full8-0613" space, for gadapt >= 0.6.13 (the user's request of 29.12.2026, non-separable and rotated functions): every option,
+# tuned from the beginning, with the directional diversity mutation always on (directional_diversity_probability 0.1 - 1). It is full8 with
+# the lookback or cost decades of the population mutation rate (0.6.11), the same_parents selection and its tolerance (0.6.12, optional
+# here) and a population of 16 - 1024: directional diversity needs clearly more kept candidate solutions than variables. No other diversity
+# rule is required.
+# ---------------------------------------------------------------------------------------------------------------------------------------
+SELECTIONS_0613 = (*SELECTION_CHOICES["population_mutation_selection"], *SAME_PARENTS_SELECTIONS)
+
+
+def _v13_parameters():
+    from dataclasses import replace
+
+    parent = lambda c: _has(c, "population_mutation_selection", "parent_diversity")
+    same = lambda c: _has(c, "population_mutation_selection", "same_parents")
+    new_rate = tuple(p for p in PARAMETERS_FULL7_0611 if p.name in (
+        "pmr_lookback", "population_mutation_rate_diversity_lookback", "pmr_cost_decades", "population_mutation_rate_cost_decades"))
+    out = [Parameter("directional_diversity_probability", "float", 0.1, 1.0)]
+    for p in PARAMETERS_FULL8:
+        if p.name == "population_size":
+            p = Parameter("population_size", "int", 16, 1024, log=True)
+        elif p.name == "population_mutation_selection":
+            p = replace(p, choices=SELECTIONS_0613)
+        elif p.name == "must_mutate_for_same_parents":
+            out.append(replace(p, active_if=lambda c: parent(c) or same(c)))
+            out.append(Parameter("same_parents_tolerance", "float", 1e-10, 0.3, log=True, active_if=same))
+            continue
+        out.append(p)
+        if p.name == "pmr_strict":
+            out.extend(new_rate)
+    return tuple(out)
+
+
+PARAMETERS_FULL8_0613: tuple[Parameter, ...] = _v13_parameters()
+# the defaults with the directional diversity, as the GAdapt README suggests to start: probability 1, population 100
+BASELINE_FULL8_0613: dict[str, Any] = {**BASELINE_V5, **V7_BASELINE_ONLY, **V8_BASELINE_ONLY, **V11_BASELINE_ONLY, **V12_BASELINE_ONLY,
+                                       "directional_diversity_probability": 1.0, "population_size": 100}
+del BASELINE_FULL8_0613["number_of_mutation_candidate_solutions"]
+
+
+def full8_0613_violation(config: dict[str, Any]) -> Optional[str]:
+    """Why the configuration does not use the directional diversity, or None. GAdapt uses it only with at least 4 kept candidate
+    solutions."""
+    c = complete_v5(config)
+    if not float(c["directional_diversity_probability"]) > 0:
+        return "rejected: directional_diversity_probability is 0"
+    if round(int(c["population_size"]) * (float(c["keep_elitism_percentage"]) / 100)) < 4:
+        return "rejected: fewer than 4 kept candidate solutions, GAdapt would not use the directional diversity"
+    return None
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------------
 # The "full6-noas" space (the user's rules of 21.12.2026 for the 2-variable campaign): full6 without adaptive_step. Every configuration
 # must still use at least one diversity mutation rule (full6_noas_violation), now without adaptive_step counting as one.
 # ---------------------------------------------------------------------------------------------------------------------------------------
@@ -869,7 +972,8 @@ def as3_violation(config: dict[str, Any]) -> Optional[str]:
 
 def is_v6_space(space: str) -> bool:
     """Whether the space is full6 or one of the spaces derived from it (full7, full8, as3, the diversity spaces, ...)."""
-    return (space in ("full6", "full7", "full8", "dvdiv-pd", "full6-noas", "as3", "full7-pair", "full7-0611")
+    return (space in ("full6", "full7", "full8", "dvdiv-pd", "full6-noas", "as3", "full7-pair", "full7-0611", "full7-0612",
+                     "full8-0613")
             or space in DIVERSITY_SPACES)
 
 
@@ -878,7 +982,9 @@ SPACE_CONSTRAINTS: dict[str, Callable[[dict[str, Any]], Optional[str]]] = {"full
                                                                        "full8": diversity_violation, "dvdiv-pd": dvdiv_pd_violation,
                                                                        "full6-noas": full6_noas_violation, "as3": as3_violation,
                                                                        "full7-pair": pair_violation,
-                                                                       "full7-0611": full7_0611_violation}
+                                                                       "full7-0611": full7_0611_violation,
+                                                                       "full7-0612": full7_0612_violation,
+                                                                       "full8-0613": full8_0613_violation}
 
 
 def space_violation(config: dict[str, Any], space: str) -> Optional[str]:
@@ -899,6 +1005,8 @@ SEARCH_SPACES: dict[str, tuple[Parameter, ...]] = {"standard": PARAMETERS, "colu
                                                    "as3": PARAMETERS_AS3,
                                                    "full7-pair": PARAMETERS_FULL7_PAIR,
                                                    "full7-0611": PARAMETERS_FULL7_0611,
+                                                   "full7-0612": PARAMETERS_FULL7_0612,
+                                                   "full8-0613": PARAMETERS_FULL8_0613,
                                                    **DIVERSITY_SPACES}
 
 

@@ -792,6 +792,14 @@ mean log10 area gap:
 - It hurts separable multimodal functions (Rastrigin, Levy), so it is off by default and is not meant for the separable group.
 - Not done: a study with the option in the search space (it needs a release of gadapt first; no search space has it yet), and no `_20d` file was changed.
 
+## GAdapt 0.6.12: the `same_parents` mutation selector (2026-12-29)
+
+No evidence that it helps. Paired test (19,400 runs): choosing same-parent offspring, with the number mutated held equal, changes
+the mean log10 area gap by at most 0.04; with `must mutate` and a wide tolerance it hurts. Retune with `same_parents` required
+(`full7-0612`): separable -8.998, non-separable -4.944, rotated -2.376 (current winners -9.007, -4.869, -3.660), a tie with the
+0.6.11 retune. Ablation of the nine validated trials (1,200 runs): no significant difference in any of them (lowest p 0.22).
+Details: `analysis/same_parents/README.md`.
+
 ## Left to do
 
 1. Cross-comparison: each diversity space's winner against tuned PyGAD random (blend) and both GAdapt controls, on fresh seeds, 25-30
