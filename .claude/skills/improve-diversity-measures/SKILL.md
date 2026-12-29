@@ -110,8 +110,10 @@ every release can be tested. Present now (each with its hypothesis in the code):
 | `parent_structural_spread` | abs(difference) / the population's current spread of the variable instead of / range; not rounded |
 | `parent_cost_rank` | the parents' distance in the current cost ranking instead of the cost difference / the first population's spread |
 
-Ideas not written yet: a rotation-invariant population diversity (the spread along the principal axes of the population, for the rotated
-functions, where per-variable columns mix the axes); a reference that follows stagnation (`generations_without_improvement`) instead of
+Done since: the rotation-invariant population diversity is in gadapt as an operator (`directional_diversity_probability`, after 0.6.12; a clear gain on
+rotated and non-separable functions, see `analysis/directional_diversity/`).
+
+Ideas not written yet: a reference that follows stagnation (`generations_without_improvement`) instead of
 time; rank or log scales for the columnar rate. To add one: a function, one entry in `VARIANTS` (name, what changes), one branch in
 `apply()`. `apply("current")` must stay bit-identical to an unpatched run: check a seeded run with and without it after every change to
 `measures.py` (both gave the same gaps on 2026-12-26).

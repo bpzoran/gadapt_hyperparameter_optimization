@@ -1,0 +1,48 @@
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "griewank", 0, 82, 50, 2000], "gap": 1.279619265305161e-20, "area": 2.1500566882807645e-09, "t": 61.1}
+{"a": ["shifted_rotated", "t90", "{}", "rosenbrock", 1, 82, 50, 2000], "gap": 8.512502135498353e-09, "area": 5.176592126147642e-09, "t": 61.2}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "rosenbrock", 1, 82, 50, 2000], "gap": 0.012046587451823616, "area": 0.012046587451823616, "t": 62.1}
+{"a": ["shifted_rotated", "t90", "{}", "high_conditioned_elliptic", 0, 82, 50, 2000], "gap": 1415944.4214482233, "area": 1415944.4214482233, "t": 62.5}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "rosenbrock", 0, 82, 50, 2000], "gap": 0.020398673647605343, "area": 0.020398673647605343, "t": 63.2}
+{"a": ["shifted_rotated", "t90", "{}", "rosenbrock", 0, 82, 50, 2000], "gap": 3.601425330792507e-08, "area": 3.601425330792507e-08, "t": 65.0}
+{"a": ["shifted_rotated", "t90", "{}", "griewank", 1, 82, 50, 2000], "gap": 5.911390847892735e-18, "area": 2.2752704845714536e-09, "t": 66.1}
+{"a": ["shifted_rotated", "t90", "{}", "griewank", 0, 82, 50, 2000], "gap": 6.738832222057606e-18, "area": 2.245504531621194e-09, "t": 66.4}
+{"a": ["shifted_rotated", "t90", "{}", "schwefel_1_2", 0, 82, 50, 2000], "gap": 1188.0311638819464, "area": 1188.0311638819464, "t": 67.3}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "high_conditioned_elliptic", 1, 82, 50, 2000], "gap": 681091.4870809811, "area": 681091.4870809811, "t": 67.5}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "griewank", 1, 82, 50, 2000], "gap": 1.2841253959522116e-19, "area": 2.222735827282988e-09, "t": 67.9}
+{"a": ["shifted_rotated", "t90", "{}", "high_conditioned_elliptic", 1, 82, 50, 2000], "gap": 1396240.1035123768, "area": 1396240.1035123768, "t": 68.4}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "schwefel_1_2", 0, 82, 50, 2000], "gap": 0.017547337680190137, "area": 0.017547337680190137, "t": 71.1}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "high_conditioned_elliptic", 0, 82, 50, 2000], "gap": 590626.5005429048, "area": 590626.5005429048, "t": 74.2}
+{"a": ["shifted_rotated", "default", "{\"directional_diversity_probability\": 1, \"population_size\": 150}", "high_conditioned_elliptic", 0, 82, 50, 2000], "gap": 754318.9334825788, "area": 754318.9334825788, "t": 32.2}
+{"a": ["shifted_rotated", "default", "{\"population_size\": 150}", "high_conditioned_elliptic", 0, 82, 50, 2000], "gap": 14786064.2505473, "area": 14786064.2505473, "t": 39.3}
+{"a": ["shifted_rotated", "default", "{\"directional_diversity_probability\": 1, \"population_size\": 150}", "rosenbrock", 0, 82, 50, 2000], "gap": 0.002366117523331451, "area": 0.002366117523331451, "t": 36.4}
+{"a": ["shifted_rotated", "default", "{\"population_size\": 150}", "rosenbrock", 0, 82, 50, 2000], "gap": 1.0818430098555563, "area": 1.0818430098555563, "t": 39.8}
+{"a": ["shifted_rotated", "t90", "{}", "schwefel_1_2", 1, 82, 50, 2000], "gap": 0.4343598763566229, "area": 0.4343598763566229, "t": 62.4}
+{"a": ["shifted_rotated", "t90", "{}", "griewank", 2, 82, 50, 2000], "gap": 4.8326168845024136e-18, "area": 2.3168615599056953e-09, "t": 60.0}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "rosenbrock", 2, 82, 50, 2000], "gap": 2.0354675556551345e-05, "area": 2.0354675556551345e-05, "t": 62.2}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "griewank", 2, 82, 50, 2000], "gap": 3.734016066524374e-20, "area": 2.1803847023461747e-09, "t": 60.8}
+{"a": ["shifted_rotated", "t90", "{}", "schwefel_1_2", 2, 82, 50, 2000], "gap": 14.553329487044373, "area": 14.553329487044373, "t": 60.2}
+{"a": ["shifted_rotated", "t90", "{}", "rosenbrock", 2, 82, 50, 2000], "gap": 2.927528608944517e-08, "area": 2.927528608944517e-08, "t": 65.4}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "schwefel_1_2", 1, 82, 50, 2000], "gap": 0.005246675286519323, "area": 0.005246675286519323, "t": 71.2}
+{"a": ["shifted_rotated", "t90", "{}", "high_conditioned_elliptic", 2, 82, 50, 2000], "gap": 1344456.1123900183, "area": 1344456.1123900183, "t": 71.4}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "high_conditioned_elliptic", 2, 82, 50, 2000], "gap": 1226433.4961067794, "area": 1226433.4961067794, "t": 73.4}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "schwefel_1_2", 2, 82, 50, 2000], "gap": 0.06430487956996614, "area": 0.06430487956996614, "t": 70.8}
+{"a": ["shifted_rotated", "default", "{\"directional_diversity_probability\": 1, \"population_size\": 150}", "griewank", 0, 82, 50, 2000], "gap": 0.00739604033430861, "area": 0.00739604033430861, "t": 34.6}
+{"a": ["shifted_rotated", "default", "{\"population_size\": 150}", "griewank", 0, 82, 50, 2000], "gap": 0.0472480445880472, "area": 0.0472480445880472, "t": 44.2}
+{"a": ["shifted_rotated", "default", "{\"directional_diversity_probability\": 1, \"population_size\": 150}", "schwefel_1_2", 0, 82, 50, 2000], "gap": 0.014362954480172767, "area": 0.014362954480172767, "t": 36.4}
+{"a": ["shifted_rotated", "default", "{\"population_size\": 150}", "schwefel_1_2", 0, 82, 50, 2000], "gap": 12032.179245033552, "area": 12032.179245033552, "t": 42.9}
+{"a": ["shifted_rotated", "default", "{\"directional_diversity_probability\": 1, \"population_size\": 150}", "high_conditioned_elliptic", 1, 82, 50, 2000], "gap": 1602036.686235053, "area": 1602036.686235053, "t": 32.8}
+{"a": ["shifted_rotated", "default", "{\"directional_diversity_probability\": 1, \"population_size\": 150}", "rosenbrock", 1, 82, 50, 2000], "gap": 0.0033517367266884058, "area": 0.0033517367266884058, "t": 34.3}
+{"a": ["shifted_rotated", "default", "{\"directional_diversity_probability\": 1, \"population_size\": 150}", "griewank", 1, 82, 50, 2000], "gap": 0.009857284608311775, "area": 0.009857284608311775, "t": 35.2}
+{"a": ["shifted_rotated", "default", "{\"directional_diversity_probability\": 1, \"population_size\": 150}", "schwefel_1_2", 1, 82, 50, 2000], "gap": 0.001519513768202474, "area": 0.001519513768202474, "t": 33.1}
+{"a": ["shifted_rotated", "default", "{\"population_size\": 150}", "rosenbrock", 1, 82, 50, 2000], "gap": 0.398500950924878, "area": 0.398500950924878, "t": 40.3}
+{"a": ["shifted_rotated", "default", "{\"population_size\": 150}", "griewank", 1, 82, 50, 2000], "gap": 0.06475301872492951, "area": 0.06475301872492951, "t": 40.1}
+{"a": ["shifted_rotated", "default", "{\"population_size\": 150}", "high_conditioned_elliptic", 1, 82, 50, 2000], "gap": 22784230.750953127, "area": 22784230.750953127, "t": 44.6}
+{"a": ["shifted_rotated", "default", "{\"population_size\": 150}", "schwefel_1_2", 1, 82, 50, 2000], "gap": 7000.951702381791, "area": 7000.951702381791, "t": 38.5}
+{"a": ["shifted_rotated", "default", "{\"directional_diversity_probability\": 1, \"population_size\": 150}", "high_conditioned_elliptic", 2, 82, 50, 2000], "gap": 869853.6350244321, "area": 869853.6350244321, "t": 33.7}
+{"a": ["shifted_rotated", "default", "{\"population_size\": 150}", "high_conditioned_elliptic", 2, 82, 50, 2000], "gap": 22289749.501597885, "area": 22289749.501597885, "t": 38.3}
+{"a": ["shifted_rotated", "default", "{\"directional_diversity_probability\": 1, \"population_size\": 150}", "rosenbrock", 2, 82, 50, 2000], "gap": 0.003935153250029234, "area": 0.003935153250029234, "t": 30.3}
+{"a": ["shifted_rotated", "default", "{\"population_size\": 150}", "rosenbrock", 2, 82, 50, 2000], "gap": 1.7550834629205603, "area": 1.7550834629205603, "t": 36.1}
+{"a": ["shifted_rotated", "default", "{\"directional_diversity_probability\": 1, \"population_size\": 150}", "griewank", 2, 82, 50, 2000], "gap": 1.184510064014296e-12, "area": 2.975901386349258e-09, "t": 27.2}
+{"a": ["shifted_rotated", "default", "{\"population_size\": 150}", "griewank", 2, 82, 50, 2000], "gap": 0.03936631874831283, "area": 0.03936631874831283, "t": 35.5}
+{"a": ["shifted_rotated", "default", "{\"directional_diversity_probability\": 1, \"population_size\": 150}", "schwefel_1_2", 2, 82, 50, 2000], "gap": 0.007615856610536222, "area": 0.007615856610536222, "t": 23.7}
+{"a": ["shifted_rotated", "default", "{\"population_size\": 150}", "schwefel_1_2", 2, 82, 50, 2000], "gap": 9452.47250641621, "area": 9452.47250641621, "t": 28.1}

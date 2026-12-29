@@ -1,0 +1,450 @@
+{"a": ["shifted_rotated", "t90", "{}", "sphere", 0, 77, 20, 2000], "gap": 1.3587026953759215e-20, "area": 2.1877286586237775e-09, "t": 7.1}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "rastrigin", 0, 77, 20, 2000], "gap": 6.964713399653039, "area": 6.964713399653039, "t": 7.1}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "sphere", 0, 77, 20, 2000], "gap": 1.2711785699199215e-21, "area": 2.110963593591097e-09, "t": 7.4}
+{"a": ["shifted_rotated", "t90", "{}", "high_conditioned_elliptic", 0, 77, 20, 2000], "gap": 533299.1678773349, "area": 533299.1678773349, "t": 7.4}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "styblinski_tang", 0, 77, 20, 2000], "gap": 14.136719048487413, "area": 14.136719048487413, "t": 7.9}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "high_conditioned_elliptic", 0, 77, 20, 2000], "gap": 329684.6832154667, "area": 329684.6832154667, "t": 8.0}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "rastrigin", 0, 77, 20, 2000], "gap": 6.964713399653039, "area": 6.964713399653039, "t": 8.8}
+{"a": ["shifted_rotated", "t90", "{}", "styblinski_tang", 0, 77, 20, 2000], "gap": 14.136719048487414, "area": 14.136719048487414, "t": 8.9}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "styblinski_tang", 0, 77, 20, 2000], "gap": 1.3337940391676623e-18, "area": 3.247840813516147e-09, "t": 9.3}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "sphere", 0, 77, 20, 2000], "gap": 7.308666897267594e-22, "area": 2.1181756344045213e-09, "t": 9.4}
+{"a": ["shifted_rotated", "t90", "{}", "levy", 0, 77, 20, 2000], "gap": 8.398132469997793e-16, "area": 2.6752590158456354e-09, "t": 9.4}
+{"a": ["shifted_rotated", "t90", "{}", "rastrigin", 0, 77, 20, 2000], "gap": 20.894130123321034, "area": 20.894130123321034, "t": 9.6}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "levy", 0, 77, 20, 2000], "gap": 1.3759689314940748e-16, "area": 2.689528666704254e-09, "t": 9.6}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "high_conditioned_elliptic", 0, 77, 20, 2000], "gap": 0.5756075832365317, "area": 0.5756075832365317, "t": 9.9}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "levy", 0, 77, 20, 2000], "gap": 8.740334354029851e-13, "area": 2.689949369620971e-09, "t": 7.8}
+{"a": ["shifted_rotated", "t90", "{}", "rosenbrock", 0, 77, 20, 2000], "gap": 3.625053121312805e-06, "area": 3.625053121312805e-06, "t": 8.0}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "ackley", 0, 77, 20, 2000], "gap": 1.1785816472282188e-11, "area": 3.357096289058775e-09, "t": 7.2}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "rosenbrock", 0, 77, 20, 2000], "gap": 0.005534641900772716, "area": 0.005534641900772716, "t": 8.9}
+{"a": ["shifted_rotated", "t90", "{}", "schwefel_1_2", 0, 77, 20, 2000], "gap": 0.0030468526856609153, "area": 0.0030468526856609153, "t": 7.4}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "ackley", 0, 77, 20, 2000], "gap": 4.203940283299469e-11, "area": 3.433945908213219e-09, "t": 8.2}
+{"a": ["shifted_rotated", "t90", "{}", "griewank", 0, 77, 20, 2000], "gap": 1.2859793781272676e-16, "area": 2.5336042619058737e-09, "t": 8.4}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "rosenbrock", 0, 77, 20, 2000], "gap": 1.0181239498331251e-08, "area": 1.0181239498331251e-08, "t": 10.1}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "schwefel_1_2", 0, 77, 20, 2000], "gap": 0.014591961350834372, "area": 0.014591961350834372, "t": 7.9}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "griewank", 0, 77, 20, 2000], "gap": 6.7763844744447634e-18, "area": 2.686658442993583e-09, "t": 9.2}
+{"a": ["shifted_rotated", "t90", "{}", "ackley", 0, 77, 20, 2000], "gap": 1.9134555936072493e-11, "area": 3.501564010870203e-09, "t": 10.8}
+{"a": ["shifted_rotated", "t90", "{}", "expanded_schaffer_f6", 0, 77, 20, 2000], "gap": 8.374157188288088, "area": 8.374157188288088, "t": 9.2}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "griewank", 0, 77, 20, 2000], "gap": 2.3562698314192932e-18, "area": 2.56187777076071e-09, "t": 10.2}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "schwefel_1_2", 0, 77, 20, 2000], "gap": 1.0098057937975697e-08, "area": 1.0098057937975697e-08, "t": 10.0}
+{"a": ["shifted_rotated", "t90", "{}", "sphere", 1, 77, 20, 2000], "gap": 8.00073923360585e-21, "area": 2.23888161413405e-09, "t": 7.4}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "sphere", 1, 77, 20, 2000], "gap": 1.5809328161199824e-20, "area": 2.252850787237875e-09, "t": 7.3}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "expanded_schaffer_f6", 0, 77, 20, 2000], "gap": 4.8030251752981865, "area": 4.8030251752981865, "t": 9.4}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "rastrigin", 1, 77, 20, 2000], "gap": 5.969754342559748, "area": 5.969754342559748, "t": 7.3}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "rastrigin", 1, 77, 20, 2000], "gap": 7.959672456746331, "area": 7.959672456746331, "t": 7.5}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "sphere", 1, 77, 20, 2000], "gap": 1.6823842781410194e-22, "area": 2.117213128783083e-09, "t": 9.5}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "expanded_schaffer_f6", 0, 77, 20, 2000], "gap": 5.812531437639579, "area": 5.812531437639579, "t": 11.0}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "styblinski_tang", 1, 77, 20, 2000], "gap": 4.947511053067486e-19, "area": 3.0807666738169875e-09, "t": 8.2}
+{"a": ["shifted_rotated", "t90", "{}", "rastrigin", 1, 77, 20, 2000], "gap": 22.884043199688467, "area": 22.884043199688467, "t": 10.9}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "styblinski_tang", 1, 77, 20, 2000], "gap": 8.947015049470252e-20, "area": 3.0773199608322633e-09, "t": 9.2}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "high_conditioned_elliptic", 1, 77, 20, 2000], "gap": 647400.0703900111, "area": 647400.0703900111, "t": 8.5}
+{"a": ["shifted_rotated", "t90", "{}", "styblinski_tang", 1, 77, 20, 2000], "gap": 1.1806295876218993e-17, "area": 3.648812887300712e-09, "t": 10.6}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "high_conditioned_elliptic", 1, 77, 20, 2000], "gap": 0.09775040899118338, "area": 0.09775040899118338, "t": 9.1}
+{"a": ["shifted_rotated", "t90", "{}", "high_conditioned_elliptic", 1, 77, 20, 2000], "gap": 151353.97470369507, "area": 151353.97470369507, "t": 9.7}
+{"a": ["shifted_rotated", "t90", "{}", "levy", 1, 77, 20, 2000], "gap": 2.915147855874579e-15, "area": 2.6897612601200035e-09, "t": 7.9}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "levy", 1, 77, 20, 2000], "gap": 6.439884669087676e-11, "area": 3.198773683631212e-09, "t": 8.3}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "levy", 1, 77, 20, 2000], "gap": 6.611783145208637e-17, "area": 2.57800070902484e-09, "t": 9.1}
+{"a": ["shifted_rotated", "t90", "{}", "rosenbrock", 1, 77, 20, 2000], "gap": 1.9889362854949543e-05, "area": 1.9889362854949543e-05, "t": 9.3}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "rosenbrock", 1, 77, 20, 2000], "gap": 1.364355110972509e-09, "area": 4.22788690188985e-09, "t": 11.6}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "rosenbrock", 1, 77, 20, 2000], "gap": 5.383291066925439e-06, "area": 5.383291066925439e-06, "t": 10.9}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "ackley", 1, 77, 20, 2000], "gap": 1.4941121980900167e-11, "area": 3.4407124506834718e-09, "t": 11.9}
+{"a": ["shifted_rotated", "t90", "{}", "ackley", 1, 77, 20, 2000], "gap": 2.674373204349855e-11, "area": 3.440522906896376e-09, "t": 13.1}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "schwefel_1_2", 1, 77, 20, 2000], "gap": 3.321193750453207e-08, "area": 3.321193750453207e-08, "t": 11.2}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "griewank", 1, 77, 20, 2000], "gap": 3.468583501312907e-17, "area": 2.6293395443045403e-09, "t": 12.3}
+{"a": ["shifted_rotated", "t90", "{}", "schwefel_1_2", 1, 77, 20, 2000], "gap": 0.0005915731362595764, "area": 0.0005915731362595764, "t": 11.8}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "ackley", 1, 77, 20, 2000], "gap": 4.652331231554461e-11, "area": 3.572208186505248e-09, "t": 12.6}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "griewank", 1, 77, 20, 2000], "gap": 6.597470455762521e-18, "area": 2.6051423203732532e-09, "t": 12.8}
+{"a": ["shifted_rotated", "t90", "{}", "griewank", 1, 77, 20, 2000], "gap": 4.965418229671321e-17, "area": 2.6400970903940987e-09, "t": 13.3}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "schwefel_1_2", 1, 77, 20, 2000], "gap": 0.0052730320484178205, "area": 0.0052730320484178205, "t": 12.0}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "expanded_schaffer_f6", 1, 77, 20, 2000], "gap": 6.718953067433998, "area": 6.718953067433998, "t": 13.7}
+{"a": ["shifted_rotated", "t90", "{}", "expanded_schaffer_f6", 1, 77, 20, 2000], "gap": 7.822522238949708, "area": 7.822522238949708, "t": 14.5}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "sphere", 2, 77, 20, 2000], "gap": 7.245348468855398e-21, "area": 2.265111991567972e-09, "t": 11.3}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "expanded_schaffer_f6", 1, 77, 20, 2000], "gap": 6.736347168238275, "area": 6.736347168238275, "t": 14.3}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "sphere", 2, 77, 20, 2000], "gap": 9.769525250319767e-21, "area": 2.316538325009888e-09, "t": 10.9}
+{"a": ["shifted_rotated", "t90", "{}", "sphere", 2, 77, 20, 2000], "gap": 2.8480245103422018e-22, "area": 2.1672718117504495e-09, "t": 13.7}
+{"a": ["shifted_rotated", "t90", "{}", "rastrigin", 2, 77, 20, 2000], "gap": 26.86387439024255, "area": 26.86387439024255, "t": 12.0}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "rastrigin", 2, 77, 20, 2000], "gap": 4.974795285466456, "area": 4.974795285466456, "t": 11.4}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "styblinski_tang", 2, 77, 20, 2000], "gap": 14.136719048487413, "area": 14.136719048487413, "t": 11.7}
+{"a": ["shifted_rotated", "t90", "{}", "styblinski_tang", 2, 77, 20, 2000], "gap": 28.273438096974843, "area": 28.273438096974843, "t": 12.3}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "styblinski_tang", 2, 77, 20, 2000], "gap": 28.273438096974825, "area": 28.273438096974825, "t": 11.9}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "rastrigin", 2, 77, 20, 2000], "gap": 7.959672456746331, "area": 7.959672456746331, "t": 12.9}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "high_conditioned_elliptic", 2, 77, 20, 2000], "gap": 0.1796281805994895, "area": 0.1796281805994895, "t": 10.9}
+{"a": ["shifted_rotated", "t90", "{}", "high_conditioned_elliptic", 2, 77, 20, 2000], "gap": 352158.42844327795, "area": 352158.42844327795, "t": 12.7}
+{"a": ["shifted_rotated", "t90", "{}", "levy", 2, 77, 20, 2000], "gap": 2.7788574808171638e-14, "area": 2.960919727659933e-09, "t": 11.2}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "levy", 2, 77, 20, 2000], "gap": 4.98393775319575e-17, "area": 2.5092893065094402e-09, "t": 11.1}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "high_conditioned_elliptic", 2, 77, 20, 2000], "gap": 381453.8110022811, "area": 381453.8110022811, "t": 12.3}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "rosenbrock", 2, 77, 20, 2000], "gap": 0.004267040864544646, "area": 0.004267040864544646, "t": 9.3}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "levy", 2, 77, 20, 2000], "gap": 2.721917339555696e-13, "area": 2.5474841940742473e-09, "t": 12.7}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "ackley", 2, 77, 20, 2000], "gap": 2.71803571444543e-11, "area": 3.452121737708671e-09, "t": 9.4}
+{"a": ["shifted_rotated", "t90", "{}", "ackley", 2, 77, 20, 2000], "gap": 1.1127546751848498e-10, "area": 3.6013874370605888e-09, "t": 9.9}
+{"a": ["shifted_rotated", "t90", "{}", "rosenbrock", 2, 77, 20, 2000], "gap": 7.088791563450084e-05, "area": 7.088791563450084e-05, "t": 13.2}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "rosenbrock", 2, 77, 20, 2000], "gap": 1.5102628145721172e-09, "area": 4.548799186714643e-09, "t": 12.5}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "griewank", 2, 77, 20, 2000], "gap": 1.0219884704525924e-17, "area": 2.4363958929415064e-09, "t": 9.7}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "griewank", 2, 77, 20, 2000], "gap": 7.742481718738799e-18, "area": 2.589170076454582e-09, "t": 11.1}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "ackley", 2, 77, 20, 2000], "gap": 8.643902432568956e-11, "area": 3.5728056469288555e-09, "t": 11.5}
+{"a": ["shifted_rotated", "t90", "{}", "griewank", 2, 77, 20, 2000], "gap": 5.548044557362191e-16, "area": 2.828877397766923e-09, "t": 13.8}
+{"a": ["shifted_rotated", "t90", "{}", "schwefel_1_2", 2, 77, 20, 2000], "gap": 0.0029917106951814895, "area": 0.0029917106951814895, "t": 13.1}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "expanded_schaffer_f6", 2, 77, 20, 2000], "gap": 6.636678495695705, "area": 6.636678495695705, "t": 10.4}
+{"a": ["shifted_rotated", "t90", "{}", "expanded_schaffer_f6", 2, 77, 20, 2000], "gap": 7.249250865675877, "area": 7.249250865675877, "t": 11.5}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "schwefel_1_2", 2, 77, 20, 2000], "gap": 5.411761102912228e-09, "area": 5.879069357622899e-09, "t": 12.3}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "schwefel_1_2", 2, 77, 20, 2000], "gap": 0.0015028976922588008, "area": 0.0015028976922588008, "t": 11.8}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "expanded_schaffer_f6", 2, 77, 20, 2000], "gap": 5.284218655510066, "area": 5.284218655510066, "t": 10.4}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "sphere", 3, 77, 20, 2000], "gap": 1.2885292425048127e-21, "area": 2.1613098450304984e-09, "t": 9.7}
+{"a": ["shifted_rotated", "t90", "{}", "sphere", 3, 77, 20, 2000], "gap": 3.658708795361257e-21, "area": 2.17664493306199e-09, "t": 10.4}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "sphere", 3, 77, 20, 2000], "gap": 1.1637727903693723e-20, "area": 2.284222303555294e-09, "t": 10.2}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "rastrigin", 3, 77, 20, 2000], "gap": 4.974795285466457, "area": 4.974795285466457, "t": 10.3}
+{"a": ["shifted_rotated", "t90", "{}", "rastrigin", 3, 77, 20, 2000], "gap": 23.87899721896268, "area": 23.87899721896268, "t": 11.8}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "rastrigin", 3, 77, 20, 2000], "gap": 11.939508685119495, "area": 11.939508685119495, "t": 12.5}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "styblinski_tang", 3, 77, 20, 2000], "gap": 14.13671904848741, "area": 14.13671904848741, "t": 10.0}
+{"a": ["shifted_rotated", "t90", "{}", "styblinski_tang", 3, 77, 20, 2000], "gap": 14.136719048487418, "area": 14.136719048487418, "t": 13.3}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "styblinski_tang", 3, 77, 20, 2000], "gap": 28.273438096974836, "area": 28.273438096974836, "t": 11.6}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "levy", 3, 77, 20, 2000], "gap": 1.652381167678428e-12, "area": 2.8097771183611254e-09, "t": 9.6}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "high_conditioned_elliptic", 3, 77, 20, 2000], "gap": 520416.5220829075, "area": 520416.5220829075, "t": 11.1}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "high_conditioned_elliptic", 3, 77, 20, 2000], "gap": 0.22127861580407898, "area": 0.22127861580407898, "t": 11.3}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "levy", 3, 77, 20, 2000], "gap": 2.0717530225821817e-17, "area": 2.6695354157083357e-09, "t": 11.7}
+{"a": ["shifted_rotated", "t90", "{}", "levy", 3, 77, 20, 2000], "gap": 4.3980259411228805e-15, "area": 2.795348682819232e-09, "t": 12.3}
+{"a": ["shifted_rotated", "t90", "{}", "high_conditioned_elliptic", 3, 77, 20, 2000], "gap": 373488.4474175835, "area": 373488.4474175835, "t": 13.0}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "rosenbrock", 3, 77, 20, 2000], "gap": 2.3123944410652797e-08, "area": 2.3123944410652797e-08, "t": 11.1}
+{"a": ["shifted_rotated", "t90", "{}", "ackley", 3, 77, 20, 2000], "gap": 2.2179316346864965e-11, "area": 3.3254129089743473e-09, "t": 9.8}
+{"a": ["shifted_rotated", "t90", "{}", "rosenbrock", 3, 77, 20, 2000], "gap": 5.0840126017938524e-05, "area": 5.0840126017938524e-05, "t": 13.2}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "rosenbrock", 3, 77, 20, 2000], "gap": 0.0004032029382168754, "area": 0.0004032029382168754, "t": 11.2}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "ackley", 3, 77, 20, 2000], "gap": 1.3758398695081706e-11, "area": 3.3202798659612986e-09, "t": 10.7}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "ackley", 3, 77, 20, 2000], "gap": 9.525929146693694e-12, "area": 3.3571947825530502e-09, "t": 10.7}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "griewank", 3, 77, 20, 2000], "gap": 3.734895099073794e-18, "area": 2.606166408477738e-09, "t": 10.1}
+{"a": ["shifted_rotated", "t90", "{}", "griewank", 3, 77, 20, 2000], "gap": 7.788262574027969e-16, "area": 2.914874420018396e-09, "t": 12.9}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "griewank", 3, 77, 20, 2000], "gap": 1.4736573021192122e-18, "area": 2.5116170492864342e-09, "t": 10.1}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "schwefel_1_2", 3, 77, 20, 2000], "gap": 0.0014107466893923178, "area": 0.0014107466893923178, "t": 8.9}
+{"a": ["shifted_rotated", "t90", "{}", "schwefel_1_2", 3, 77, 20, 2000], "gap": 2.343316758630765e-05, "area": 2.343316758630765e-05, "t": 10.2}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "schwefel_1_2", 3, 77, 20, 2000], "gap": 3.915356093526144e-08, "area": 3.915356093526144e-08, "t": 11.9}
+{"a": ["shifted_rotated", "t90", "{}", "sphere", 4, 77, 20, 2000], "gap": 1.1001100045046064e-21, "area": 2.214689459694705e-09, "t": 10.1}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "sphere", 4, 77, 20, 2000], "gap": 2.9620117878506383e-22, "area": 2.0295389630795983e-09, "t": 10.1}
+{"a": ["shifted_rotated", "t90", "{}", "expanded_schaffer_f6", 3, 77, 20, 2000], "gap": 6.39965293666332, "area": 6.39965293666332, "t": 12.7}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "expanded_schaffer_f6", 3, 77, 20, 2000], "gap": 7.202436762029006, "area": 7.202436762029006, "t": 12.7}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "expanded_schaffer_f6", 3, 77, 20, 2000], "gap": 6.354437891264415, "area": 6.354437891264415, "t": 13.4}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "sphere", 4, 77, 20, 2000], "gap": 5.7272773175375494e-21, "area": 2.2411047295149022e-09, "t": 12.1}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "rastrigin", 4, 77, 20, 2000], "gap": 14.924380818580294, "area": 14.924380818580294, "t": 10.1}
+{"a": ["shifted_rotated", "t90", "{}", "rastrigin", 4, 77, 20, 2000], "gap": 14.924385856399372, "area": 14.924385856399372, "t": 13.3}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "rastrigin", 4, 77, 20, 2000], "gap": 6.964713399653039, "area": 6.964713399653039, "t": 11.8}
+{"a": ["shifted_rotated", "t90", "{}", "styblinski_tang", 4, 77, 20, 2000], "gap": 28.273438096974846, "area": 28.273438096974846, "t": 10.9}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "styblinski_tang", 4, 77, 20, 2000], "gap": 14.136719048487416, "area": 14.136719048487416, "t": 9.4}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "styblinski_tang", 4, 77, 20, 2000], "gap": 14.136719048487414, "area": 14.136719048487414, "t": 11.0}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "high_conditioned_elliptic", 4, 77, 20, 2000], "gap": 419577.6003914053, "area": 419577.6003914053, "t": 9.7}
+{"a": ["shifted_rotated", "t90", "{}", "high_conditioned_elliptic", 4, 77, 20, 2000], "gap": 287596.9650228919, "area": 287596.9650228919, "t": 13.3}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "high_conditioned_elliptic", 4, 77, 20, 2000], "gap": 0.26166808588319035, "area": 0.26166808588319035, "t": 11.5}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "levy", 4, 77, 20, 2000], "gap": 2.1392161832871354e-11, "area": 3.1504521861463364e-09, "t": 10.1}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "levy", 4, 77, 20, 2000], "gap": 2.2090501892507746e-17, "area": 2.8453994673226997e-09, "t": 11.2}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "rosenbrock", 4, 77, 20, 2000], "gap": 1.3291221963024641e-05, "area": 1.3291221963024641e-05, "t": 9.6}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "rosenbrock", 4, 77, 20, 2000], "gap": 3.1032200175723226e-09, "area": 4.647890113716825e-09, "t": 10.9}
+{"a": ["shifted_rotated", "t90", "{}", "levy", 4, 77, 20, 2000], "gap": 2.079944059190465e-14, "area": 3.0522937678443587e-09, "t": 13.3}
+{"a": ["shifted_rotated", "t90", "{}", "rosenbrock", 4, 77, 20, 2000], "gap": 2.8963892747587126e-05, "area": 2.8963892747587126e-05, "t": 11.9}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "ackley", 4, 77, 20, 2000], "gap": 2.186749803978909e-11, "area": 3.3165937236054628e-09, "t": 10.4}
+{"a": ["shifted_rotated", "t90", "{}", "griewank", 4, 77, 20, 2000], "gap": 0.012320988875106664, "area": 0.012320988875106664, "t": 10.1}
+{"a": ["shifted_rotated", "t90", "{}", "ackley", 4, 77, 20, 2000], "gap": 5.900737238676486e-11, "area": 3.403440511424807e-09, "t": 12.9}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "ackley", 4, 77, 20, 2000], "gap": 6.741407244671212e-12, "area": 3.3059178610514178e-09, "t": 11.5}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "griewank", 4, 77, 20, 2000], "gap": 6.621121035001441e-18, "area": 2.45966277078347e-09, "t": 12.1}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "griewank", 4, 77, 20, 2000], "gap": 6.0252453014055046e-18, "area": 2.398505566931109e-09, "t": 12.7}
+{"a": ["shifted_rotated", "t90", "{}", "schwefel_1_2", 4, 77, 20, 2000], "gap": 9.15631919367038e-06, "area": 9.15631919367038e-06, "t": 11.5}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "schwefel_1_2", 4, 77, 20, 2000], "gap": 1.5399957084908927e-08, "area": 1.5399957084908927e-08, "t": 11.5}
+{"a": ["shifted_rotated", "t90", "{}", "expanded_schaffer_f6", 4, 77, 20, 2000], "gap": 6.649647265142538, "area": 6.649647265142538, "t": 10.6}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "expanded_schaffer_f6", 4, 77, 20, 2000], "gap": 6.551376726494376, "area": 6.551376726494376, "t": 10.5}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "schwefel_1_2", 4, 77, 20, 2000], "gap": 0.0016144139532778534, "area": 0.0016144139532778534, "t": 12.1}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "sphere", 5, 77, 20, 2000], "gap": 7.6824795931518015e-22, "area": 2.205873331904154e-09, "t": 10.4}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "expanded_schaffer_f6", 4, 77, 20, 2000], "gap": 6.401624223058251, "area": 6.401624223058251, "t": 11.2}
+{"a": ["shifted_rotated", "t90", "{}", "sphere", 5, 77, 20, 2000], "gap": 2.64819096667675e-21, "area": 2.0408003396603626e-09, "t": 11.2}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "rastrigin", 5, 77, 20, 2000], "gap": 3.979836228373165, "area": 3.979836228373165, "t": 9.4}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "sphere", 5, 77, 20, 2000], "gap": 2.2281810286302978e-21, "area": 2.1234268853961116e-09, "t": 11.9}
+{"a": ["shifted_rotated", "t90", "{}", "rastrigin", 5, 77, 20, 2000], "gap": 23.8789820600673, "area": 23.8789820600673, "t": 12.7}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "rastrigin", 5, 77, 20, 2000], "gap": 7.959672456746331, "area": 7.959672456746331, "t": 12.0}
+{"a": ["shifted_rotated", "t90", "{}", "styblinski_tang", 5, 77, 20, 2000], "gap": 2.788522121740193e-19, "area": 3.116638697463921e-09, "t": 10.6}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "styblinski_tang", 5, 77, 20, 2000], "gap": 42.41015714546227, "area": 42.41015714546227, "t": 9.6}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "styblinski_tang", 5, 77, 20, 2000], "gap": 14.136719048487413, "area": 14.136719048487413, "t": 10.9}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "high_conditioned_elliptic", 5, 77, 20, 2000], "gap": 364429.7804358169, "area": 364429.7804358169, "t": 10.2}
+{"a": ["shifted_rotated", "t90", "{}", "high_conditioned_elliptic", 5, 77, 20, 2000], "gap": 289191.33143486024, "area": 289191.33143486024, "t": 12.4}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "high_conditioned_elliptic", 5, 77, 20, 2000], "gap": 0.5627398316500554, "area": 0.5627398316500554, "t": 12.4}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "levy", 5, 77, 20, 2000], "gap": 2.7872831629024814e-11, "area": 3.211172940393219e-09, "t": 10.8}
+{"a": ["shifted_rotated", "t90", "{}", "rosenbrock", 5, 77, 20, 2000], "gap": 2.222208157419421e-05, "area": 2.222208157419421e-05, "t": 10.8}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "levy", 5, 77, 20, 2000], "gap": 1.167443147178255e-15, "area": 2.8510796894612524e-09, "t": 11.4}
+{"a": ["shifted_rotated", "t90", "{}", "levy", 5, 77, 20, 2000], "gap": 7.910324436951538e-15, "area": 3.3488670136874123e-09, "t": 12.9}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "rosenbrock", 5, 77, 20, 2000], "gap": 0.000738709055513379, "area": 0.000738709055513379, "t": 9.4}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "rosenbrock", 5, 77, 20, 2000], "gap": 4.2707216537975e-10, "area": 4.250852882932779e-09, "t": 10.5}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "ackley", 5, 77, 20, 2000], "gap": 2.845365674174593e-11, "area": 3.524615363198529e-09, "t": 12.0}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "ackley", 5, 77, 20, 2000], "gap": 2.82313210716702e-11, "area": 3.3707360077956605e-09, "t": 12.1}
+{"a": ["shifted_rotated", "t90", "{}", "ackley", 5, 77, 20, 2000], "gap": 3.240094723999844e-11, "area": 3.4513177935682304e-09, "t": 13.4}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "griewank", 5, 77, 20, 2000], "gap": 1.1689656068929811e-17, "area": 2.5819271959626075e-09, "t": 11.7}
+{"a": ["shifted_rotated", "t90", "{}", "schwefel_1_2", 5, 77, 20, 2000], "gap": 2.900836462237384e-05, "area": 2.900836462237384e-05, "t": 10.2}
+{"a": ["shifted_rotated", "t90", "{}", "griewank", 5, 77, 20, 2000], "gap": 1.5313176884903294e-16, "area": 2.7398080857001016e-09, "t": 13.6}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "schwefel_1_2", 5, 77, 20, 2000], "gap": 6.77169505011686e-09, "area": 6.003435758572255e-09, "t": 10.1}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "schwefel_1_2", 5, 77, 20, 2000], "gap": 0.00249749359985847, "area": 0.00249749359985847, "t": 9.9}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "griewank", 5, 77, 20, 2000], "gap": 3.6625546743055777e-19, "area": 2.4315377000401834e-09, "t": 12.4}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "expanded_schaffer_f6", 5, 77, 20, 2000], "gap": 5.852755458507074, "area": 5.852755458507074, "t": 10.8}
+{"a": ["shifted_rotated", "t90", "{}", "expanded_schaffer_f6", 5, 77, 20, 2000], "gap": 7.235544078826195, "area": 7.235544078826195, "t": 11.4}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "sphere", 6, 77, 20, 2000], "gap": 8.7893590871917e-22, "area": 2.234825260633247e-09, "t": 9.6}
+{"a": ["shifted_rotated", "t90", "{}", "sphere", 6, 77, 20, 2000], "gap": 8.070346231767736e-21, "area": 2.1202363398565346e-09, "t": 11.2}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "expanded_schaffer_f6", 5, 77, 20, 2000], "gap": 5.783311998378361, "area": 5.783311998378361, "t": 11.4}
+{"a": ["shifted_rotated", "t90", "{}", "rastrigin", 6, 77, 20, 2000], "gap": 21.889084142595177, "area": 21.889084142595177, "t": 11.7}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "sphere", 6, 77, 20, 2000], "gap": 6.0681010680484894e-21, "area": 2.185076604223424e-09, "t": 11.8}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "rastrigin", 6, 77, 20, 2000], "gap": 8.954626476020545, "area": 8.954626476020545, "t": 11.1}
+{"a": ["shifted_rotated", "t90", "{}", "styblinski_tang", 6, 77, 20, 2000], "gap": 9.171423749138582e-19, "area": 3.243843379387168e-09, "t": 10.1}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "high_conditioned_elliptic", 6, 77, 20, 2000], "gap": 0.8740771790658436, "area": 0.8740771790658436, "t": 10.0}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "high_conditioned_elliptic", 6, 77, 20, 2000], "gap": 232021.13800818293, "area": 232021.13800818293, "t": 9.2}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "rastrigin", 6, 77, 20, 2000], "gap": 8.954631513839622, "area": 8.954631513839622, "t": 12.1}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "styblinski_tang", 6, 77, 20, 2000], "gap": 6.036089752340112e-19, "area": 3.2136686079773576e-09, "t": 11.5}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "styblinski_tang", 6, 77, 20, 2000], "gap": 5.63783966872461e-20, "area": 3.162596636372521e-09, "t": 11.9}
+{"a": ["shifted_rotated", "t90", "{}", "levy", 6, 77, 20, 2000], "gap": 7.71654275376085e-15, "area": 2.8653595094902522e-09, "t": 11.1}
+{"a": ["shifted_rotated", "t90", "{}", "high_conditioned_elliptic", 6, 77, 20, 2000], "gap": 1084573.3166569679, "area": 1084573.3166569679, "t": 12.8}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "levy", 6, 77, 20, 2000], "gap": 1.820105106716668e-17, "area": 2.6031728259452973e-09, "t": 11.2}
+{"a": ["shifted_rotated", "t90", "{}", "rosenbrock", 6, 77, 20, 2000], "gap": 4.888214604830695e-05, "area": 4.888214604830695e-05, "t": 11.2}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "levy", 6, 77, 20, 2000], "gap": 2.837681659612099e-11, "area": 3.1781560635105693e-09, "t": 12.7}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "rosenbrock", 6, 77, 20, 2000], "gap": 7.886364651830552e-10, "area": 4.30879414391722e-09, "t": 9.6}
+{"a": ["shifted_rotated", "t90", "{}", "ackley", 6, 77, 20, 2000], "gap": 5.695497427392017e-11, "area": 3.380522159903737e-09, "t": 10.3}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "rosenbrock", 6, 77, 20, 2000], "gap": 7.041458115098268e-05, "area": 7.041458115098268e-05, "t": 10.9}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "ackley", 6, 77, 20, 2000], "gap": 2.5703153996665594e-11, "area": 3.425557158688135e-09, "t": 10.0}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "ackley", 6, 77, 20, 2000], "gap": 2.946020419460859e-11, "area": 3.432787089630886e-09, "t": 11.8}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "griewank", 6, 77, 20, 2000], "gap": 8.078766809005375e-18, "area": 2.6890667654024425e-09, "t": 11.3}
+{"a": ["shifted_rotated", "t90", "{}", "schwefel_1_2", 6, 77, 20, 2000], "gap": 0.00013644073876785517, "area": 0.00013644073876785517, "t": 11.4}
+{"a": ["shifted_rotated", "t90", "{}", "griewank", 6, 77, 20, 2000], "gap": 3.1034052583379944e-16, "area": 2.7073255387267382e-09, "t": 12.8}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "schwefel_1_2", 6, 77, 20, 2000], "gap": 0.019617720080591164, "area": 0.019617720080591164, "t": 10.6}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "griewank", 6, 77, 20, 2000], "gap": 1.211149419202983e-18, "area": 2.391740177253668e-09, "t": 12.8}
+{"a": ["shifted_rotated", "t90", "{}", "expanded_schaffer_f6", 6, 77, 20, 2000], "gap": 7.955402633869884, "area": 7.955402633869884, "t": 11.4}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "schwefel_1_2", 6, 77, 20, 2000], "gap": 3.067265471997924e-08, "area": 3.067265471997924e-08, "t": 11.8}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "expanded_schaffer_f6", 6, 77, 20, 2000], "gap": 6.3677600915200285, "area": 6.3677600915200285, "t": 10.8}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "expanded_schaffer_f6", 6, 77, 20, 2000], "gap": 6.157371232501709, "area": 6.157371232501709, "t": 12.5}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "sphere", 7, 77, 20, 2000], "gap": 2.9888380789374148e-21, "area": 2.0836840291749874e-09, "t": 9.8}
+{"a": ["shifted_rotated", "t90", "{}", "sphere", 7, 77, 20, 2000], "gap": 2.0909934867090134e-21, "area": 2.2341293986481766e-09, "t": 12.7}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "sphere", 7, 77, 20, 2000], "gap": 1.5512004065724354e-21, "area": 2.177890114870907e-09, "t": 12.0}
+{"a": ["shifted_rotated", "t90", "{}", "rastrigin", 7, 77, 20, 2000], "gap": 34.82353173353165, "area": 34.82353173353165, "t": 10.5}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "rastrigin", 7, 77, 20, 2000], "gap": 6.964713399653039, "area": 6.964713399653039, "t": 10.1}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "styblinski_tang", 7, 77, 20, 2000], "gap": 14.136719048487414, "area": 14.136719048487414, "t": 9.5}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "rastrigin", 7, 77, 20, 2000], "gap": 13.929421761487001, "area": 13.929421761487001, "t": 11.9}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "styblinski_tang", 7, 77, 20, 2000], "gap": 14.136719048487414, "area": 14.136719048487414, "t": 9.9}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "high_conditioned_elliptic", 7, 77, 20, 2000], "gap": 162119.13130666607, "area": 162119.13130666607, "t": 9.2}
+{"a": ["shifted_rotated", "t90", "{}", "styblinski_tang", 7, 77, 20, 2000], "gap": 14.136719048487421, "area": 14.136719048487421, "t": 13.2}
+{"a": ["shifted_rotated", "t90", "{}", "levy", 7, 77, 20, 2000], "gap": 7.142202723826554e-15, "area": 2.9832414433079585e-09, "t": 12.4}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "high_conditioned_elliptic", 7, 77, 20, 2000], "gap": 1.1233840027377582, "area": 1.1233840027377582, "t": 12.9}
+{"a": ["shifted_rotated", "t90", "{}", "high_conditioned_elliptic", 7, 77, 20, 2000], "gap": 214178.60105995313, "area": 214178.60105995313, "t": 13.2}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "levy", 7, 77, 20, 2000], "gap": 2.6085949083291318e-11, "area": 3.228059229881835e-09, "t": 10.9}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "levy", 7, 77, 20, 2000], "gap": 1.3074825581596955e-18, "area": 2.439934787545032e-09, "t": 12.3}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "rosenbrock", 7, 77, 20, 2000], "gap": 2.6905476533030924e-06, "area": 2.6905476533030924e-06, "t": 10.2}
+{"a": ["shifted_rotated", "t90", "{}", "rosenbrock", 7, 77, 20, 2000], "gap": 7.018524162394715e-05, "area": 7.018524162394715e-05, "t": 11.4}
+{"a": ["shifted_rotated", "t90", "{}", "ackley", 7, 77, 20, 2000], "gap": 8.00241991287026e-12, "area": 3.2775390153610694e-09, "t": 10.2}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "ackley", 7, 77, 20, 2000], "gap": 6.043454869524189e-11, "area": 3.5400164530832475e-09, "t": 10.2}
+{"a": ["shifted_rotated", "t90", "{}", "griewank", 7, 77, 20, 2000], "gap": 3.050675860536099e-16, "area": 2.7552930188677594e-09, "t": 10.2}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "rosenbrock", 7, 77, 20, 2000], "gap": 7.433939304676783e-10, "area": 4.04744280062293e-09, "t": 12.7}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "ackley", 7, 77, 20, 2000], "gap": 2.049683624210572e-11, "area": 3.475379747332656e-09, "t": 10.6}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "griewank", 7, 77, 20, 2000], "gap": 9.294015706234374e-18, "area": 2.6156908162511894e-09, "t": 11.7}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "griewank", 7, 77, 20, 2000], "gap": 2.7353086401181755e-18, "area": 2.4061019661302746e-09, "t": 11.4}
+{"a": ["shifted_rotated", "t90", "{}", "schwefel_1_2", 7, 77, 20, 2000], "gap": 1.321730086236985e-05, "area": 1.321730086236985e-05, "t": 11.9}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "schwefel_1_2", 7, 77, 20, 2000], "gap": 0.0009970354350139843, "area": 0.0009970354350139843, "t": 11.9}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "schwefel_1_2", 7, 77, 20, 2000], "gap": 2.1582718495279207e-08, "area": 2.1582718495279207e-08, "t": 12.2}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "sphere", 8, 77, 20, 2000], "gap": 1.1905937767222395e-20, "area": 2.2662056858728024e-09, "t": 9.0}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "rastrigin", 8, 77, 20, 2000], "gap": 10.944549628026206, "area": 10.944549628026206, "t": 9.6}
+{"a": ["shifted_rotated", "t90", "{}", "rastrigin", 8, 77, 20, 2000], "gap": 20.894125085501884, "area": 20.894125085501884, "t": 9.9}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "expanded_schaffer_f6", 7, 77, 20, 2000], "gap": 5.983675323529006, "area": 5.983675323529006, "t": 12.3}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "rastrigin", 8, 77, 20, 2000], "gap": 8.954631513839622, "area": 8.954631513839622, "t": 10.0}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "expanded_schaffer_f6", 7, 77, 20, 2000], "gap": 4.825732016209602, "area": 4.825732016209602, "t": 13.4}
+{"a": ["shifted_rotated", "t90", "{}", "sphere", 8, 77, 20, 2000], "gap": 3.944100739994051e-21, "area": 2.006351272616559e-09, "t": 12.1}
+{"a": ["shifted_rotated", "t90", "{}", "expanded_schaffer_f6", 7, 77, 20, 2000], "gap": 7.450716393621245, "area": 7.450716393621245, "t": 14.2}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "sphere", 8, 77, 20, 2000], "gap": 3.1064811947889157e-22, "area": 2.184195985408195e-09, "t": 11.6}
+{"a": ["shifted_rotated", "t90", "{}", "styblinski_tang", 8, 77, 20, 2000], "gap": 4.2061993411182907e-19, "area": 2.9974337586864536e-09, "t": 9.7}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "styblinski_tang", 8, 77, 20, 2000], "gap": 2.6514215601968605e-19, "area": 3.2453626461005383e-09, "t": 9.3}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "styblinski_tang", 8, 77, 20, 2000], "gap": 5.469470448468256e-19, "area": 2.9531440594082283e-09, "t": 12.4}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "high_conditioned_elliptic", 8, 77, 20, 2000], "gap": 893342.0222187227, "area": 893342.0222187227, "t": 9.3}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "high_conditioned_elliptic", 8, 77, 20, 2000], "gap": 0.8569581721638118, "area": 0.8569581721638118, "t": 12.3}
+{"a": ["shifted_rotated", "t90", "{}", "high_conditioned_elliptic", 8, 77, 20, 2000], "gap": 251761.6123049767, "area": 251761.6123049767, "t": 13.3}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "levy", 8, 77, 20, 2000], "gap": 8.989048848374257e-17, "area": 2.6377737714856066e-09, "t": 9.7}
+{"a": ["shifted_rotated", "t90", "{}", "rosenbrock", 8, 77, 20, 2000], "gap": 1.3557754267585574e-05, "area": 1.3557754267585574e-05, "t": 9.9}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "rosenbrock", 8, 77, 20, 2000], "gap": 1.1533610763159851e-08, "area": 1.1533610763159851e-08, "t": 11.2}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "levy", 8, 77, 20, 2000], "gap": 3.724948463172026e-13, "area": 2.624209918513234e-09, "t": 11.9}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "ackley", 8, 77, 20, 2000], "gap": 1.603871815514355e-11, "area": 3.3848404695857884e-09, "t": 10.0}
+{"a": ["shifted_rotated", "t90", "{}", "levy", 8, 77, 20, 2000], "gap": 0.08952825041656934, "area": 0.08952825041656934, "t": 12.3}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "rosenbrock", 8, 77, 20, 2000], "gap": 0.00017931606472053988, "area": 0.00017931606472053988, "t": 12.2}
+{"a": ["shifted_rotated", "t90", "{}", "ackley", 8, 77, 20, 2000], "gap": 1.9617261551851676e-11, "area": 3.3770322464611048e-09, "t": 12.5}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "ackley", 8, 77, 20, 2000], "gap": 2.2341987441964476e-11, "area": 3.451364930325484e-09, "t": 12.1}
+{"a": ["shifted_rotated", "t90", "{}", "griewank", 8, 77, 20, 2000], "gap": 4.0425318710332177e-16, "area": 2.9601650885272917e-09, "t": 13.7}
+{"a": ["shifted_rotated", "t90", "{}", "schwefel_1_2", 8, 77, 20, 2000], "gap": 2.456524573953744e-05, "area": 2.456524573953744e-05, "t": 9.5}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "griewank", 8, 77, 20, 2000], "gap": 9.70187696023861e-18, "area": 2.690821893021113e-09, "t": 11.6}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "griewank", 8, 77, 20, 2000], "gap": 8.291984695300094e-19, "area": 2.398469747254597e-09, "t": 12.0}
+{"a": ["shifted_rotated", "t90", "{}", "expanded_schaffer_f6", 8, 77, 20, 2000], "gap": 7.023496841922424, "area": 7.023496841922424, "t": 10.3}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "schwefel_1_2", 8, 77, 20, 2000], "gap": 6.877987053498291e-09, "area": 5.9467083560176975e-09, "t": 11.8}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "sphere", 9, 77, 20, 2000], "gap": 3.558674949016316e-21, "area": 2.1842653761029127e-09, "t": 9.1}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "schwefel_1_2", 8, 77, 20, 2000], "gap": 0.006989810638422667, "area": 0.006989810638422667, "t": 11.8}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "expanded_schaffer_f6", 8, 77, 20, 2000], "gap": 6.414549239218657, "area": 6.414549239218657, "t": 11.3}
+{"a": ["shifted_rotated", "t90", "{}", "sphere", 9, 77, 20, 2000], "gap": 7.586309745578617e-22, "area": 2.0459849767889894e-09, "t": 11.4}
+{"a": ["shifted_rotated", "t90", "{}", "rastrigin", 9, 77, 20, 2000], "gap": 16.914293894947797, "area": 16.914293894947797, "t": 10.3}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "sphere", 9, 77, 20, 2000], "gap": 1.439928580314983e-21, "area": 2.1313647160336027e-09, "t": 10.6}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "expanded_schaffer_f6", 8, 77, 20, 2000], "gap": 6.071384163880297, "area": 6.071384163880297, "t": 12.8}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "rastrigin", 9, 77, 20, 2000], "gap": 11.939508685119497, "area": 11.939508685119497, "t": 12.3}
+{"a": ["shifted_rotated", "t90", "{}", "styblinski_tang", 9, 77, 20, 2000], "gap": 14.136719048487416, "area": 14.136719048487416, "t": 10.7}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "rastrigin", 9, 77, 20, 2000], "gap": 10.944549628026204, "area": 10.944549628026204, "t": 12.6}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "high_conditioned_elliptic", 9, 77, 20, 2000], "gap": 345856.0728018494, "area": 345856.0728018494, "t": 9.4}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "styblinski_tang", 9, 77, 20, 2000], "gap": 14.136719048487414, "area": 14.136719048487414, "t": 11.6}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "styblinski_tang", 9, 77, 20, 2000], "gap": 14.136719048487413, "area": 14.136719048487413, "t": 11.7}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "high_conditioned_elliptic", 9, 77, 20, 2000], "gap": 0.602288520023979, "area": 0.602288520023979, "t": 11.0}
+{"a": ["shifted_rotated", "t90", "{}", "levy", 9, 77, 20, 2000], "gap": 1.0269423702220873e-14, "area": 2.9230901918825364e-09, "t": 11.8}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "levy", 9, 77, 20, 2000], "gap": 4.7170670827486945e-12, "area": 3.10768223497937e-09, "t": 9.8}
+{"a": ["shifted_rotated", "t90", "{}", "high_conditioned_elliptic", 9, 77, 20, 2000], "gap": 516366.53766266996, "area": 516366.53766266996, "t": 13.1}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "levy", 9, 77, 20, 2000], "gap": 8.371092957559535e-18, "area": 2.5528040662654378e-09, "t": 10.2}
+{"a": ["shifted_rotated", "t90", "{}", "rosenbrock", 9, 77, 20, 2000], "gap": 6.3248990622473704e-06, "area": 6.3248990622473704e-06, "t": 10.5}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "rosenbrock", 9, 77, 20, 2000], "gap": 7.476647944241717e-10, "area": 4.477280258247226e-09, "t": 10.9}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "rosenbrock", 9, 77, 20, 2000], "gap": 0.001091216483832885, "area": 0.001091216483832885, "t": 11.8}
+{"a": ["shifted_rotated", "t90", "{}", "ackley", 9, 77, 20, 2000], "gap": 3.8893388073136736e-11, "area": 3.375478701444408e-09, "t": 11.7}
+{"a": ["shifted_rotated", "t90", "{}", "griewank", 9, 77, 20, 2000], "gap": 1.6989844888437882e-16, "area": 2.7432419664354753e-09, "t": 10.1}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "ackley", 9, 77, 20, 2000], "gap": 3.675195418133805e-11, "area": 3.4462972216035136e-09, "t": 12.4}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "griewank", 9, 77, 20, 2000], "gap": 4.709801720834974e-18, "area": 2.5092811912357205e-09, "t": 10.3}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "ackley", 9, 77, 20, 2000], "gap": 8.946719230062786e-11, "area": 3.5499147631975526e-09, "t": 12.3}
+{"a": ["shifted_rotated", "t90", "{}", "schwefel_1_2", 9, 77, 20, 2000], "gap": 3.328858155295913e-05, "area": 3.328858155295913e-05, "t": 10.8}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "griewank", 9, 77, 20, 2000], "gap": 1.883519575536442e-19, "area": 2.4396563365676278e-09, "t": 12.1}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "schwefel_1_2", 9, 77, 20, 2000], "gap": 0.0006189743149856104, "area": 0.0006189743149856104, "t": 10.5}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "schwefel_1_2", 9, 77, 20, 2000], "gap": 8.378278645050869e-09, "area": 5.929174730817032e-09, "t": 11.6}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "expanded_schaffer_f6", 9, 77, 20, 2000], "gap": 5.2001399468119605, "area": 5.2001399468119605, "t": 11.8}
+{"a": ["shifted_rotated", "t90", "{}", "sphere", 10, 77, 20, 2000], "gap": 1.4709580156368038e-20, "area": 2.177680243484757e-09, "t": 11.0}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "expanded_schaffer_f6", 9, 77, 20, 2000], "gap": 5.888629334144571, "area": 5.888629334144571, "t": 12.1}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "sphere", 10, 77, 20, 2000], "gap": 6.817033118547103e-22, "area": 2.0248142602337e-09, "t": 11.4}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "sphere", 10, 77, 20, 2000], "gap": 4.017261955765368e-21, "area": 2.2794888611758387e-09, "t": 9.8}
+{"a": ["shifted_rotated", "t90", "{}", "expanded_schaffer_f6", 9, 77, 20, 2000], "gap": 7.31365325377721, "area": 7.31365325377721, "t": 14.2}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "rastrigin", 10, 77, 20, 2000], "gap": 8.954631513839622, "area": 8.954631513839622, "t": 9.5}
+{"a": ["shifted_rotated", "t90", "{}", "rastrigin", 10, 77, 20, 2000], "gap": 35.81845039719603, "area": 35.81845039719603, "t": 10.0}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "rastrigin", 10, 77, 20, 2000], "gap": 3.9798362283731654, "area": 3.9798362283731654, "t": 10.6}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "styblinski_tang", 10, 77, 20, 2000], "gap": 14.136719048487414, "area": 14.136719048487414, "t": 10.1}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "high_conditioned_elliptic", 10, 77, 20, 2000], "gap": 0.12450553573256559, "area": 0.12450553573256559, "t": 9.8}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "styblinski_tang", 10, 77, 20, 2000], "gap": 14.136719048487414, "area": 14.136719048487414, "t": 12.3}
+{"a": ["shifted_rotated", "t90", "{}", "styblinski_tang", 10, 77, 20, 2000], "gap": 28.273438096974843, "area": 28.273438096974843, "t": 13.4}
+{"a": ["shifted_rotated", "t90", "{}", "high_conditioned_elliptic", 10, 77, 20, 2000], "gap": 292189.33487055445, "area": 292189.33487055445, "t": 12.1}
+{"a": ["shifted_rotated", "t90", "{}", "levy", 10, 77, 20, 2000], "gap": 6.78489186501994e-14, "area": 3.341689875909473e-09, "t": 10.6}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "high_conditioned_elliptic", 10, 77, 20, 2000], "gap": 574099.8326218424, "area": 574099.8326218424, "t": 11.9}
+{"a": ["shifted_rotated", "t90", "{}", "rosenbrock", 10, 77, 20, 2000], "gap": 1.4606538904269329e-05, "area": 1.4606538904269329e-05, "t": 11.3}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "levy", 10, 77, 20, 2000], "gap": 1.4111249952861656e-17, "area": 2.666306483172149e-09, "t": 12.7}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "levy", 10, 77, 20, 2000], "gap": 9.35640946955924e-13, "area": 2.8202571875770784e-09, "t": 11.8}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "rosenbrock", 10, 77, 20, 2000], "gap": 2.392691539174521e-10, "area": 4.169430750163992e-09, "t": 12.1}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "rosenbrock", 10, 77, 20, 2000], "gap": 0.0009143625442497577, "area": 0.0009143625442497577, "t": 10.3}
+{"a": ["shifted_rotated", "t90", "{}", "ackley", 10, 77, 20, 2000], "gap": 1.0385832061241872e-10, "area": 3.501641143883636e-09, "t": 11.8}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "ackley", 10, 77, 20, 2000], "gap": 2.5176160725901643e-11, "area": 3.292424805756455e-09, "t": 10.9}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "ackley", 10, 77, 20, 2000], "gap": 6.345085216279597e-11, "area": 3.5468454797050255e-09, "t": 11.3}
+{"a": ["shifted_rotated", "t90", "{}", "griewank", 10, 77, 20, 2000], "gap": 2.0794467002231522e-17, "area": 2.6213866968379867e-09, "t": 11.1}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "schwefel_1_2", 10, 77, 20, 2000], "gap": 9.842428349007352e-09, "area": 6.038660937354725e-09, "t": 10.2}
+{"a": ["shifted_rotated", "t90", "{}", "schwefel_1_2", 10, 77, 20, 2000], "gap": 1.9899064065472596e-05, "area": 1.9899064065472596e-05, "t": 10.7}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "griewank", 10, 77, 20, 2000], "gap": 5.836997900766254e-18, "area": 2.4527079405572296e-09, "t": 11.1}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "griewank", 10, 77, 20, 2000], "gap": 1.565399653987947e-18, "area": 2.4411038672226988e-09, "t": 11.5}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "schwefel_1_2", 10, 77, 20, 2000], "gap": 0.0035553487623376893, "area": 0.0035553487623376893, "t": 10.5}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "expanded_schaffer_f6", 10, 77, 20, 2000], "gap": 6.447459599977549, "area": 6.447459599977549, "t": 9.9}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "sphere", 11, 77, 20, 2000], "gap": 4.869893173354351e-21, "area": 2.274882819922128e-09, "t": 9.1}
+{"a": ["shifted_rotated", "t90", "{}", "expanded_schaffer_f6", 10, 77, 20, 2000], "gap": 7.883769078002606, "area": 7.883769078002606, "t": 12.3}
+{"a": ["shifted_rotated", "t90", "{}", "sphere", 11, 77, 20, 2000], "gap": 4.359799675679532e-21, "area": 2.268567207540519e-09, "t": 12.3}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "expanded_schaffer_f6", 10, 77, 20, 2000], "gap": 6.228860039571369, "area": 6.228860039571369, "t": 13.6}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "sphere", 11, 77, 20, 2000], "gap": 2.183442310918856e-21, "area": 2.232505324684039e-09, "t": 12.3}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "rastrigin", 11, 77, 20, 2000], "gap": 5.969754342559748, "area": 5.969754342559748, "t": 9.5}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "rastrigin", 11, 77, 20, 2000], "gap": 7.959672456746331, "area": 7.959672456746331, "t": 11.1}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "styblinski_tang", 11, 77, 20, 2000], "gap": 5.442149121726372e-20, "area": 2.9140242021953083e-09, "t": 9.6}
+{"a": ["shifted_rotated", "t90", "{}", "rastrigin", 11, 77, 20, 2000], "gap": 20.894125085501884, "area": 20.894125085501884, "t": 13.0}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "styblinski_tang", 11, 77, 20, 2000], "gap": 1.2083195289422908e-20, "area": 2.8204485394946396e-09, "t": 11.3}
+{"a": ["shifted_rotated", "t90", "{}", "high_conditioned_elliptic", 11, 77, 20, 2000], "gap": 353734.27078507585, "area": 353734.27078507585, "t": 11.3}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "high_conditioned_elliptic", 11, 77, 20, 2000], "gap": 2.4890714347238303, "area": 2.4890714347238303, "t": 11.1}
+{"a": ["shifted_rotated", "t90", "{}", "styblinski_tang", 11, 77, 20, 2000], "gap": 31.525996839656248, "area": 31.525996839656248, "t": 13.4}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "high_conditioned_elliptic", 11, 77, 20, 2000], "gap": 410074.1420440296, "area": 410074.1420440296, "t": 11.3}
+{"a": ["shifted_rotated", "t90", "{}", "levy", 11, 77, 20, 2000], "gap": 0.08952825041648767, "area": 0.08952825041648767, "t": 12.6}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "levy", 11, 77, 20, 2000], "gap": 2.5149144346674688e-17, "area": 2.6751872771685054e-09, "t": 11.7}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "rosenbrock", 11, 77, 20, 2000], "gap": 0.0007682789452392709, "area": 0.0007682789452392709, "t": 9.5}
+{"a": ["shifted_rotated", "t90", "{}", "rosenbrock", 11, 77, 20, 2000], "gap": 1.393850931077321e-06, "area": 1.393850931077321e-06, "t": 12.2}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "levy", 11, 77, 20, 2000], "gap": 5.6688522681948026e-12, "area": 2.8373936415528756e-09, "t": 12.7}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "rosenbrock", 11, 77, 20, 2000], "gap": 1.8820567760252143e-10, "area": 3.8484467133701025e-09, "t": 10.3}
+{"a": ["shifted_rotated", "t90", "{}", "ackley", 11, 77, 20, 2000], "gap": 3.9585895494580036e-11, "area": 3.468849854571399e-09, "t": 9.9}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "ackley", 11, 77, 20, 2000], "gap": 3.229236941882792e-11, "area": 3.4386152485999666e-09, "t": 11.0}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "ackley", 11, 77, 20, 2000], "gap": 2.7270680155152983e-11, "area": 3.398917391353223e-09, "t": 11.0}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "griewank", 11, 77, 20, 2000], "gap": 5.458746903030641e-18, "area": 2.5590506098617734e-09, "t": 10.5}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "griewank", 11, 77, 20, 2000], "gap": 2.801551328433614e-18, "area": 2.3783352773926824e-09, "t": 10.0}
+{"a": ["shifted_rotated", "t90", "{}", "schwefel_1_2", 11, 77, 20, 2000], "gap": 0.00040938055945770227, "area": 0.00040938055945770227, "t": 10.4}
+{"a": ["shifted_rotated", "t90", "{}", "griewank", 11, 77, 20, 2000], "gap": 6.517181321775434e-16, "area": 2.6817481928553735e-09, "t": 13.1}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "schwefel_1_2", 11, 77, 20, 2000], "gap": 1.5856288885920355e-08, "area": 1.5856288885920355e-08, "t": 12.5}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "schwefel_1_2", 11, 77, 20, 2000], "gap": 0.00279804726542519, "area": 0.00279804726542519, "t": 10.3}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "sphere", 12, 77, 20, 2000], "gap": 8.223327599595029e-22, "area": 2.1195508221561858e-09, "t": 9.4}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "sphere", 12, 77, 20, 2000], "gap": 3.49102046983865e-20, "area": 2.3873706462197747e-09, "t": 10.2}
+{"a": ["shifted_rotated", "t90", "{}", "expanded_schaffer_f6", 11, 77, 20, 2000], "gap": 7.415421809693809, "area": 7.415421809693809, "t": 13.5}
+{"a": ["shifted_rotated", "t90", "{}", "sphere", 12, 77, 20, 2000], "gap": 3.476924741885866e-21, "area": 2.076308523785999e-09, "t": 11.4}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "expanded_schaffer_f6", 11, 77, 20, 2000], "gap": 5.945706664932392, "area": 5.945706664932392, "t": 12.1}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "expanded_schaffer_f6", 11, 77, 20, 2000], "gap": 5.791207763492236, "area": 5.791207763492236, "t": 13.4}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "rastrigin", 12, 77, 20, 2000], "gap": 5.969754342559749, "area": 5.969754342559749, "t": 9.6}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "rastrigin", 12, 77, 20, 2000], "gap": 5.969754342559748, "area": 5.969754342559748, "t": 10.4}
+{"a": ["shifted_rotated", "t90", "{}", "styblinski_tang", 12, 77, 20, 2000], "gap": 14.136719048487418, "area": 14.136719048487418, "t": 10.0}
+{"a": ["shifted_rotated", "t90", "{}", "rastrigin", 12, 77, 20, 2000], "gap": 23.879002256781757, "area": 23.879002256781757, "t": 13.6}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "styblinski_tang", 12, 77, 20, 2000], "gap": 8.647486882556837e-20, "area": 2.9300690492114174e-09, "t": 10.3}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "styblinski_tang", 12, 77, 20, 2000], "gap": 14.136719048487413, "area": 14.136719048487413, "t": 11.9}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "high_conditioned_elliptic", 12, 77, 20, 2000], "gap": 0.1906717846870317, "area": 0.1906717846870317, "t": 11.3}
+{"a": ["shifted_rotated", "t90", "{}", "high_conditioned_elliptic", 12, 77, 20, 2000], "gap": 127754.403438989, "area": 127754.403438989, "t": 13.0}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "levy", 12, 77, 20, 2000], "gap": 4.189209083762278e-12, "area": 2.9716160103278633e-09, "t": 10.3}
+{"a": ["shifted_rotated", "t90", "{}", "levy", 12, 77, 20, 2000], "gap": 0.08952825041644213, "area": 0.08952825041644213, "t": 11.5}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "high_conditioned_elliptic", 12, 77, 20, 2000], "gap": 276137.1088187632, "area": 276137.1088187632, "t": 11.6}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "ackley", 12, 77, 20, 2000], "gap": 1.4359217038703637e-11, "area": 3.3890400805172737e-09, "t": 9.7}
+{"a": ["shifted_rotated", "t90", "{}", "ackley", 12, 77, 20, 2000], "gap": 1.4132596573699148e-11, "area": 3.3080765067781948e-09, "t": 10.3}
+{"a": ["shifted_rotated", "t90", "{}", "rosenbrock", 12, 77, 20, 2000], "gap": 2.8233133915582276e-05, "area": 2.8233133915582276e-05, "t": 11.6}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "rosenbrock", 12, 77, 20, 2000], "gap": 1.273778720254083e-09, "area": 4.338521360966585e-09, "t": 11.0}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "levy", 12, 77, 20, 2000], "gap": 8.763423316097386e-19, "area": 2.4934459993182806e-09, "t": 12.7}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "rosenbrock", 12, 77, 20, 2000], "gap": 0.000594973301172472, "area": 0.000594973301172472, "t": 11.4}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "griewank", 12, 77, 20, 2000], "gap": 1.1196602756725217e-17, "area": 2.6660719682792447e-09, "t": 10.1}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "ackley", 12, 77, 20, 2000], "gap": 7.640123518133832e-12, "area": 3.2196673411939186e-09, "t": 12.9}
+{"a": ["shifted_rotated", "t90", "{}", "griewank", 12, 77, 20, 2000], "gap": 1.7608130066679238e-16, "area": 2.766625027052459e-09, "t": 12.8}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "griewank", 12, 77, 20, 2000], "gap": 4.711353346410714e-19, "area": 2.5158974664086887e-09, "t": 10.3}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "schwefel_1_2", 12, 77, 20, 2000], "gap": 0.0014043209424987656, "area": 0.0014043209424987656, "t": 9.2}
+{"a": ["shifted_rotated", "t90", "{}", "sphere", 13, 77, 20, 2000], "gap": 1.008502171079184e-21, "area": 2.052465065118456e-09, "t": 9.6}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "expanded_schaffer_f6", 12, 77, 20, 2000], "gap": 6.480930083363953, "area": 6.480930083363953, "t": 10.1}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "schwefel_1_2", 12, 77, 20, 2000], "gap": 6.405886897719951e-09, "area": 5.905419201350706e-09, "t": 12.2}
+{"a": ["shifted_rotated", "t90", "{}", "schwefel_1_2", 12, 77, 20, 2000], "gap": 0.00022605849512758122, "area": 0.00022605849512758122, "t": 13.1}
+{"a": ["shifted_rotated", "t90", "{}", "rastrigin", 13, 77, 20, 2000], "gap": 17.90925798986017, "area": 17.90925798986017, "t": 10.1}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "sphere", 13, 77, 20, 2000], "gap": 5.0359404822201404e-23, "area": 2.0808405401347564e-09, "t": 10.6}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "sphere", 13, 77, 20, 2000], "gap": 2.5128071729122398e-21, "area": 2.2155009441094222e-09, "t": 10.9}
+{"a": ["shifted_rotated", "t90", "{}", "expanded_schaffer_f6", 12, 77, 20, 2000], "gap": 7.385951868999539, "area": 7.385951868999539, "t": 14.0}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "expanded_schaffer_f6", 12, 77, 20, 2000], "gap": 6.465241968076077, "area": 6.465241968076077, "t": 13.1}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "rastrigin", 13, 77, 20, 2000], "gap": 8.954631513839622, "area": 8.954631513839622, "t": 9.7}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "rastrigin", 13, 77, 20, 2000], "gap": 3.9798362283731654, "area": 3.9798362283731654, "t": 11.1}
+{"a": ["shifted_rotated", "t90", "{}", "styblinski_tang", 13, 77, 20, 2000], "gap": 14.136719048487418, "area": 14.136719048487418, "t": 11.7}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "styblinski_tang", 13, 77, 20, 2000], "gap": 14.136719048487413, "area": 14.136719048487413, "t": 12.6}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "styblinski_tang", 13, 77, 20, 2000], "gap": 28.273438096974832, "area": 28.273438096974832, "t": 11.7}
+{"a": ["shifted_rotated", "t90", "{}", "levy", 13, 77, 20, 2000], "gap": 3.961944471877669e-16, "area": 2.5659674919376724e-09, "t": 10.4}
+{"a": ["shifted_rotated", "t90", "{}", "rosenbrock", 13, 77, 20, 2000], "gap": 4.9785957171169824e-05, "area": 4.9785957171169824e-05, "t": 10.0}
+{"a": ["shifted_rotated", "t90", "{}", "high_conditioned_elliptic", 13, 77, 20, 2000], "gap": 354002.3419183833, "area": 354002.3419183833, "t": 12.5}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "high_conditioned_elliptic", 13, 77, 20, 2000], "gap": 0.16197057788132035, "area": 0.16197057788132035, "t": 12.3}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "rosenbrock", 13, 77, 20, 2000], "gap": 0.002084535224182205, "area": 0.002084535224182205, "t": 9.5}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "high_conditioned_elliptic", 13, 77, 20, 2000], "gap": 410408.4149786366, "area": 410408.4149786366, "t": 12.3}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "levy", 13, 77, 20, 2000], "gap": 5.4567828373518414e-14, "area": 2.3310820773291595e-09, "t": 12.4}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "levy", 13, 77, 20, 2000], "gap": 5.362533405595976e-16, "area": 2.750682284911414e-09, "t": 12.5}
+{"a": ["shifted_rotated", "t90", "{}", "ackley", 13, 77, 20, 2000], "gap": 2.3888463193330474e-11, "area": 3.2760023865131268e-09, "t": 11.1}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "rosenbrock", 13, 77, 20, 2000], "gap": 7.786159125250632e-10, "area": 4.259549840565709e-09, "t": 12.5}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "ackley", 13, 77, 20, 2000], "gap": 2.4080807807497384e-11, "area": 3.4758010126947725e-09, "t": 9.5}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "ackley", 13, 77, 20, 2000], "gap": 3.376665127294796e-11, "area": 3.431004458312121e-09, "t": 10.9}
+{"a": ["shifted_rotated", "t90", "{}", "griewank", 13, 77, 20, 2000], "gap": 1.925735736860596e-17, "area": 2.6918978969747643e-09, "t": 13.2}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "griewank", 13, 77, 20, 2000], "gap": 3.829054910295382e-17, "area": 2.653834657730469e-09, "t": 12.9}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "schwefel_1_2", 13, 77, 20, 2000], "gap": 0.010709229178905577, "area": 0.010709229178905577, "t": 10.2}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "griewank", 13, 77, 20, 2000], "gap": 6.116475252438383e-18, "area": 2.5653700625204045e-09, "t": 11.8}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "schwefel_1_2", 13, 77, 20, 2000], "gap": 2.4190556696628634e-08, "area": 2.4190556696628634e-08, "t": 11.1}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "expanded_schaffer_f6", 13, 77, 20, 2000], "gap": 6.385005135300597, "area": 6.385005135300597, "t": 10.6}
+{"a": ["shifted_rotated", "t90", "{}", "schwefel_1_2", 13, 77, 20, 2000], "gap": 1.1416375534005296e-05, "area": 1.1416375534005296e-05, "t": 12.1}
+{"a": ["shifted_rotated", "t90", "{}", "sphere", 14, 77, 20, 2000], "gap": 1.0353527726789046e-21, "area": 2.181254393443168e-09, "t": 10.6}
+{"a": ["shifted_rotated", "t90", "{}", "expanded_schaffer_f6", 13, 77, 20, 2000], "gap": 7.591410871343612, "area": 7.591410871343612, "t": 11.8}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "sphere", 14, 77, 20, 2000], "gap": 9.143231373153114e-22, "area": 2.1688067339129024e-09, "t": 10.2}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "sphere", 14, 77, 20, 2000], "gap": 1.0804344683369709e-20, "area": 2.1844181602667888e-09, "t": 12.1}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "expanded_schaffer_f6", 13, 77, 20, 2000], "gap": 5.48157765001525, "area": 5.48157765001525, "t": 13.3}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "rastrigin", 14, 77, 20, 2000], "gap": 6.964713399653039, "area": 6.964713399653039, "t": 10.3}
+{"a": ["shifted_rotated", "t90", "{}", "rastrigin", 14, 77, 20, 2000], "gap": 29.848751561522427, "area": 29.848751561522427, "t": 12.5}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "styblinski_tang", 14, 77, 20, 2000], "gap": 14.136719048487414, "area": 14.136719048487414, "t": 9.6}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "high_conditioned_elliptic", 14, 77, 20, 2000], "gap": 289909.40345491347, "area": 289909.40345491347, "t": 9.4}
+{"a": ["shifted_rotated", "t90", "{}", "styblinski_tang", 14, 77, 20, 2000], "gap": 14.136719048487418, "area": 14.136719048487418, "t": 11.7}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "rastrigin", 14, 77, 20, 2000], "gap": 8.954631513839622, "area": 8.954631513839622, "t": 12.3}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "levy", 14, 77, 20, 2000], "gap": 1.2460820757012913e-11, "area": 3.00379862118937e-09, "t": 9.7}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "styblinski_tang", 14, 77, 20, 2000], "gap": 1.7032505994879207e-19, "area": 2.8848386426984942e-09, "t": 12.2}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "levy", 14, 77, 20, 2000], "gap": 1.404334559127791e-18, "area": 2.5337259112334606e-09, "t": 10.7}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "high_conditioned_elliptic", 14, 77, 20, 2000], "gap": 0.5833553616160927, "area": 0.5833553616160927, "t": 12.0}
+{"a": ["shifted_rotated", "t90", "{}", "levy", 14, 77, 20, 2000], "gap": 0.08952825041651262, "area": 0.08952825041651262, "t": 11.4}
+{"a": ["shifted_rotated", "t90", "{}", "rosenbrock", 14, 77, 20, 2000], "gap": 5.4628277571781755e-05, "area": 5.4628277571781755e-05, "t": 9.8}
+{"a": ["shifted_rotated", "t90", "{}", "high_conditioned_elliptic", 14, 77, 20, 2000], "gap": 391975.29630642844, "area": 391975.29630642844, "t": 13.5}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "rosenbrock", 14, 77, 20, 2000], "gap": 0.0004801512861035811, "area": 0.0004801512861035811, "t": 11.3}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "rosenbrock", 14, 77, 20, 2000], "gap": 8.012920790346705e-09, "area": 5.022759315417344e-09, "t": 12.8}
+{"a": ["shifted_rotated", "t90", "{}", "ackley", 14, 77, 20, 2000], "gap": 2.5962291006787e-11, "area": 3.21552219539198e-09, "t": 12.0}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "ackley", 14, 77, 20, 2000], "gap": 2.0107610138315564e-11, "area": 3.338512576213362e-09, "t": 9.6}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "ackley", 14, 77, 20, 2000], "gap": 5.268422238279484e-11, "area": 3.598130505770862e-09, "t": 10.5}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "griewank", 14, 77, 20, 2000], "gap": 2.6571750907307302e-18, "area": 2.610770154568373e-09, "t": 9.7}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "schwefel_1_2", 14, 77, 20, 2000], "gap": 1.1071090112156636e-08, "area": 1.1071090112156636e-08, "t": 9.9}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "schwefel_1_2", 14, 77, 20, 2000], "gap": 0.002822641353863193, "area": 0.002822641353863193, "t": 9.8}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "griewank", 14, 77, 20, 2000], "gap": 7.896074882852876e-19, "area": 2.3736890692238698e-09, "t": 11.0}
+{"a": ["shifted_rotated", "t90", "{}", "schwefel_1_2", 14, 77, 20, 2000], "gap": 0.0009616072269001985, "area": 0.0009616072269001985, "t": 10.4}
+{"a": ["shifted_rotated", "t90", "{}", "griewank", 14, 77, 20, 2000], "gap": 9.808262578081343e-17, "area": 2.5751704726388155e-09, "t": 11.6}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8}", "expanded_schaffer_f6", 14, 77, 20, 2000], "gap": 6.301617425755132, "area": 6.301617425755132, "t": 9.8}
+{"a": ["shifted_rotated", "t90", "{}", "expanded_schaffer_f6", 14, 77, 20, 2000], "gap": 7.860471518574632, "area": 7.860471518574632, "t": 10.8}
+{"a": ["shifted_rotated", "t90", "{\"directional_diversity_probability\": 0.8, \"_nodir\": 1}", "expanded_schaffer_f6", 14, 77, 20, 2000], "gap": 7.6823689524167715, "area": 7.6823689524167715, "t": 10.1}

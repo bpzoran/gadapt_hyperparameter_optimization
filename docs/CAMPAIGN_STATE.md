@@ -769,6 +769,29 @@ configuration (gadapt-067 trial 91), the same with only the winner's target (0.0
 - The winner keeps its better BBOB mean, again mostly f6 (-4.69), but on the project's own functions it is much worse on Levy (+4.29),
   Griewank (+2.79) and Styblinski-Tang (+2.31), and better on Schwefel 1.2 (-1.92) and slightly on Ackley and Sphere.
 
+## Directional diversity (new option of gadapt after 0.6.12; 2026-12-28)
+
+The first diversity measure with a clear gain on rotated and non-separable functions: `directional_diversity_probability`. It is not a rate or a width but an
+operator: offspring are drawn with the covariance of the kept candidate solutions. Scripts, runs and limits: `analysis/directional_diversity/`. Held-out paired runs,
+mean log10 area gap:
+
+| Functions (20 variables, 40,000 evaluations) | Configuration | off | on | Difference (95 % interval) | Runs better / worse |
+|---|---|---|---|---|---|
+| 10 of gadapt_experiments, shifted and rotated | rotated_functions_20d, 0.8 | -3.41 | -5.12 | -1.71 (-2.02 to -1.42) | 122 / 23 of 150 |
+| the same, the control without direction | rotated_functions_20d, 0.8 | -3.41 | -3.58 | -0.17 (-0.50 to +0.14) | 76 / 69 of 150 |
+| 17 rotated BBOB functions, instances 300-307 | rotated_functions_20d, 0.8 | -0.07 | -1.94 | -1.87 (-2.10 to -1.64) | 119 / 9 of 136 |
+| 10 shifted and rotated | defaults, population 100, 1 | -0.38 | -2.75 | -2.37 (-2.85 to -1.88) | 81 / 19 of 100 |
+| 5 non-separable, shifted | rotated_functions_20d, 0.8 | -4.75 | -6.41 | -1.66 (-1.96 to -1.38) | 53 / 22 of 75 |
+| 5 separable + 5 non-separable, shifted | defaults, population 100, 1 | -2.74 | -4.75 | -2.01 (-2.40 to -1.62) | 61 / 39 of 100 |
+| 10 shifted and rotated, **10 variables**, 20,000 evaluations | defaults, population 100, 1 | -1.75 | -5.82 | -4.07 (-4.51 to -3.65) | 58 / 2 of 60 |
+| 10 shifted and rotated, **50 variables**, 50,000 evaluations | rotated_functions_20d, 0.8 | -1.41 | -1.34 | +0.07 (-0.17 to +0.40) | 21 / 17 of 40 |
+| 4 of them, 50 variables, 100,000 evaluations | rotated_functions_20d, 0.8 | -2.24 | -1.82 | +0.42 (-0.14 to +0.95) | 9 / 3 of 12 |
+| 4 of them, 50 variables, 100,000 evaluations | defaults, population 150, 1 | 2.48 | -0.74 | -3.22 (-4.25 to -2.61) | 12 / 0 of 12 |
+
+- The control without direction shows that the direction information is what helps.
+- It hurts separable multimodal functions (Rastrigin, Levy), so it is off by default and is not meant for the separable group.
+- Not done: a study with the option in the search space (it needs a release of gadapt first; no search space has it yet), and no `_20d` file was changed.
+
 ## Left to do
 
 1. Cross-comparison: each diversity space's winner against tuned PyGAD random (blend) and both GAdapt controls, on fresh seeds, 25-30
