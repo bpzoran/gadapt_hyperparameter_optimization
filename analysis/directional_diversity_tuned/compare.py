@@ -5,12 +5,14 @@ Arms: "winner" (the best validated trial), "winner_off" (the same with direction
 of gadapt_experiments for the group), "current_on" (the same with the option at 0.8; the non-separable file also with population 100,
 its 11 being too few; "current_large" is that population with
 the option off), "defaults_on" (GAdapt defaults, population 100, probability 1: the start the documentation suggests) and, for
-the non-separable group, "rotated_on" (the rotated file with 0.8). With 50 variables, the non-separable group also has
-"previous_50d": non_separable_functions.py as it was tuned for 50 variables (800 evaluations per variable), before commit ffbbfe0 of
+the non-separable group, "rotated_on" (the rotated file with 0.8). With 50 variables, both groups also have
+"previous_50d": the group's file as it was tuned for 50 variables (800 evaluations per variable), before commit ffbbfe0 of
 gadapt_experiments replaced it with the 20-variable configuration that "current" therefore holds; also "winner_lc_off" (the winner
 without learned coordinates) and "winner_both_off" (without learned coordinates and without directional diversity).
 
 "winner_no_diversity" is the winner with EVERY diversity rule off (see without_diversity); rules.py switches them one at a time.
+With 50 variables the rotated group also has "winner_only_directional" (directional diversity as the only diversity rule) and
+"winner_only_directional_lc_off" (the same without learned coordinates).
 With 20 variables, "current" and "rotated_on" are the _20d files as they were before the winners replaced them.
 
 Output: one JSON line per run in out/compare_<N>d.jsonl; a rerun skips the finished runs. The summary is printed at the end.
@@ -27,6 +29,7 @@ import random
 import subprocess
 import sys
 
+import gadapt_hpo  # noqa: F401  before numpy: it limits the math libraries to one thread in each worker
 import numpy as np
 import optuna
 from scipy.stats import wilcoxon
@@ -110,12 +113,16 @@ def arms(group, dimensions, study):
         rotated = (committed_config(BEFORE_APPLY_20D, "rotated_functions_20d") if dimensions == 20
                    else experiment_config("rotated_functions"))
         result["rotated_on"] = {**rotated, "directional_diversity_probability": 0.8}
-        if dimensions == 50:
-            result["previous_50d"] = committed_config(PREVIOUS_50D, stem)
-            # where the winner's gain comes from: learned coordinates off, with and without directional diversity
-            result["winner_lc_off"] = tuned({**config, "learned_coordinates": False})
-            result["winner_both_off"] = tuned({**config, "learned_coordinates": False, "directional_diversity_probability": 0.0})
+    if dimensions == 50:
+        result["previous_50d"] = committed_config(PREVIOUS_50D, stem)
+        # where the winner's gain comes from: learned coordinates off, with and without directional diversity
+        result["winner_lc_off"] = tuned({**config, "learned_coordinates": False})
+        result["winner_both_off"] = tuned({**config, "learned_coordinates": False, "directional_diversity_probability": 0.0})
     result["winner_no_diversity"] = tuned(without_diversity(config))
+    if dimensions == 50 and group == "rotated":  # directional diversity as the only diversity rule, with and without learned coords
+        only = {**without_diversity(config), "directional_diversity_probability": config["directional_diversity_probability"]}
+        result["winner_only_directional"] = tuned(only)
+        result["winner_only_directional_lc_off"] = tuned({**only, "learned_coordinates": False})
     return result
 
 

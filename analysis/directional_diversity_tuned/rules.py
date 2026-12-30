@@ -14,6 +14,7 @@ import multiprocessing as mp
 import os
 import sys
 
+import gadapt_hpo  # noqa: F401  before numpy: it limits the math libraries to one thread in each worker
 import numpy as np
 import optuna
 from scipy.stats import wilcoxon

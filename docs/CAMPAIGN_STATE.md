@@ -821,8 +821,12 @@ Every diversity rule of the non-separable winners off, nothing tuned again: 20D 
 of it the directional diversity); 50D gets a little better (-6.31 -> -6.62, 70 -> 73 solved, better in 85 of 100 pairs).
 20D rotated with every rule off: -5.32 -> -3.59 (61 -> 39 solved). Rule by rule (`rules.py`, 20D): only the directional diversity
 matters in both winners, and alone it matches them (-6.33/-5.24, 73/62 solved); no other rule changes the mean score measurably
-(non-separable: dv columnar secures Ackley, 20 against 9 solved). 50D rotated runs on a second computer
-(`docs/HANDOFF_0613_50D_ROTATED.md`).
+(non-separable: dv columnar secures Ackley, 20 against 9 solved). 50D rotated (second computer, `docs/RESULT_0613_50D_ROTATED.md`): trial 112 validated at -2.783 (option 0.82, population 306,
+learned coordinates 0.49). Fresh paired seeds: -2.84 (33 of 100 solved), option off -1.86 (28; better with it in 88 of 100
+pairs), without learned coordinates -2.78 (31), without both 0.06 (8). So directional diversity helps here and largely does the
+work of learned coordinates; the other rules do not (all off -2.15). Against the current `rotated_functions.py` the gain is not
+reliable (-2.29; 53 / 46). As the only diversity rule the option matches the winner (-2.78, 32 solved; without learned coordinates -2.70, 30).
+Applied to gadapt_experiments as `rotated_functions_50d.py` (2026-12-30, not committed there when this was written).
 
 ## Left to do
 
