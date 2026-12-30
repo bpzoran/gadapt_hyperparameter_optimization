@@ -6,7 +6,8 @@ Question: does choosing offspring of "the same parents" for population mutation 
 ## Paired test (`run.py`, `analyze.py`, `out/runs.jsonl`)
 
 19,400 runs, 0 errors. 20D, 40,000 evaluations, 10 paired runs per function.
-Score = mean log10 area gap, lower is better, floor -8.
+Score = mean log10 area gap, lower is better, floor -8. The floor cuts every solved run (gap <= 1e-8) to -8, so this test does not
+see whether an arm solves faster. It has not been rerun with the validation scoring (the ablation below has).
 
 Two comparisons for every `same_parents` arm:
 
@@ -72,17 +73,18 @@ with - without, below 0 means `same_parents` helps.
 
 | Group | Trial | With | Without | Difference | Runs better / worse | p |
 |---|---|---|---|---|---|---|
-| Separable | 1 | -8.000 | -7.840 | -0.160 | 1 / 0 of 50 | 0.32 |
-| Separable | 2 | -8.000 | -7.840 | -0.160 | 1 / 0 of 50 | 0.32 |
-| Separable | 3 | -8.000 | -8.000 | 0.000 | 0 / 0 of 50 | - |
-| Non-separable | 1 | -4.224 | -4.366 | +0.142 | 15 / 15 of 50 | 0.75 |
-| Non-separable | 2 | -4.405 | -4.655 | +0.251 | 13 / 17 of 50 | 0.22 |
-| Non-separable | 3 | -4.668 | -4.476 | -0.192 | 17 / 13 of 50 | 0.30 |
-| Rotated | 1 | -2.205 | -2.255 | +0.049 | 36 / 34 of 100 | 0.97 |
-| Rotated | 2 | -2.119 | -2.168 | +0.048 | 31 / 38 of 100 | 0.80 |
-| Rotated | 3 | -1.821 | -1.954 | +0.133 | 35 / 35 of 100 | 0.68 |
+| Separable | 1 | -8.995 | -8.803 | -0.192 | 22 / 28 of 50 | 0.86 |
+| Separable | 2 | -9.000 | -8.803 | -0.196 | 30 / 20 of 50 | 0.10 |
+| Separable | 3 | -8.982 | -8.978 | -0.004 | 23 / 27 of 50 | 0.75 |
+| Non-separable | 1 | -4.511 | -4.699 | +0.188 | 22 / 28 of 50 | 0.42 |
+| Non-separable | 2 | -4.713 | -5.021 | +0.308 | 24 / 26 of 50 | 0.38 |
+| Non-separable | 3 | -5.054 | -4.817 | -0.238 | 28 / 22 of 50 | 0.21 |
+| Rotated | 1 | -2.373 | -2.425 | +0.053 | 52 / 48 of 100 | 0.89 |
+| Rotated | 2 | -2.289 | -2.339 | +0.050 | 46 / 53 of 100 | 0.74 |
+| Rotated | 3 | -1.975 | -2.119 | +0.144 | 47 / 51 of 100 | 0.64 |
 
-No configuration is measurably better or worse with `same_parents`. The two separable differences come from a single run.
+Solved runs score by how early they solve (as in validation). No configuration is measurably better or worse with `same_parents`. The separable differences of trials 1 and 2 come almost
+entirely from one Rastrigin run.
 
 ## Conclusion
 

@@ -797,8 +797,32 @@ mean log10 area gap:
 No evidence that it helps. Paired test (19,400 runs): choosing same-parent offspring, with the number mutated held equal, changes
 the mean log10 area gap by at most 0.04; with `must mutate` and a wide tolerance it hurts. Retune with `same_parents` required
 (`full7-0612`): separable -8.998, non-separable -4.944, rotated -2.376 (current winners -9.007, -4.869, -3.660), a tie with the
-0.6.11 retune. Ablation of the nine validated trials (1,200 runs): no significant difference in any of them (lowest p 0.22).
+0.6.11 retune. Ablation of the nine validated trials (1,200 runs): no significant difference in any of them (lowest p 0.10).
+The 19,400-run paired test floors solved runs at -8, so it does not see differences in speed among solved runs.
 Details: `analysis/same_parents/README.md`.
+
+## GAdapt 0.6.13: directional diversity tuned from the beginning (2026-12-29)
+
+Space `full8-0613` (the option always on), 200 trials per study. 20D validated: non-separable -6.738, rotated -5.724 (current
+winners on the same seeds -4.869 and -3.660). Fresh paired seeds: at the same population, switching the option on in the current
+files gives -2.45 (non-separable) and -1.90 (rotated). The tuned winners solve the most runs (76 and 61 of 100, against 68 and 54
+for the current files with the option on); on the mean score they tie those in the rotated group and are mixed in the
+non-separable one. Details: `analysis/directional_diversity_tuned/README.md`.
+The 20D winners (trials 121 and 172) are
+applied to the `_20d` files of gadapt_experiments (2026-12-29, not committed there when this was written).
+50D non-separable (100,000 evaluations) validated: trial 167 -6.609 (trials 170 and 190: -5.860 and -5.925; defaults -0.724).
+Unlike 20D (probability 0.94, population 165) it uses the option on 24 % of the mutated candidate solutions, with population 28
+and learned coordinates 0.71. Applied to gadapt_experiments as `non_separable_functions_50d.py` (2026-12-30, not committed there
+when this was written). Fresh paired seeds: the winner -6.31 (70 of 100 solved),
+the same with the option off -6.22 (68), the current file -3.29 (27). So the winner is much better, but not because of
+directional diversity, which does not help at 50D non-separable. The gain comes from the learned coordinates (not a diversity
+rule): without them -2.96 (28 solved), and without both -2.77, so directional diversity does not help there either.
+Every diversity rule of the non-separable winners off, nothing tuned again: 20D collapses (-6.47 -> -0.32, 76 -> 0 solved, almost all
+of it the directional diversity); 50D gets a little better (-6.31 -> -6.62, 70 -> 73 solved, better in 85 of 100 pairs).
+20D rotated with every rule off: -5.32 -> -3.59 (61 -> 39 solved). Rule by rule (`rules.py`, 20D): only the directional diversity
+matters in both winners, and alone it matches them (-6.33/-5.24, 73/62 solved); no other rule changes the mean score measurably
+(non-separable: dv columnar secures Ackley, 20 against 9 solved). 50D rotated runs on a second computer
+(`docs/HANDOFF_0613_50D_ROTATED.md`).
 
 ## Left to do
 

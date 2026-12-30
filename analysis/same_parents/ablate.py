@@ -15,7 +15,7 @@ import optuna
 from scipy.stats import wilcoxon
 
 from gadapt_hpo.benchmarks.registry import get_problem, problems_for
-from gadapt_hpo.evaluation import TargetRecorder, area_gap, log_gap, run_seed
+from gadapt_hpo.evaluation import TARGET_FLOOR, TargetRecorder, area_gap, log_gap, run_seed
 from gadapt_hpo.reporting import load_settings
 from gadapt_hpo.strategies import STRATEGIES
 
@@ -54,7 +54,7 @@ def task(t):
         optimum = problem.optimum_of(cf)
         rec = TargetRecorder(cf, optimum)
         best = STRATEGY.run(config, rec, problem.bounds, budget, run_seed(settings, SEED_OFFSET, index, run))
-        row.update(score=log_gap(area_gap(best - optimum, rec.curve, budget)), gap=best - optimum)
+        row.update(score=log_gap(area_gap(best - optimum, rec.curve, budget), TARGET_FLOOR), gap=best - optimum)
     except Exception as error:
         row.update(error=f"{type(error).__name__}: {error}")
     return row
